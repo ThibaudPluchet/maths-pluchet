@@ -31,6 +31,8 @@ les pages suivantes (cartes, corrigé) sont réservées au professeur. PDF sourc
 copié en docs/dm/<niveau>/<f>.pdf.
 Évaluations communes à plusieurs notions (constante EVALS de la page : {niveau: [{id: "E01", ns: [15, 16, 17], docs}]}) :
 publiées comme ci-dessus (évaluation déclarée reliée à E01) ; affichées après la dernière notion évaluée.
+Leur fiche de révision (ELEVE, « Fiche de révision ») est publiée dès que l'évaluation est déclarée avec une date pour la classe
+(carte « Évaluation à venir », champ rev de planned), puis reste avec les sujets une fois l'évaluation faite.
 """
 import json, os, re, sys, glob, shutil, base64, hmac, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -259,6 +261,16 @@ def load(page, dbdir, everything=False):
     data["classes"] = classes
     data["encours"] = encours
     data["planned"] = planned_evals(dbdir, levels, classes, inter)
+    # fiche de révision d'une évaluation commune (« ELEVE - 5. Fiche de révision » à la racine de son dossier) :
+    # publiée dès que l'évaluation est déclarée avec une date, dans la carte « Évaluation à venir »
+    for p in data["planned"]:
+        for e in evals.get(p["lv"], []):
+            if e["id"] != p["doc"]:
+                continue
+            for d in e.get("docs", []):
+                if d["w"] == "ELEVE" and d["l"] == "Fiche de révision":
+                    p["rev"] = d["p"]
+                    wanted[d["p"]] = d.get("b")
     data["passees"] = passed_evals(dbdir, levels, classes)
     data["dm"] = dm_items(html, dbdir, levels, classes)
     data["dnb"] = dnb_items(dbdir, levels, classes, everything)
@@ -455,10 +467,10 @@ def eval_items(docs, show_eval, show_corr, wanted, everything=False):
             if d["l"] != "Évaluation":
                 continue
             lab = "Correction"
-        elif d["l"] != "Évaluation":
-            continue
+        elif d["l"] in ("Évaluation", "Fiche de révision"):
+            lab = d["l"]                         # fiche de révision de l'évaluation : pour les classes qui l'ont passée
         else:
-            lab = "Évaluation"
+            continue
         cls = [c for c in (show_corr if lab == "Correction" else show_eval) if not d.get("c") or c == d["c"]]
         if not cls:
             continue

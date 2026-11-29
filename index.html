@@ -663,6 +663,12 @@ function start(D){
         pn.appendChild(pl); var gw = el('div', 'groups'); gw.appendChild(pn); box.appendChild(gw);
       }
     }
+    if (e.rev){
+      // fiche de révision commune aux notions de l'évaluation (produite par /eval-multi)
+      var rg = el('div', 'groups'), rd = el('div', 'grp g1'); rd.appendChild(el('h4', null, 'Fiche de révision de l’évaluation'));
+      var rl = el('div', 'links'); rl.appendChild(link({type: 'revision', label: 'Fiche de révision' + (e.ns.length > 1 ? ' · ' + e.ns.map(function(x){ return 'N' + x.num; }).join(', ') : ''), href: e.rev}));
+      rd.appendChild(rl); rg.appendChild(rd); box.appendChild(rg);
+    }
     var nums = e.ns.map(function(x){ return x.num; }), items = [];
     full.forEach(function(s){ s.notions.forEach(function(n){ if (nums.indexOf(n.num) < 0) return;
       n.items.forEach(function(it){ if (isEval(it) || (e.blanc && (it.href === e.blanc || /(^|\/)exos\/[^\/]*-eval\.html/.test(it.href)))) return; var c = {}; for (var kk in it) c[kk] = it[kk]; if (nums.length > 1) c.label = 'N' + n.num + ' · ' + it.label; c._n = n.num; c._base = it.type === 'correction-exo' ? 'Fiche d’exercices corrigée' : it.label; if (it.type === 'correction-exo') c.label = (nums.length > 1 ? 'N' + n.num + ' · ' : '') + c._base; items.push(c); }); }); });
@@ -697,7 +703,7 @@ function start(D){
       });
       d.appendChild(ls); gr.appendChild(d);
     });
-    if (!items.length && !e.blanc) box.appendChild(el('p', 'intro', 'Les documents pour réviser apparaîtront ici dès qu’ils seront distribués en classe.'));
+    if (!items.length && !e.blanc && !e.rev) box.appendChild(el('p', 'intro', 'Les documents pour réviser apparaîtront ici dès qu’ils seront distribués en classe.'));
     box.appendChild(gr); return box;
   }
   function codeTxt(num){ return typeof num === 'string' ? num : 'N' + num; }
@@ -727,7 +733,7 @@ function start(D){
         box.appendChild(ns);
       }
       var gr = el('div','groups');
-      [['Sujet', 'evaluation', 'g4'], ['Correction', 'correction', 'g1']].forEach(function(g){
+      [['Sujet', 'evaluation', 'g4'], ['Correction', 'correction', 'g1'], ['Fiche de révision', 'revision', 'g3']].forEach(function(g){
         var list = e.items.filter(function(it){ return it.type === g[1]; });
         if (!list.length) return;
         var d = el('div','grp ' + g[2]); d.appendChild(el('h4', null, list.length > 1 ? g[0] + 's' : g[0]));
