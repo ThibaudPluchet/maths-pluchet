@@ -188,10 +188,12 @@ def load(page, dbdir, everything=False):
             for n in seq["notions"]:
                 s = state.get("n%02d" % n["n"], {})
                 # document distribué (jauge ≥ 2) à la classe k : publié pour elle, même sans la case « Élèves » (d<k>)
-                dist = (lambda k, key: True) if everything else (lambda k, key: s.get(f"d{k+1}") or (s.get(f"pd{k+1}{key}") or 0) >= 2)
+                dist0 = (lambda k, key: True) if everything else (lambda k, key: s.get(f"d{k+1}") or (s.get(f"pd{k+1}{key}") or 0) >= 2)
+                # jauge « Annulé » (-1) : document qu'on ne fera pas en classe, jamais publié pour cette classe
+                dist = (lambda k, key: True) if everything else (lambda k, key: dist0(k, key) and s.get(f"pd{k+1}{key}") != -1)
                 by_type = {t: [noms[k] for k in range(len(noms)) if dist(k, key)] for t, key in PDKEY.items()}
-                # autres ressources (carte mentale, vidéos, MathALÉA, animations) : avec le cours
-                show_docs = by_type["cours"]
+                # autres ressources (carte mentale, vidéos, MathALÉA, animations) : avec le cours (même si le cours à trous est annulé)
+                show_docs = [noms[k] for k in range(len(noms)) if dist0(k, "c")]
                 show_any = sorted({c for v in by_type.values() for c in v})
                 show_eval = sorted(suj.get("N%d" % n["n"], ()))          # sujet : évaluation déclarée cochée « Faite »
                 show_corr = sorted(cor.get("N%d" % n["n"], ()))          # correction : cochée « Correction »
