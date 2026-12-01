@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparer l'évaluation E02 : images et antécédents (3e) – M. Pluchet</title>
+<meta name="description" content="Exerciseur pour préparer l'évaluation E02 de 3e (40 min) : images et antécédents dans un tableau, sur un graphique et par le calcul.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#2f5bd3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1b2333; --muted:#596277; --line:#e2ded3;
+  --accent:#2f5bd3; --accent-ink:#ffffff; --soft:#e8eefc; --gridc:#e9e5da;
+  --ok:#1e7a46; --oks:#e3f4ea; --ko:#b3261e; --kos:#fbe6e4; --mid:#b85c00; --mids:#fbeedd; --hi:#d6336c;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#13161d; --card:#1b1f28; --ink:#eaedf3; --muted:#a3abbc; --line:#2b313e;
+    --accent:#86a4ff; --accent-ink:#0f1320; --soft:#222a3e; --gridc:#1a1e27;
+    --ok:#6fd49a; --oks:#173326; --ko:#ff8a80; --kos:#3a1f1d; --mid:#f0a050; --mids:#33261a; --hi:#ff7aa5; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;
+  background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px}
+.top{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.top a,.top button{color:var(--accent);font-weight:700;font-size:15px;font-family:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.top a:hover,.top button:hover{text-decoration:underline}
+.kick{color:var(--muted);font-weight:700;font-size:14px;margin:0}
+h1{font:700 clamp(26px,6vw,38px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:2px 0 6px}
+.sub{color:var(--muted);margin:0}
+main{padding:14px 0 60px}
+h2.cat{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink);font:inherit;display:flex;gap:12px;align-items:flex-start}
+.tile:hover{border-color:var(--accent);box-shadow:0 6px 20px -14px var(--accent)}
+.tile .ic{font-size:26px;line-height:1}
+.tile b{display:block;font:700 18px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
+.tile .d{color:var(--muted);font-size:15px;display:block}
+.tile .rec{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--ok)}
+.tile.big{border:2px solid var(--accent);background:linear-gradient(135deg,var(--soft),var(--card))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ph h2{font:700 22px/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+.pts{font-weight:700;color:var(--muted);font-size:15px;white-space:nowrap}
+.pts.ok{color:var(--ok)} .pts.mid{color:var(--mid)} .pts.ko{color:var(--ko)}
+.consigne{margin:0;color:var(--muted);font-size:15px}
+.items{display:grid;gap:14px}
+.items > *{min-width:0}
+@media (min-width:700px){ .items.two{grid-template-columns:1fr 1fr} }
+.item{border-left:3px solid var(--line);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:6px}
+.item.okI{border-color:var(--ok)} .item.koI{border-color:var(--ko)} .item.midI{border-color:var(--mid)}
+.q{font:700 20px/1.35 "Bricolage Grotesque",system-ui,sans-serif}
+.q .nm{color:var(--accent);margin-right:6px}
+.ln{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ln .eq{font:700 20px "Bricolage Grotesque",sans-serif;width:1.1em;text-align:center}
+.ln .tag{font-size:12px;color:var(--muted);font-weight:700;flex-basis:100%}
+input.w{font:700 19px "Bricolage Grotesque",system-ui,sans-serif;flex:1 1 0;width:100%;min-width:0;max-width:340px;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input.w.num{max-width:150px;flex:0 1 150px}
+input.w:focus{outline:none;border-color:var(--accent)}
+input.w.okF{border-color:var(--ok);background:var(--oks)} input.w.koF{border-color:var(--ko);background:var(--kos)} input.w.midF{border-color:var(--mid);background:var(--mids)} select.s.midF{border-color:var(--mid);background:var(--mids)}
+.crv{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--card,#fff);border:1px dashed var(--line,#ccc)} .crv .cl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted,#666);margin-bottom:4px} .crv em{font-style:normal;color:var(--mid)}
+.corr{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
+.corr.ok{background:var(--oks)} .corr.mid{background:var(--mids)} .corr.ko{background:var(--kos)}
+.cv{font-weight:700;font-size:16px}
+.corr.ok .cv{color:var(--ok)} .corr.mid .cv{color:var(--mid)} .corr.ko .cv{color:var(--ko)}
+.cw{margin:0;padding-left:20px;color:var(--ink)}
+.cs{background:var(--card);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.cs .cl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.cs .sl{font:700 19px/1.55 "Bricolage Grotesque",system-ui,sans-serif;white-space:pre-wrap}
+.cs .sl.hl{color:var(--ok)}
+.ct{color:var(--ink)}
+.ct b{color:var(--accent)}
+.fill{line-height:2.4;font-size:18px}
+select.s{font:700 16px inherit;font-family:inherit;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+select.s.okF{border-color:var(--ok);background:var(--oks)} select.s.koF{border-color:var(--ko);background:var(--kos)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.btn{font:700 16px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.res{border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
+.res.ok{background:var(--oks);color:var(--ok)} .res.mid{background:var(--mids);color:var(--mid)} .res.ko{background:var(--kos);color:var(--ko)}
+.res small{display:block;font-weight:400;color:var(--ink)}
+.row.left{justify-content:flex-start}
+.btn.sel{background:var(--soft);border-color:var(--accent)}
+/* barre de symboles */
+.kbar{display:flex;gap:6px;flex-wrap:wrap;padding-left:calc(1.1em + 8px)}
+.kbar button{font:700 20px "Bricolage Grotesque",sans-serif;min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+/* évaluation blanche */
+.timerbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.timer{font:700 24px "Bricolage Grotesque",sans-serif}
+.timer.low{color:var(--ko)}
+.note{font:700 64px/1 "Bricolage Grotesque",sans-serif;text-align:center}
+.bilan{display:grid;gap:8px}
+.bl{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px;flex-wrap:wrap}
+.bl b{font-size:16px}
+.bl .btn{min-height:38px;padding:6px 12px;font-size:14px}
+/* tableaux et graphiques */
+.items.three{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+table.tp{border-collapse:collapse;font:700 18px "Bricolage Grotesque",sans-serif;margin:4px 0}
+table.tp td,table.tp th{border:2px solid var(--ink);padding:6px 12px;text-align:center;min-width:52px}
+table.tp th{background:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif}
+.figrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.figrow > .txt{flex:1 1 240px;min-width:0}
+svg.gr{width:330px;max-width:100%;height:auto;flex:none;color:var(--ink)}
+svg.gr .g{stroke:var(--line);stroke-width:1}
+svg.gr .ax,svg.mini .ax{stroke:currentColor;stroke-width:2}
+svg.gr .tk{font:700 13px "Atkinson Hyperlegible",sans-serif;fill:var(--muted)}
+svg.gr .nm{font:700 13px "Atkinson Hyperlegible",sans-serif;fill:var(--accent)}
+svg.gr .dr,svg.mini .dr{stroke:currentColor;stroke-width:3;fill:none}
+svg.gr .ds{stroke-dasharray:8 6}
+svg.gr .lb{font:700 14px "Bricolage Grotesque",sans-serif;fill:currentColor;paint-order:stroke;stroke:var(--card);stroke-width:4}
+svg.mini{width:170px;max-width:100%;height:auto;color:var(--ink)}
+svg.mini .pt{fill:currentColor} svg.mini .tk{font:700 13px sans-serif;fill:var(--muted)}
+.ln .lab{font-weight:700;white-space:normal;max-width:100%}
+@media (max-width:520px){ table.tp{font-size:15px} table.tp td,table.tp th{padding:4px 5px;min-width:0} }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><a href="../" id="home">← Mes cours</a><button type="button" id="tomenu" hidden>← Menu de l’exerciseur</button></div>
+  <p class="kick">3e · Évaluation E02 · N12, N13, N14</p>
+  <h1>Préparer l’évaluation</h1>
+  <p class="sub">Images et antécédents : dans un tableau, sur un graphique et par le calcul (évaluation de 40 min). Les mêmes exercices et le même barème que l’évaluation. Calculatrice autorisée.</p>
+</header>
+<main class="wrap" id="main"></main>
+<div class="kbar" id="kbar" hidden></div>
+<script>
+(function(){
+'use strict';
+var main = document.getElementById('main'), tomenu = document.getElementById('tomenu'), kbar = document.getElementById('kbar');
+var MINUS = '−', EPS = 1e-6, KEY = 'eval:3ee02:', PATH = '/exos/3e-e02-eval/';
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function eq(a, b){ return Math.abs(a - b) < EPS; }
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+function num(n){ return String(Math.round(n * 1000) / 1000).replace('.', ','); }
+function pts(x){ return String(Math.round(x * 100) / 100).replace('.', ','); }
+
+/* ---------- questions des vrais sujets : jamais reproduites ---------- */
+// Empreintes (FNV-1a) des données des sujets de toutes les classes (A, B et PAP), produites par _source/exclu_3e_e02.py.
+// Seules les empreintes figurent ici : les nombres des sujets ne sont pas lisibles dans la page.
+var EXCLU = ["0539def2", "0b492138", "2290c8c3", "26fdf75e", "34da98e3", "3abdbfba", "43ddfd9e", "44a0ee76", "517bcfe4", "5a1dabb2", "649bf149", "7ad9b309", "7b15256d", "88367cb7", "8ede483c", "90cfa5f0", "94d975d3", "94dd16bc", "9a1833cb", "9b651d56", "9c651ee9", "9e65220f", "a4d08d3a", "aad55290", "b3a2565c", "b489749e", "b85fe670", "bfe7e1a5", "d44a2dba", "e572611c", "eadc451d", "fc23c656", "fd1bf046"];
+function fnv(s){ var h = 0x811c9dc5, b = unescape(encodeURIComponent(s)); for (var i = 0; i < b.length; i++){ h ^= b.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+function excluded(key){ return EXCLU.indexOf(fnv(key)) > -1; }
+
+/* ---------- champs de saisie et barre de symboles ---------- */
+var lastInput = null;
+function field(cls, ph){
+  var i = el('input', 'w' + (cls ? ' ' + cls : '')); i.type = 'text'; i.autocomplete = 'off'; i.spellcheck = false; i.autocapitalize = 'off';
+  if (ph) i.placeholder = ph;
+  i.addEventListener('focus', function(){ lastInput = i; var ln = i.parentNode; ln.parentNode.insertBefore(kbar, ln.nextSibling); kbar.hidden = false; });
+  return i;
+}
+['×', '÷', '=', ',', '-', '(', ')', '€'].forEach(function(k){
+  var b = el('button', null, k); b.type = 'button'; if (k === '-') b.setAttribute('aria-label', 'moins');
+  b.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  b.onclick = function(){
+    if (!lastInput || lastInput.disabled) return;
+    var a = lastInput.selectionStart == null ? lastInput.value.length : lastInput.selectionStart, z = lastInput.selectionEnd == null ? a : lastInput.selectionEnd;
+    lastInput.value = lastInput.value.slice(0, a) + k + lastInput.value.slice(z);
+    lastInput.focus(); lastInput.setSelectionRange(a + k.length, a + k.length);
+  };
+  kbar.appendChild(b);
+});
+// ok : true (juste), false (faux) ou 'mid' (en partie juste : case orange)
+function mark(input, ok){ input.classList.remove('okF', 'koF', 'midF'); input.classList.add(ok === 'mid' ? 'midF' : ok ? 'okF' : 'koF'); }
+/* ---------- retour détaillé sur chaque case fausse ou incomplète ----------
+   corr() liste sous « Tes réponses à revoir » chaque case rouge ou orange de la question :
+   son intitulé, ce que l'élève a écrit et, si on le repère, ce qui ne va pas dans la forme de la réponse. */
+var NUMRE = /^[+-]?\d+(?:[.,]\d+)?\s*(?:[a-zA-Zéè€²³%°]+\.?)?$/;
+function fieldLabel(i){
+  var ln = i.closest('.ln'), l = ln && ln.querySelector('.lab');
+  if (l) return l.textContent.replace(/\s*:\s*$/, '').trim();
+  if (i.closest('td, th')) return 'Case du tableau';
+  return i.tagName === 'SELECT' ? 'Choix' : 'Réponse';
+}
+function fieldNote(i){
+  var v = String(i.value || '').trim(), ph = i.getAttribute('placeholder') || '';
+  if (i.tagName === 'SELECT') return v ? '' : 'Tu n’as rien choisi.';
+  if (!v) return 'Tu n’as rien écrit : une réponse, même incomplète, peut rapporter des points.';
+  var op = /[×x*÷:\/+\-−]\s*\d/.test(v.replace(/^[+-]/, '')), wantCalc = /calcul|[×÷]/.test(ph) && !/^ex\. a²/.test(ph);
+  if (wantCalc && !op) return 'Il manque le calcul : écris le calcul, puis « = » et le résultat.';
+  if (/=/.test(ph) && op && v.indexOf('=') < 0) return 'Il manque le résultat : termine par « = … ».';
+  if (v.indexOf('=') > -1 && !String(v.split('=').pop()).trim()) return 'Il manque le résultat après « = ».';
+  if (/\d\.\d/.test(v) && !/\d,\d/.test(v)) return 'Pense à la virgule : en France, on écrit 12,5 et non 12.5 (la réponse est quand même lue).';
+  if (i.classList.contains('num') && !NUMRE.test(v)) return 'Écris seulement un nombre (par exemple 12,5), sans calcul ni phrase.';
+  return '';
+}
+function reviewList(parent){
+  var L = [].slice.call(parent.querySelectorAll('input.w.koF, input.w.midF, select.s.koF, select.s.midF'));
+  if (!L.length) return null;
+  var box = el('div', 'crv'); box.appendChild(el('span', 'cl', 'Tes réponses à revoir'));
+  var ul = el('ul', 'cw');
+  L.forEach(function(i){
+    var li = el('li'), v = String(i.value || '').trim();
+    li.appendChild(el('b', null, fieldLabel(i) + ' : '));
+    li.appendChild(document.createTextNode(v ? 'tu as écrit « ' + v + ' »' + (i.classList.contains('midF') ? ' (en partie juste)' : '') : 'pas de réponse'));
+    var n = fieldNote(i); if (n){ li.appendChild(document.createTextNode(' — ')); li.appendChild(el('em', null, n)); }
+    ul.appendChild(li);
+  });
+  box.appendChild(ul); return box;
+}
+function lock(list){ list.forEach(function(x){ x.disabled = true; }); }
+function sel(opts, ph){ var s = el('select', 's'), o0 = el('option', null, ph || '…'); o0.value = ''; s.appendChild(o0); opts.forEach(function(o){ var op = el('option', null, o); op.value = o; s.appendChild(op); }); return s; }
+// Correction d'une question : verdict + ce qui ne va pas + bonne rédaction ligne par ligne + rappel du cours
+function corr(parent, got, max, o){
+  o = o || {}; var full = eq(got, max), k = full ? 'ok' : got > 0 ? 'mid' : 'ko';
+  var c = el('div', 'corr ' + k);
+  c.appendChild(el('div', 'cv', (full ? '✓ Bravo ! ' : got > 0 ? 'Presque ! ' : '✗ ') + pts(got) + ' / ' + pts(max) + ' point' + (max > 1 ? 's' : '')));
+  if (!full && o.why && o.why.length){ var ul = el('ul', 'cw'); o.why.forEach(function(w){ ul.appendChild(el('li', null, w)); }); c.appendChild(ul); }
+  if (!full && !o.noReview){ var rv = reviewList(parent); if (rv) c.appendChild(rv); }
+  if (o.sol && (!full || o.always)){
+    var s = el('div', 'cs'); s.appendChild(el('span', 'cl', o.solTitle || 'La bonne rédaction'));
+    o.sol.forEach(function(l, i){ s.appendChild(el('div', 'sl' + (i === o.sol.length - 1 && !o.noHl ? ' hl' : ''), l)); });
+    c.appendChild(s);
+  }
+  if (o.tip && !full){ var t = el('div', 'ct'); t.appendChild(el('b', null, '💡 À retenir : ')); t.appendChild(document.createTextNode(o.tip)); c.appendChild(t); }
+  parent.appendChild(c); return c;
+}
+function itemState(item, got, max){ item.classList.add(eq(got, max) ? 'okI' : got > 0 ? 'midI' : 'koI'); }
+function line(it, lab, ph, cls){ var ln = el('div', 'ln'); if (lab) ln.appendChild(el('span', 'lab', lab)); var f = field(cls || '', ph); ln.appendChild(f); it.appendChild(ln); return f; }
+
+/* ---------- lecture des réponses ---------- */
+
+/* ---------- lecture des réponses ---------- */
+// nombre : « 15 », « 15,5 », « 37,50 € », « 4 h »
+function val(s){
+  s = String(s || '').replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/\./g, ',').replace(/^=/, '');
+  var m = /^([+-]?\d+(?:,\d+)?)[a-zA-Zéè€²%]*$/.exec(s);
+  return m ? parseFloat(m[1].replace(',', '.')) : null;
+}
+// calcul écrit avec × ÷ (ou x * : /) et éventuellement « = résultat » : {v: valeur, nums: [nombres écrits]}
+function calc(s){
+  s = String(s || '').replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/[€a-wyzA-WYZéèh]+/g, '');
+  s = s.split('=')[0];
+  if (!s || !/^[\d,.()+\-×÷xX*:\/]+$/.test(s)) return null;
+  var nums = (s.match(/\d+(?:[,.]\d+)?/g) || []).map(function(t){ return parseFloat(t.replace(',', '.')); });
+  var js = s.replace(/,/g, '.').replace(/[×xX]/g, '*').replace(/[÷:]/g, '/');
+  if (!/^[\d.()+\-*\/]+$/.test(js)) return null;
+  try { var v = Function('"use strict";return (' + js + ')')(); return isFinite(v) ? {v: v, nums: nums} : null; } catch(e){ return null; }
+}
+function usesAll(c, list){ var rest = c.nums.slice(); return list.every(function(x){ var k = rest.findIndex(function(y){ return eq(y, x); }); if (k < 0) return false; rest.splice(k, 1); return true; }); }
+// produit « 3 × 7 = 21 »
+function prod(s){ var c = calc(s); if (!c || c.nums.length < 2) return null; var r = String(s).split('='); return {v: c.v, nums: c.nums.slice(0, 2), res: r.length > 1 ? val(r[1]) : null}; }
+function key2(a, b){ return [num(a), num(b)].sort().join('|'); }
+function kq4(a, b, d){ return 'q4:' + key2(a, b) + '|' + num(d); }
+function kmul(a, b){ return 'mul:' + key2(a, b); }
+function freshK(gen, keysOf){ var x, n = 0; do { x = gen(); } while (keysOf(x).some(excluded) && ++n < 80); return x; }
+function eur(x){ return eq(x, Math.round(x)) ? num(x) : (Math.round(x * 100) / 100).toFixed(2).replace('.', ','); }
+
+/* ---------- tableaux et graphiques ---------- */
+function tab(rows){ // rows : [[en-tête, v1, v2], [en-tête, v1, v2]]
+  var t = el('table', 'tp');
+  rows.forEach(function(r){ var tr = el('tr'); r.forEach(function(c, k){ tr.appendChild(el(k === 0 && r.length > 2 && rows[0][0] !== '' ? 'th' : 'td', null, c)); }); t.appendChild(tr); });
+  return t;
+}
+var NS = 'http://www.w3.org/2000/svg';
+function S(svg, t, at, txt){ var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+// repère quadrillé : o = {nx, ny, px, py, ex, ey, nomx, nomy, lines: [{a, b, x1, dash, lab}]} ; une droite y = a·x + b
+function graph(o){
+  var c = 30, L = 46, B = 34, T = 22, W = L + o.nx * c + 34, H = T + o.ny * c + B;
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'gr');
+  function X(x){ return L + x / o.px * c; } function Y(y){ return T + (o.ny - y / o.py) * c; }
+  for (var i = 0; i <= o.nx; i++) S(svg, 'line', {x1: L + i * c, y1: T, x2: L + i * c, y2: T + o.ny * c, 'class': 'g'});
+  for (i = 0; i <= o.ny; i++) S(svg, 'line', {x1: L, y1: T + i * c, x2: L + o.nx * c, y2: T + i * c, 'class': 'g'});
+  S(svg, 'line', {x1: L, y1: T + o.ny * c, x2: L + o.nx * c + 14, y2: T + o.ny * c, 'class': 'ax'});
+  S(svg, 'line', {x1: L, y1: T + o.ny * c, x2: L, y2: T - 12, 'class': 'ax'});
+  for (i = 1; i <= o.nx; i++) if (i % o.ex === 0) S(svg, 'text', {x: L + i * c, y: T + o.ny * c + 18, 'text-anchor': 'middle', 'class': 'tk'}, num(i * o.px));
+  for (i = 1; i <= o.ny; i++) if (i % o.ey === 0) S(svg, 'text', {x: L - 6, y: T + (o.ny - i) * c + 5, 'text-anchor': 'end', 'class': 'tk'}, num(i * o.py));
+  S(svg, 'text', {x: L - 6, y: T + o.ny * c + 18, 'text-anchor': 'end', 'class': 'tk'}, '0');
+  S(svg, 'text', {x: L + o.nx * c + 14, y: T + o.ny * c - 6, 'text-anchor': 'end', 'class': 'nm'}, o.nomx);
+  S(svg, 'text', {x: L + 6, y: T - 4, 'class': 'nm'}, o.nomy);
+  (o.lines || []).forEach(function(d){
+    var xm = Math.min(o.nx * o.px, (o.ny * o.py - d.b) / d.a);
+    S(svg, 'line', {x1: X(0), y1: Y(d.b), x2: X(xm), y2: Y(d.a * xm + d.b), 'class': 'dr' + (d.dash ? ' ds' : '')});
+    if (d.lab) S(svg, 'text', {x: X(xm * d.t) + (d.dx || 6), y: Y(d.a * xm * d.t + d.b) + (d.dy || -8), 'class': 'lb', 'text-anchor': d.anchor || 'start'}, d.lab);
+  });
+  return svg;
+}
+// petit graphique sans graduation (exercice 4)
+function mini(type){
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 170 130'); svg.setAttribute('class', 'mini');
+  S(svg, 'line', {x1: 18, y1: 112, x2: 160, y2: 112, 'class': 'ax'}); S(svg, 'line', {x1: 18, y1: 112, x2: 18, y2: 8, 'class': 'ax'});
+  S(svg, 'text', {x: 8, y: 126, 'class': 'tk'}, 'O');
+  var s = type.s;
+  if (type.k === 'O') S(svg, 'line', {x1: 18, y1: 112, x2: 150, y2: 112 - 132 * s, 'class': 'dr'});
+  if (type.k === 'B') S(svg, 'line', {x1: 18, y1: 112 - type.b, x2: 150, y2: 112 - type.b - 132 * s, 'class': 'dr'});
+  if (type.k === 'C') S(svg, 'path', {d: 'M18 112 Q 110 ' + (112 - 4) + ' 150 ' + (112 - 98), 'class': 'dr', fill: 'none'});
+  if (type.k === 'P') [1, 2, 3, 4].forEach(function(i){ S(svg, 'circle', {cx: 18 + 30 * i, cy: 112 - 30 * i * s, r: 4.5, 'class': 'pt'}); });
+  if (type.k === 'Q') [[30, 20], [60, 48], [90, 62], [120, 70]].forEach(function(p){ S(svg, 'circle', {cx: 18 + p[0], cy: 112 - p[1], r: 4.5, 'class': 'pt'}); });
+  return svg;
+}
+/* ---------- lecture des réponses propres aux fonctions ---------- */
+// liste de nombres : « -2 et 4 », « -2 ; 4 », « x = -2 ou x = 4 »
+function liste(s){
+  s = String(s || '').replace(/[−–—]/g, '-').replace(/x\s*=/gi, ' ');
+  var parts = s.split(/\s+et\s+|;|\s+ou\s+|\s{2,}|\n/i).map(function(t){ return t.trim(); }).filter(Boolean);
+  var out = []; for (var i = 0; i < parts.length; i++){ var v = valx(parts[i]); if (v === null) return null; out.push(v); }
+  return out;
+}
+// nombre, éventuellement en fraction : « -4 ÷ 3 », « -4/3 », « 1,5 »
+function valx(s){
+  s = String(s || '').replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/^x=/i, '').replace(/^=/, '');
+  var m = /^([+-]?)\(?([+-]?\d+(?:[.,]\d+)?)\)?[÷:\/]\(?([+-]?\d+(?:[.,]\d+)?)\)?$/.exec(s);
+  if (m){ var a = parseFloat(m[2].replace(',', '.')), b = parseFloat(m[3].replace(',', '.')); if (!b) return null; return (m[1] === '-' ? -1 : 1) * a / b; }
+  return val(s);
+}
+// expression affine en x (ou n) : {a, b} pour a·x + b, ou null
+function affx(s){
+  s = String(s || '').replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/[×*]/g, '*').replace(/[÷:]/g, '/').replace(/,/g, '.').replace(/n/g, 'x');
+  if (!s || /[^0-9x.+\-*\/()]/.test(s)) return null;
+  var i = 0;
+  function peek(){ return s[i]; }
+  function num(){ var m = /^\d+(?:\.\d+)?/.exec(s.slice(i)); if (!m) return null; i += m[0].length; return parseFloat(m[0]); }
+  function factor(){
+    var c = peek();
+    if (c === '-'){ i++; var f = factor(); return f && {a: -f.a, b: -f.b}; }
+    if (c === '+'){ i++; return factor(); }
+    if (c === '('){ i++; var e = expr(); if (!e || s[i] !== ')') return null; i++; return e; }
+    if (c === 'x'){ i++; return {a: 1, b: 0}; }
+    var v = num(); if (v === null) return null; return {a: 0, b: v};
+  }
+  function term(){
+    var f = factor(); if (!f) return null;
+    for (;;){
+      var c = peek();
+      if (c === '*' || c === '/' || c === 'x' || c === '('){
+        if (c === '*' || c === '/') i++;
+        var g = factor(); if (!g) return null;
+        if (c === '/'){ if (g.a !== 0 || g.b === 0) return null; f = {a: f.a / g.b, b: f.b / g.b}; }
+        else { if (f.a !== 0 && g.a !== 0) return null; f = f.a !== 0 ? {a: f.a * g.b, b: f.b * g.b} : {a: g.a * f.b, b: g.b * f.b}; }
+      } else return f;
+    }
+  }
+  function expr(){
+    var t = term(); if (!t) return null;
+    while (peek() === '+' || peek() === '-'){ var o = s[i++], u = term(); if (!u) return null; t = o === '+' ? {a: t.a + u.a, b: t.b + u.b} : {a: t.a - u.a, b: t.b - u.b}; }
+    return t;
+  }
+  var r = expr(); return r && i === s.length ? r : null;
+}
+// équation affine : {L, R, sol} (sol : solution, null si 0 ou une infinité)
+function equ(s){
+  var p = String(s || '').split('='); if (p.length !== 2) return null;
+  var L = affx(p[0]), R = affx(p[1]); if (!L || !R) return null;
+  var A = L.a - R.a, B = R.b - L.b; return {L: L, R: R, sol: Math.abs(A) < EPS ? null : B / A};
+}
+function okv(v, w){ return v !== null && v !== undefined && eq(v, w); }
+function same(P, Q){ return eq(P.a, Q.a) && eq(P.b, Q.b); }
+function aff(a, b, v){ v = v || 'x'; var s = (a === 1 ? '' : a === -1 ? '−' : num(a)) + v; return b > 0 ? s + ' + ' + num(b) : b < 0 ? s + ' − ' + num(-b) : s; }
+function nm(x){ return x < 0 ? '−' + num(-x) : num(x); }
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = a % b; a = b; b = t; } return a; }
+function fr(p, q){ if (q < 0){ p = -p; q = -q; } var g = gcd(p, q); p /= g; q /= g; return q === 1 ? nm(p) : (p < 0 ? '−' : '') + Math.abs(p) + ' ÷ ' + q; }
+function lst(a){ a = a.slice().sort(function(x, y){ return x - y; }); return a.length > 1 ? a.slice(0, -1).map(nm).join(', ') + ' et ' + nm(a[a.length - 1]) : nm(a[0]); }
+// notation d'une liste d'antécédents : 0,5 par bonne valeur, moins 0,5 par valeur fausse (au moins 0)
+function scoreListe(got, want, per){
+  if (!got) return {g: 0, ok: 0, bad: 0};
+  var rest = want.slice(), ok = 0, bad = 0;
+  got.forEach(function(v){ var k = rest.findIndex(function(w){ return eq(w, v); }); if (k > -1){ ok++; rest.splice(k, 1); } else bad++; });
+  return {g: Math.max(0, (ok - bad) * per), ok: ok, bad: bad};
+}
+
+/* ============ Exercice 1 : question de cours (1,5 point) ============ */
+var COURS = [
+  {n: 12, q: 'Si f(a) = b, comment appelle-t-on b ? et a ? Combien d’images un nombre a-t-il par f, et combien d’antécédents peut-il avoir ?',
+   good: 'b est l’image de a par f, et a est un antécédent de b par f ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
+   bad: ['a est l’image de b par f, et b est un antécédent de a par f ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
+         'b est l’image de a par f, et a est un antécédent de b par f ; un nombre peut avoir plusieurs images, mais il a toujours un seul antécédent.',
+         'b est l’image de a par f, et a est un antécédent de b par f ; un nombre a une seule image, et il a toujours au moins un antécédent.'],
+   parts: ['b est l’image de a', 'a est un antécédent de b', 'une seule image ; aucun, un ou plusieurs antécédents']},
+  {n: 12, q: 'Dans un tableau de valeurs d’une fonction f, que lit-on sur la première ligne ? sur la deuxième ? Comment trouve-t-on tous les antécédents d’un nombre ?',
+   good: 'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, à chaque fois qu’il apparaît, et on remonte.',
+   bad: ['Sur la première ligne, on lit des images f(x) ; sur la deuxième, les nombres x ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, à chaque fois qu’il apparaît, et on remonte.',
+         'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la première ligne et on descend.',
+         'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, la première fois qu’il apparaît seulement, et on remonte.'],
+   parts: ['1re ligne : les nombres x', '2e ligne : leurs images f(x)', 'antécédents : repérer le nombre en bas, à chaque fois, et remonter']},
+  {n: 14, q: 'Explique comment on calcule l’antécédent d’un nombre b par une fonction f donnée par une formule, puis comment on vérifie le résultat.',
+   good: 'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
+   bad: ['On calcule f(b), on écrit le résultat (c’est l’antécédent de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
+         'On écrit l’équation f(x) = b, on la résout (sa solution est l’image de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
+         'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on vérifie en calculant l’image de b : on doit retrouver le nombre trouvé.'],
+   parts: ['écrire l’équation f(x) = b', 'la résoudre', 'vérifier : l’image de la solution est b']},
+  {n: 14, q: 'Quelle est la différence entre calculer l’image d’un nombre par une fonction f et calculer un antécédent d’un nombre b par f ?',
+   good: 'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on écrit l’équation f(x) = b et on la résout.',
+   bad: ['Pour l’image, on écrit l’équation f(x) = b et on la résout ; pour un antécédent de b, on remplace x par b dans la formule et on calcule.',
+         'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on remplace x par b dans la formule et on calcule.',
+         'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on écrit l’équation f(b) = x et on la résout.'],
+   parts: ['image : remplacer x et calculer', 'antécédent : écrire f(x) = b', 'puis résoudre l’équation']}
+];
+function exCours(only){
+  var pool = only ? COURS.filter(function(c){ return c.n === only; }) : COURS, Q = pick(pool), box = el('div', 'items'), it = el('div', 'item');
+  it.appendChild(el('div', 'q', Q.q)); it.appendChild(el('p', 'consigne', 'Sur ta copie, tu l’écris toi-même. Ici, choisis la seule phrase entièrement juste (lis-les bien : une erreur d’un mot suffit).'));
+  var opts = shuffle([Q.good].concat(Q.bad)), rs = [], nmz = 'c' + Math.random().toString(36).slice(2);
+  opts.forEach(function(o){ var lb = el('label', 'ln'), r = el('input'); r.type = 'radio'; r.name = nmz; r.value = o; lb.appendChild(r); lb.appendChild(el('span', null, o)); lb.style.alignItems = 'flex-start'; it.appendChild(lb); rs.push(r); });
+  box.appendChild(it);
+  return {box: box, max: 1.5, fill: function(){ rs.forEach(function(r){ r.checked = r.value === Q.good; }); }, check: function(){
+    var ch = rs.filter(function(r){ return r.checked; })[0], ok = !!ch && ch.value === Q.good; lock(rs);
+    var g = ok ? 1.5 : 0; itemState(it, g, 1.5);
+    corr(it, g, 1.5, {why: [ch ? 'Cette phrase contient une erreur. Il faut les trois éléments : ' + Q.parts.join(' ; ') + '.' : 'Aucune phrase choisie.'], sol: [Q.good], solTitle: 'La bonne réponse (0,5 point par élément sur ta copie)', noHl: true, tip: 'apprends la phrase du cours : ' + Q.parts.join(', ') + '.'});
+    return g;
+  }};
+}
+
+/* ============ Exercice 2 : lire dans un tableau de valeurs (3,5 points) ============ */
+function genTab(){
+  return freshK(function(){
+    var a = pick([1, -1]), p = rnd(-1, 3), q = a > 0 ? rnd(-5, 2) : rnd(2, 7), x0 = p - rnd(2, 4), xs = [], ys = [];
+    for (var x = x0; x < x0 + 8; x++){ xs.push(x); ys.push(a * (x - p) * (x - p) + q); }
+    return {xs: xs, ys: ys, p: p, q: q};
+  }, function(T){ return ['tab:' + T.ys.join(';')]; });
+}
+function antTab(T, y){ return T.xs.filter(function(x, i){ return T.ys[i] === y; }); }
+function exTab(){
+  var T = genTab(), box = el('div', 'items'), it = el('div', 'item');
+  var cnt = {}; T.ys.forEach(function(y){ cnt[y] = (cnt[y] || 0) + 1; });
+  var dbl = shuffle(Object.keys(cnt).filter(function(y){ return cnt[y] === 2; }).map(Number)), one = T.q;
+  var ixs = shuffle(T.xs.slice()), xa = ixs[0], xb = ixs[1], xe = ixs[2], xm = ixs[3];
+  var yc = dbl[0], ya = T.ys[T.xs.indexOf(xa)], yb = T.ys[T.xs.indexOf(xb)], ye = T.ys[T.xs.indexOf(xe)], ym = T.ys[T.xs.indexOf(xm)];
+  it.appendChild(el('p', null, 'Voici un tableau de valeurs d’une fonction f.'));
+  it.appendChild(tab([['x'].concat(T.xs.map(nm)), ['f(x)'].concat(T.ys.map(nm))]));
+  var fa = line(it, '1. L’image de ' + nm(xa) + ' par f :', 'nombre', 'num');
+  var fb = line(it, '2. f(' + nm(xb) + ') =', 'nombre', 'num');
+  var fc = line(it, '3. Tous les antécédents de ' + nm(yc) + ' par f :', 'ex. 2 et 5');
+  var fd = line(it, '4. Tous les antécédents de ' + nm(one) + ' par f :', 'ex. 2 et 5');
+  var good5 = nm(xe) + ' est un antécédent de ' + nm(ye) + ' par f.';
+  var l5 = el('div', 'ln'), s5 = sel(shuffle([good5, nm(ye) + ' est un antécédent de ' + nm(xe) + ' par f.', nm(xe) + ' est l’image de ' + nm(ye) + ' par f.', nm(ye) + ' a pour image ' + nm(xe) + ' par f.']), 'phrase');
+  l5.appendChild(el('span', 'lab', '5. Traduis f(' + nm(xe) + ') = ' + nm(ye) + ' avec le mot « antécédent » :')); l5.appendChild(s5); it.appendChild(l5);
+  var good6 = 'Non : ' + nm(ym) + ' est l’image de ' + nm(xm) + ', il a lu le tableau à l’envers.';
+  var l6 = el('div', 'ln'), s6 = sel(shuffle([good6, 'Oui : le nombre écrit sous ' + nm(xm) + ' est son antécédent.', 'Oui : un nombre n’a qu’un seul antécédent.', 'Non : ' + nm(xm) + ' n’a pas d’image dans le tableau.']), 'ta réponse');
+  l6.appendChild(el('span', 'lab', '6. Max affirme : « L’antécédent de ' + nm(xm) + ' par f est ' + nm(ym) + '. » A-t-il raison ?')); l6.appendChild(s6); it.appendChild(l6);
+  box.appendChild(it);
+  var Ac = antTab(T, yc), Ad = antTab(T, one), Am = antTab(T, xm);
+  return {box: box, max: 3.5, fill: function(){ fa.value = nm(ya); fb.value = nm(yb); fc.value = Ac.map(nm).join(' et '); fd.value = Ad.map(nm).join(' et '); s5.value = good5; s6.value = good6; }, check: function(){
+    var va = val(fa.value), vb = val(fb.value), oa = va !== null && eq(va, ya), ob = vb !== null && eq(vb, yb);
+    var c = scoreListe(liste(fc.value), Ac, .5), d = scoreListe(liste(fd.value), Ad, .5);
+    var o5 = s5.value === good5, o6 = s6.value === good6;
+    lock([fa, fb, fc, fd, s5, s6]); mark(fa, oa); mark(fb, ob); mark(fc, eq(c.g, 1) ? true : c.g > 0 ? 'mid' : false); mark(fd, eq(d.g, .5)); mark(s5, o5); mark(s6, o6);
+    var g = (oa ? .5 : 0) + (ob ? .5 : 0) + c.g + d.g + (o5 ? .5 : 0) + (o6 ? .5 : 0); itemState(it, g, 3.5);
+    var why = [];
+    if (!oa) why.push('1. Je repère ' + nm(xa) + ' dans la ligne du haut et je descends : l’image est ' + nm(ya) + '.');
+    if (!ob) why.push('2. f(' + nm(xb) + ') se lit sous ' + nm(xb) + ' : ' + nm(yb) + '.');
+    if (!eq(c.g, 1)) why.push('3. ' + nm(yc) + ' apparaît deux fois dans la ligne du bas : ses antécédents sont ' + lst(Ac) + (c.ok === 1 && !c.bad ? ' (tu en as trouvé un seul : 0,5 point sur 1).' : c.bad ? ' (un nombre en trop enlève 0,5 point).' : '.'));
+    if (!eq(d.g, .5)) why.push('4. ' + nm(one) + ' n’apparaît qu’une fois dans la ligne du bas : son seul antécédent est ' + lst(Ad) + '.');
+    if (!o5) why.push('5. f(' + nm(xe) + ') = ' + nm(ye) + ' : ' + nm(ye) + ' est l’image de ' + nm(xe) + ', donc ' + nm(xe) + ' est un antécédent de ' + nm(ye) + '.');
+    if (!o6) why.push('6. ' + nm(ym) + ' est sous ' + nm(xm) + ' : c’est son image. ' + (Am.length ? 'Les antécédents de ' + nm(xm) + ' se lisent en partant de la ligne du bas : ' + lst(Am) + '.' : nm(xm) + ' n’est pas dans la ligne du bas : on ne peut pas lire ses antécédents.'));
+    corr(it, g, 3.5, {why: why, sol: ['1. ' + nm(ya) + '   2. f(' + nm(xb) + ') = ' + nm(yb), '3. ' + lst(Ac) + '   4. ' + lst(Ad), '5. ' + good5, '6. ' + good6], noHl: true, tip: 'image : je pars du haut et je descends ; antécédents : je pars du bas, je regarde TOUTE la ligne, et je remonte.'});
+    return g;
+  }};
+}
+
+/* ============ Exercice 3 : lire sur une courbe (5 points en ligne, + 0,5 pour les traits sur la copie) ============ */
+// [k num, k dén, r1, r2, r3, c, x0, x1, {y: [2 antécédents]}, {y: [1 antécédent]}, min, max] : f(x) = k(x−r1)(x−r2)(x−r3) + c
+var CRB = [[1,12,-4,-2,3,-1,-3,4,{"-3":[0,2],"-1":[-2,3]},{"3":[4]},-3.503,3.0],[1,12,-4,-2,3,1,-3,4,{"-1":[0,2],"1":[-2,3]},{"5":[4]},-1.503,5.0],[1,12,-4,1,3,-3,-2,5,{"-3":[1,3],"-1":[-1,4]},{"3":[5]},-3.503,3.0],[1,12,-4,1,3,-2,-2,5,{"-2":[1,3],"0":[-1,4]},{"4":[5]},-2.503,4.0],[1,12,-4,1,3,-1,-2,5,{"-1":[1,3],"1":[-1,4]},{"5":[5]},-1.503,5.0],[1,12,-3,-1,4,-1,-2,5,{"-3":[1,3],"-1":[-1,4]},{"3":[5]},-3.503,3.0],[1,12,-3,-1,4,0,-2,5,{"-2":[1,3],"0":[-1,4]},{"4":[5]},-2.503,4.0],[1,12,-3,-1,4,1,-2,5,{"-1":[1,3],"1":[-1,4]},{"5":[5]},-1.503,5.0],[1,12,-3,2,4,-3,-1,6,{"-3":[2,4],"-1":[0,5]},{"3":[6]},-3.503,3.0],[1,12,-3,2,4,-1,-1,6,{"-1":[2,4],"1":[0,5]},{"5":[6]},-1.503,5.0],[1,12,-3,2,4,1,-4,3,{"1":[-3,2],"3":[-2,0]},{"-3":[-4]},-3.0,3.503],[1,12,-3,2,4,2,-4,3,{"2":[-3,2],"4":[-2,0]},{"-2":[-4]},-2.0,4.503],[1,12,-2,0,5,-1,-1,6,{"-3":[2,4],"-1":[0,5]},{"3":[6]},-3.503,3.0],[1,12,-2,0,5,1,-1,6,{"-1":[2,4],"1":[0,5]},{"5":[6]},-1.503,5.0],[1,12,-2,0,5,3,-4,3,{"1":[-3,2],"3":[-2,0]},{"-3":[-4]},-3.0,3.503],[1,12,-1,4,6,1,-2,5,{"1":[-1,4],"3":[0,2]},{"-3":[-2]},-3.0,3.503],[1,12,-1,4,6,2,-2,5,{"2":[-1,4],"4":[0,2]},{"-2":[-2]},-2.0,4.503],[-1,12,-4,-2,3,0,-3,4,{"0":[-2,3],"2":[0,2]},{"-4":[4]},-4.0,2.503],[-1,12,-4,-2,3,1,-3,4,{"1":[-2,3],"3":[0,2]},{"-3":[4]},-3.0,3.503],[-1,12,-4,-2,3,2,-3,4,{"2":[-2,3],"4":[0,2]},{"-2":[4]},-2.0,4.503],[-1,12,-4,1,3,2,-2,5,{"0":[-1,4],"2":[1,3]},{"-4":[5]},-4.0,2.503],[-1,12,-3,-1,4,0,-2,5,{"0":[-1,4],"2":[1,3]},{"-4":[5]},-4.0,2.503],[-1,12,-3,-1,4,2,-2,5,{"2":[-1,4],"4":[1,3]},{"-2":[5]},-2.0,4.503],[-1,12,-3,2,4,0,-4,3,{"-2":[-2,0],"0":[-3,2]},{"4":[-4]},-2.503,4.0],[-1,12,-3,2,4,1,-4,3,{"-1":[-2,0],"1":[-3,2]},{"5":[-4]},-1.503,5.0],[-1,12,-3,2,4,3,-1,6,{"1":[0,5],"3":[2,4]},{"-3":[6]},-3.0,3.503],[-1,12,-2,0,5,-2,-4,3,{"-2":[-2,0],"0":[-3,2]},{"4":[-4]},-2.503,4.0],[-1,12,-2,0,5,-1,-4,3,{"-1":[-2,0],"1":[-3,2]},{"5":[-4]},-1.503,5.0],[-1,12,-2,0,5,1,-1,6,{"1":[0,5],"3":[2,4]},{"-3":[6]},-3.0,3.503],[-1,12,-2,0,5,2,-1,6,{"2":[0,5],"4":[2,4]},{"-2":[6]},-2.0,4.503],[-1,12,-1,4,6,-1,-2,5,{"-3":[0,2],"-1":[-1,4]},{"3":[-2]},-3.503,3.0],[-1,12,-1,4,6,0,-2,5,{"-2":[0,2],"0":[-1,4]},{"4":[-2]},-2.503,4.0],[-1,12,-1,4,6,1,-2,5,{"-1":[0,2],"1":[-1,4]},{"5":[-2]},-1.503,5.0]];
+function genCrb(){
+  return freshK(function(){
+    var t = pick(CRB), k = t[0] / t[1];
+    var f = function(x){ return k * (x - t[2]) * (x - t[3]) * (x - t[4]) + t[5]; };
+    return {t: t, f: f, x0: t[6], x1: t[7], deux: t[8], un: t[9], mn: t[10], mx: t[11]};
+  }, function(C){ return ['crb:' + C.x0 + '|' + C.x1 + '|' + num(C.f(0))]; });
+}
+function curveSvg(C){
+  var c = 30, ymin = -4, ymax = 5, L = 22, T = 16, W = L + (C.x1 - C.x0) * c + 30, H = T + (ymax - ymin) * c + 24;
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'gr');
+  function X(x){ return L + (x - C.x0) * c; } function Y(y){ return T + (ymax - y) * c; }
+  for (var x = C.x0; x <= C.x1; x++) S(svg, 'line', {x1: X(x), y1: Y(ymax), x2: X(x), y2: Y(ymin), 'class': 'g'});
+  for (var y = ymin; y <= ymax; y++) S(svg, 'line', {x1: X(C.x0), y1: Y(y), x2: X(C.x1), y2: Y(y), 'class': 'g'});
+  S(svg, 'line', {x1: X(C.x0), y1: Y(0), x2: X(C.x1) + 16, y2: Y(0), 'class': 'ax'}); S(svg, 'line', {x1: X(0), y1: Y(ymin), x2: X(0), y2: Y(ymax) - 12, 'class': 'ax'});
+  for (x = C.x0; x <= C.x1; x++) if (x) S(svg, 'text', {x: X(x), y: Y(0) + 16, 'text-anchor': 'middle', 'class': 'tk'}, nm(x));
+  for (y = ymin; y <= ymax; y++) if (y) S(svg, 'text', {x: X(0) - 5, y: Y(y) + 5, 'text-anchor': 'end', 'class': 'tk'}, nm(y));
+  S(svg, 'text', {x: X(0) - 5, y: Y(0) + 16, 'text-anchor': 'end', 'class': 'tk'}, '0');
+  var d = '';
+  for (var i = 0; i <= 140; i++){ var xx = C.x0 + (C.x1 - C.x0) * i / 140; d += (i ? ' L' : 'M') + X(xx).toFixed(1) + ' ' + Y(C.f(xx)).toFixed(1); }
+  S(svg, 'path', {d: d, 'class': 'dr'});
+  [C.x0, C.x1].forEach(function(x){ S(svg, 'circle', {cx: X(x), cy: Y(C.f(x)), r: 4, fill: 'currentColor'}); });
+  var xl = C.f(C.x1) > 0 ? C.x1 - .7 : C.x0 + .7, yl = C.f(xl);
+  S(svg, 'text', {x: X(xl), y: Y(yl + (yl < 3.5 ? .7 : -.9)), 'class': 'lb', 'text-anchor': 'middle'}, 'Cf');
+  return svg;
+}
+function exCrb(){
+  var C = genCrb(), box = el('div', 'items'), it = el('div', 'item'), fr0 = el('div', 'figrow'), tx = el('div', 'txt');
+  var ks2 = shuffle(Object.keys(C.deux)), y2 = Number(ks2[0]), y0 = Number(ks2[1]), y1 = Number(pick(Object.keys(C.un)));
+  var ints = []; for (var x = C.x0; x <= C.x1; x++) if (x && Number.isInteger(C.f(x) * 2)) ints.push(x);
+  var full = ints.filter(function(x){ return Number.isInteger(C.f(x)); }), half = ints.filter(function(x){ return !Number.isInteger(C.f(x)); });
+  var a = pick(full), b = half.length ? pick(half) : pick(full.filter(function(x){ return x !== a; }));
+  var cand = ints.filter(function(u){ var v = C.f(u); return Number.isInteger(v) && v >= C.x0 && v <= C.x1 && Math.abs(C.f(v) - u) > .2; });
+  var u = cand.length ? pick(cand) : null, onM = !u;
+  if (!u){ u = pick(full); }
+  var Mx = onM ? u : C.f(u), My = onM ? C.f(u) : u;
+  tx.appendChild(el('p', null, 'La courbe Cf représente une fonction f définie pour x compris entre ' + nm(C.x0) + ' et ' + nm(C.x1) + '. Sur ta copie, laisse apparaître tes traits de lecture (0,5 point).'));
+  fr0.appendChild(tx); fr0.appendChild(curveSvg(C)); it.appendChild(fr0);
+  var f0 = line(it, '1. f(0) =', 'nombre', 'num'), fa = line(it, '2. f(' + nm(a) + ') =', 'nombre', 'num'), fb = line(it, '   L’image de ' + nm(b) + ' est', 'nombre', 'num');
+  var f2 = line(it, '3. Tous les antécédents de ' + nm(y2) + ' :', 'ex. 2 et 5'), f1 = line(it, '4. Tous les antécédents de ' + nm(y1) + ' :', 'ex. 2 et 5');
+  var fe = line(it, '5. Solutions de l’équation f(x) = ' + nm(y0) + ' :', 'ex. x = 2 ou x = 5'), fs = line(it, '6. Un nombre qui n’a aucun antécédent par f :', 'nombre', 'num');
+  var l7 = el('div', 'ln'), s7 = sel(['oui', 'non'], 'oui ou non'); l7.appendChild(el('span', 'lab', '7. Le point M(' + nm(Mx) + ' ; ' + nm(My) + ') est-il sur Cf ?')); l7.appendChild(s7); it.appendChild(l7);
+  var fM = line(it, '   Justification : f(' + nm(Mx) + ') =', 'nombre', 'num');
+  box.appendChild(it);
+  var A2 = C.deux[y2], A1 = C.un[y1], A0 = C.deux[y0];
+  return {box: box, max: 5, fill: function(){ f0.value = num(C.f(0)); fa.value = num(C.f(a)); fb.value = num(C.f(b)); f2.value = A2.join(' et '); f1.value = A1.join(' et '); fe.value = 'x = ' + A0.join(' ou x = '); fs.value = String(Math.ceil(C.mx) + 1); s7.value = onM ? 'oui' : 'non'; fM.value = num(C.f(Mx)); }, check: function(){
+    var o0 = okv(val(f0.value), C.f(0)), oa = okv(val(fa.value), C.f(a)), ob = okv(val(fb.value), C.f(b));
+    var r2 = scoreListe(liste(f2.value), A2, .5), r1 = scoreListe(liste(f1.value), A1, .5), r0 = scoreListe(liste(fe.value), A0, .25);
+    var vs = val(fs.value), os = vs !== null && (vs > C.mx + .01 || vs < C.mn - .1), o7 = s7.value === (onM ? 'oui' : 'non'), oM = okv(val(fM.value), C.f(Mx));
+    lock([f0, fa, fb, f2, f1, fe, fs, s7, fM]);
+    mark(f0, o0); mark(fa, oa); mark(fb, ob); mark(f2, eq(r2.g, 1) ? true : r2.g > 0 ? 'mid' : false); mark(f1, eq(r1.g, .5)); mark(fe, eq(r0.g, .5) ? true : r0.g > 0 ? 'mid' : false); mark(fs, os); mark(s7, o7); mark(fM, oM);
+    var g = (o0 ? .5 : 0) + (oa ? .5 : 0) + (ob ? .5 : 0) + r2.g + r1.g + r0.g + (os ? .5 : 0) + (o7 ? .5 : 0) + (oM ? .5 : 0); itemState(it, g, 5);
+    var why = [];
+    if (!o0) why.push('1. f(0) : la courbe coupe l’axe des ordonnées à ' + nm(C.f(0)) + '.');
+    if (!oa) why.push('2. Je pars de ' + nm(a) + ' sur l’axe horizontal, je vais à la courbe, puis à l’axe vertical : ' + nm(C.f(a)) + '.');
+    if (!ob) why.push('2. Pour ' + nm(b) + ', on arrive au milieu d’un carreau : ' + num(C.f(b)).replace(/^-/, '−') + '.');
+    if (!eq(r2.g, 1)) why.push('3. La droite horizontale à la hauteur ' + nm(y2) + ' coupe la courbe deux fois : ' + lst(A2) + (r2.ok === 1 && !r2.bad ? ' (il en manquait un : 0,5 point sur 1).' : '.'));
+    if (!eq(r1.g, .5)) why.push('4. À la hauteur ' + nm(y1) + ', la droite ne coupe la courbe qu’une fois : ' + lst(A1) + '.');
+    if (!eq(r0.g, .5)) why.push('5. Résoudre f(x) = ' + nm(y0) + ', c’est chercher les antécédents de ' + nm(y0) + ' : x = ' + A0.map(nm).join(' ou x = ') + '.');
+    if (!os) why.push('6. Il faut un nombre plus grand que ' + num(C.mx) + ' (le plus haut de la courbe) ou plus petit que son minimum (environ ' + num(Math.round(C.mn * 10) / 10).replace(/^-/, '−') + ').');
+    if (!o7 || !oM) why.push('7. Je lis f(' + nm(Mx) + ') = ' + num(C.f(Mx)).replace(/^-/, '−') + (onM ? ' : c’est bien l’ordonnée de M, donc M est sur Cf.' : ', et non ' + nm(My) + ' : M n’est pas sur Cf (attention à ne pas inverser abscisse et ordonnée).'));
+    corr(it, g, 5, {why: why, sol: ['1. ' + num(C.f(0)) + '   2. ' + num(C.f(a)) + ' et ' + num(C.f(b)), '3. ' + lst(A2) + '   4. ' + lst(A1) + '   5. x = ' + A0.map(nm).join(' ou x = '), '6. par exemple ' + (Math.ceil(C.mx) + 1) + '   7. ' + (onM ? 'oui' : 'non') + ', car f(' + nm(Mx) + ') = ' + num(C.f(Mx))], noHl: true, tip: 'image : axe horizontal → courbe → axe vertical ; antécédents : droite horizontale d’un bout à l’autre de la courbe.'});
+    return g;
+  }};
+}
+
+/* ============ Exercice 4 : calculer des antécédents (3,5 points) ============ */
+function genLin(neg){
+  return freshK(function(){
+    if (!neg){ var m = rnd(2, 9), p = pick([-1, 1]) * rnd(2, 15), s = pick([-1, 1]) * rnd(2, 9); return {m: m, p: p, b: m * s + p, s: s}; }
+    var m2 = rnd(2, 8), p2 = rnd(1, 12), b2, sol; do { b2 = rnd(-12, 15); sol = (b2 - p2) / -m2; } while (Number.isInteger(sol) || b2 === p2);
+    return {m: -m2, p: p2, b: b2, s: sol};
+  }, function(L){ return ['lin:' + L.m + '|' + L.p + '|' + L.b]; });
+}
+function exCalc(onlyA){
+  var A = genLin(false), B = genLin(true), box = el('div', 'items'), rows = [];
+  [A].concat(onlyA ? [] : [B]).forEach(function(L, k){
+    var it = el('div', 'item'), nmf = k ? 'g' : 'f', ex = k ? num(L.p) + ' − ' + num(-L.m) + 'x' : aff(L.m, L.p);
+    it.appendChild(el('div', 'q', (k ? 'b) ' : 'a) ') + nmf + '(x) = ' + ex + '. Calcule l’antécédent de ' + nm(L.b) + ' par ' + nmf + (k ? ' (valeur exacte).' : ', puis vérifie.')));
+    var fe = line(it, 'Équation :', 'ex. 2x + 5 = 17'), fl = line(it, 'Étape suivante :', 'ex. 2x = 12'), fx = line(it, 'x =', k ? 'valeur exacte, ex. −7 ÷ 3' : 'nombre', k ? '' : 'num');
+    var fv = k ? null : line(it, 'Vérification :', 'calcul = résultat, ex. 2 × 6 + 5 = 17');
+    rows.push({L: L, k: k, it: it, fe: fe, fl: fl, fx: fx, fv: fv, nmf: nmf, ex: ex}); box.appendChild(it);
+  });
+  var max = onlyA ? 2 : 3.5;
+  return {box: box, max: max, fill: function(){ rows.forEach(function(r){ var L = r.L; r.fe.value = r.ex + ' = ' + num(L.b); r.fl.value = num(L.m) + 'x = ' + num(L.b - L.p); r.fx.value = r.k ? fr(L.b - L.p, L.m) : num(L.s); if (r.fv) r.fv.value = num(L.m) + ' × ' + (L.s < 0 ? '(' + num(L.s) + ')' : num(L.s)) + (L.p < 0 ? ' − ' + num(-L.p) : ' + ' + num(L.p)) + ' = ' + num(L.b); }); }, check: function(){
+    var got = 0;
+    rows.forEach(function(r){
+      var L = r.L, E = equ(r.fe.value), F1 = equ(r.fl.value), vx = valx(r.fx.value), why = [];
+      var oE = !!E && E.sol !== null && eq(E.sol, L.s) && ((same(E.L, {a: L.m, b: L.p}) && same(E.R, {a: 0, b: L.b})) || (same(E.R, {a: L.m, b: L.p}) && same(E.L, {a: 0, b: L.b})));
+      var midE = !oE && !!E && E.sol !== null && eq(E.sol, L.s);
+      var oF = !!F1 && F1.sol !== null && eq(F1.sol, L.s) && !(E && same(F1.L, E.L) && same(F1.R, E.R));
+      var oX = vx !== null && eq(vx, L.s), approx = vx !== null && !oX && Math.abs(vx - L.s) < .01;
+      if (r.k && oX && /^[+-−]?\d+[,.]\d{3,}/.test(String(r.fx.value).trim())) oX = false;
+      var oV = true;
+      if (r.fv){ var c = calc(r.fv.value), rr = String(r.fv.value).split('='), res = rr.length > 1 ? val(rr[rr.length - 1]) : null; oV = !!c && eq(c.v, L.b) && res !== null && eq(res, L.b) && usesAll(c, [Math.abs(L.m), Math.abs(L.s)]); }
+      lock([r.fe, r.fl, r.fx].concat(r.fv ? [r.fv] : [])); mark(r.fe, oE ? true : midE ? 'mid' : false); mark(r.fl, oF); mark(r.fx, oX); if (r.fv) mark(r.fv, oV);
+      var g = (oE ? .5 : 0) + (oF ? .5 : 0) + (oX ? .5 : 0) + (r.fv && oV ? .5 : 0), mx = r.fv ? 2 : 1.5; got += g; itemState(r.it, g, mx);
+      if (!oE) why.push(midE ? 'L’équation donne la bonne solution, mais écris d’abord exactement ' + r.nmf + '(x) = ' + nm(L.b) + ', avec la formule : ' + r.ex + ' = ' + nm(L.b) + ' (0,5 point).' : 'On cherche l’antécédent de ' + nm(L.b) + ' : on écrit ' + r.ex + ' = ' + nm(L.b) + '. Ne calcule pas ' + r.nmf + '(' + nm(L.b) + ') : ce serait une image.');
+      if (!oF) why.push('Première étape : on ' + (L.p > 0 ? 'soustrait ' + num(L.p) : 'ajoute ' + num(-L.p)) + ' aux deux membres : ' + num(L.m).replace(/^-/, '−') + 'x = ' + nm(L.b - L.p) + '.');
+      if (!oX) why.push(approx ? 'C’est une valeur arrondie : il faut la valeur exacte ' + fr(L.b - L.p, L.m) + '.' : 'On divise par ' + nm(L.m) + (L.m < 0 ? ', avec son signe' : '') + ' : x = ' + fr(L.b - L.p, L.m) + '.');
+      if (r.fv && !oV) why.push('Vérification : on calcule l’image du nombre trouvé : ' + num(L.m) + ' × ' + (L.s < 0 ? '(' + nm(L.s) + ')' : num(L.s)) + (L.p < 0 ? ' − ' + num(-L.p) : ' + ' + num(L.p)) + ' = ' + nm(L.b) + '.');
+      corr(r.it, g, mx, {why: why, sol: [r.ex + ' = ' + nm(L.b), (L.p > 0 ? '−' + num(L.p) : '+' + num(-L.p)) + ' sur les deux membres : ' + num(L.m).replace(/^-/, '−') + 'x = ' + nm(L.b - L.p), (L.m < 0 ? '÷ (' + nm(L.m) + ')' : '÷ ' + num(L.m)) + ' : x = ' + fr(L.b - L.p, L.m), 'L’antécédent de ' + nm(L.b) + ' par ' + r.nmf + ' est ' + fr(L.b - L.p, L.m) + '.'].concat(r.fv ? ['Vérification : ' + r.nmf + '(' + nm(L.s) + ') = ' + nm(L.b) + ' ✓'] : []), tip: 'un antécédent se calcule en résolvant ' + r.nmf + '(x) = ' + nm(L.b) + ' ; je garde la valeur exacte.'});
+    });
+    return got;
+  }};
+}
+
+/* ============ Exercice 5 : problème « deux formules » (5 points) ============ */
+var CTX5 = [
+  {t: 'Des cours de tennis à Yvetot', ctx: 'Un club de tennis d’Yvetot propose des cours', u1: 'cours', u2: 'cours'},
+  {t: 'Des séances de cinéma à Fécamp', ctx: 'Un cinéma de Fécamp propose des séances', u1: 'séance', u2: 'séances'},
+  {t: 'De l’accrobranche près de Fécamp', ctx: 'Un parc d’accrobranche près de Fécamp propose des parcours', u1: 'parcours', u2: 'parcours'},
+  {t: 'Un atelier de poterie à Cany-Barville', ctx: 'Un atelier de poterie de Cany-Barville propose des séances', u1: 'séance', u2: 'séances'},
+  {t: 'Du bowling à Yvetot', ctx: 'Un bowling d’Yvetot propose des parties', u1: 'partie', u2: 'parties'},
+  {t: 'Des cours de natation au Havre', ctx: 'Une piscine du Havre propose des cours de natation', u1: 'cours', u2: 'cours'},
+  {t: 'Du kayak de mer à Étretat', ctx: 'Un club d’Étretat propose des sorties en kayak de mer', u1: 'sortie', u2: 'sorties'}
+];
+function genPb(){
+  return freshK(function(){
+    var c = pick([10, 20]), a = pick([15, 20, 25, 30, 40].filter(function(x){ return x > c; })), ns, d;
+    do { ns = rnd(3, 6); d = (a - c) * ns; } while (d % 20 || d > 120);
+    var n1 = pick([2, 3, 4, 5, 6]), P1n = pick([1, 2, 3, 4, 5, 6, 7, 8].filter(function(n){ return n !== n1; }));
+    var n2; do { n2 = rnd(1, 8); } while ((c * n2 + d) % 20 || n2 === ns);
+    var okP = [1, 2, 3, 4, 5, 6, 7, 8].filter(function(n){ return !((c * n + d) % 20) && n !== n2 && n !== ns; });
+    var bestP = okP.filter(function(n){ return c * n + d !== a * P1n && c * n + d !== a * n1; }), p2n = pick(bestP.length ? bestP : okP);
+    var n3 = pick([1, 2, 7, 8].filter(function(n){ return n !== ns; })), nb = rnd(11, 22);
+    return {a: a, c: c, d: d, ns: ns, n1: n1, P1n: P1n, n2: n2, p2n: p2n, n3: n3, nb: nb, budget: c * nb + d};
+  }, function(V){ return ['pb:' + V.a + '|' + V.c + '|' + V.d]; });
+}
+function exPb(parts){
+  parts = parts || [1, 2, 3, 4, 5];
+  var C = pick(CTX5), V = genPb(), A = function(n){ return V.a * n; }, B = function(n){ return V.c * n + V.d; };
+  var box = el('div', 'items'), head = el('div', 'item'), fr0 = el('div', 'figrow'), tx = el('div', 'txt'), u2 = C.u2;
+  var tb = [1, 2, 3, 5, 6, 8].concat([V.n1, V.P1n]).filter(function(x, i, s){ return s.indexOf(x) === i; }).sort(function(x, y){ return x - y; }).slice(0, 7);
+  if (tb.indexOf(V.n1) < 0) tb[tb.length - 1] = V.n1; if (tb.indexOf(V.P1n) < 0) tb[0] = V.P1n; tb.sort(function(x, y){ return x - y; });
+  tx.appendChild(el('p', null, C.ctx + ', avec deux formules (prix inventés). Formule A : chaque ' + C.u1 + ' coûte le même prix (tableau). Formule B : on paie ' + V.d + ' € d’inscription, puis ' + V.c + ' € par ' + C.u1 + ' : B(n) = ' + V.c + 'n + ' + V.d + '. Le graphique représente les deux formules (B en pointillés).'));
+  tx.appendChild(tab([['n'].concat(tb.map(String)), ['A(n)'].concat(tb.map(function(n){ return String(A(n)); }))]));
+  fr0.appendChild(tx);
+  var ny = Math.ceil(A(8) / 20);
+  fr0.appendChild(graph({nx: 8, ny: ny, px: 1, py: 20, ex: 1, ey: 2, nomx: 'n', nomy: 'Prix (€)', lines: [{a: V.a, b: 0, lab: 'A', t: .85, dx: -10, dy: -6, anchor: 'end'}, {a: V.c, b: V.d, dash: true, lab: 'B', t: .95, dx: 4, dy: 18}]}));
+  head.appendChild(fr0); box.appendChild(head);
+  var Q = {}, k = 0;
+  function it(txt){ var x = el('div', 'item'); x.appendChild(el('div', 'q', txt)); box.appendChild(x); return x; }
+  if (parts.indexOf(1) > -1){ var i1 = it((++k) + '. Dans le tableau (formule A) :'); Q[1] = {it: i1, a: line(i1, 'Prix de ' + V.n1 + ' ' + u2 + ' :', '€', 'num'), b: line(i1, 'Nombre de ' + u2 + ' pour ' + A(V.P1n) + ' € :', u2, 'num')}; }
+  if (parts.indexOf(2) > -1){ var i2 = it((++k) + '. Par lecture graphique, avec la formule B :'); Q[2] = {it: i2, a: line(i2, 'Prix de ' + V.n2 + ' ' + u2 + ' :', '€', 'num'), b: line(i2, 'Nombre de ' + u2 + ' pour ' + B(V.p2n) + ' € :', u2, 'num')}; }
+  if (parts.indexOf(3) > -1){ var i3 = it((++k) + '. Par lecture graphique, pour combien de ' + u2 + ' les deux formules coûtent-elles le même prix ? Quel est ce prix ?'); Q[3] = {it: i3, a: line(i3, 'Nombre de ' + u2 + ' :', u2, 'num'), b: line(i3, 'Prix :', '€', 'num')}; }
+  if (parts.indexOf(4) > -1){ var i4 = it((++k) + '. Pour ' + V.n3 + ' ' + u2 + ', quelle formule est la moins chère ?'); var l4 = el('div', 'ln'), s4 = sel(['la formule A : sa droite est en dessous', 'la formule B : sa droite est en dessous', 'la formule A : sa droite monte plus vite', 'la formule B : elle a un prix d’inscription'], 'réponse'); l4.appendChild(s4); i4.appendChild(l4); Q[4] = {it: i4, s: s4}; }
+  if (parts.indexOf(5) > -1){ var i5 = it((++k) + '. Avec la formule B, combien de ' + u2 + ' peut-on avoir avec un budget de ' + V.budget + ' € ? Écris une équation, puis résous-la.'); Q[5] = {it: i5, e: line(i5, 'Équation :', 'ex. 10n + 30 = 150'), l: line(i5, 'Étape suivante :', 'ex. 10n = 120'), r: line(i5, 'n =', u2, 'num')}; }
+  var cheap = A(V.n3) < B(V.n3) ? 'la formule A : sa droite est en dessous' : 'la formule B : sa droite est en dessous';
+  var W = {1: 1, 2: 1, 3: 1, 4: .5, 5: 1.5}, max = 0; parts.forEach(function(p){ max += W[p]; });
+  return {box: box, max: max, note: 'Sur ta copie, chaque réponse se termine par une phrase (elle est comptée ici quand le résultat est juste).', fill: function(){
+    if (Q[1]){ Q[1].a.value = A(V.n1); Q[1].b.value = V.P1n; }
+    if (Q[2]){ Q[2].a.value = B(V.n2); Q[2].b.value = V.p2n; }
+    if (Q[3]){ Q[3].a.value = V.ns; Q[3].b.value = A(V.ns); }
+    if (Q[4]) Q[4].s.value = cheap;
+    if (Q[5]){ Q[5].e.value = V.c + 'n + ' + V.d + ' = ' + V.budget; Q[5].l.value = V.c + 'n = ' + (V.budget - V.d); Q[5].r.value = V.nb; }
+  }, check: function(){
+    var got = 0;
+    function two(q, wa, wb, wa2, wb2, sol, tip){ var oa = okv(val(q.a.value), wa), ob = okv(val(q.b.value), wb); lock([q.a, q.b]); mark(q.a, oa); mark(q.b, ob); var g = (oa ? .5 : 0) + (ob ? .5 : 0); got += g; itemState(q.it, g, 1); corr(q.it, g, 1, {why: [].concat(oa ? [] : [wa2]).concat(ob ? [] : [wb2]), sol: sol, tip: tip}); }
+    if (Q[1]) two(Q[1], A(V.n1), V.P1n, 'Sous ' + V.n1 + ', on lit ' + A(V.n1) + ' € (c’est une image).', A(V.P1n) + ' € est dans la ligne du bas : on remonte, ' + V.P1n + ' ' + u2 + ' (c’est un antécédent).', ['Prix de ' + V.n1 + ' ' + u2 + ' : ' + A(V.n1) + ' €', 'Pour ' + A(V.P1n) + ' € : ' + V.P1n + ' ' + u2], 'dans un tableau : je descends pour l’image, je remonte pour l’antécédent.');
+    if (Q[2]) two(Q[2], B(V.n2), V.p2n, 'Je pars de ' + V.n2 + ' sur l’axe horizontal, je monte jusqu’à la droite B (pointillés), je lis ' + B(V.n2) + ' €.', 'Je pars de ' + B(V.p2n) + ' € sur l’axe vertical, je vais jusqu’à la droite B, je lis ' + V.p2n + ' ' + u2 + '.', ['B(' + V.n2 + ') = ' + B(V.n2) + ' €', 'Pour ' + B(V.p2n) + ' € : ' + V.p2n + ' ' + u2], 'je lis la graduation, sur la bonne droite.');
+    if (Q[3]) two(Q[3], V.ns, A(V.ns), 'Les droites se coupent au point d’abscisse ' + V.ns + '.', 'Ce point a pour ordonnée ' + A(V.ns) + ' €.', ['Pour ' + V.ns + ' ' + u2 + ', les deux formules coûtent ' + A(V.ns) + ' €.'], 'même prix ↔ point d’intersection des deux droites.');
+    if (Q[4]){ var o4 = Q[4].s.value === cheap; lock([Q[4].s]); mark(Q[4].s, o4); got += o4 ? .5 : 0; itemState(Q[4].it, o4 ? .5 : 0, .5); corr(Q[4].it, o4 ? .5 : 0, .5, {why: ['Pour ' + V.n3 + ' ' + u2 + ' : A = ' + A(V.n3) + ' € et B = ' + B(V.n3) + ' €.'], sol: ['La moins chère : ' + cheap + '.'], tip: 'la formule la moins chère est celle dont la droite est la plus basse.'}); }
+    if (Q[5]){ var E = equ(Q[5].e.value), F1 = equ(Q[5].l.value), vr = val(Q[5].r.value);
+      var oE = !!E && E.sol !== null && eq(E.sol, V.nb) && ((same(E.L, {a: V.c, b: V.d}) && same(E.R, {a: 0, b: V.budget})) || (same(E.R, {a: V.c, b: V.d}) && same(E.L, {a: 0, b: V.budget})));
+      var oF = !!F1 && F1.sol !== null && eq(F1.sol, V.nb) && !(E && same(F1.L, E.L) && same(F1.R, E.R)), oR = vr !== null && eq(vr, V.nb);
+      lock([Q[5].e, Q[5].l, Q[5].r]); mark(Q[5].e, oE); mark(Q[5].l, oF); mark(Q[5].r, oR); var g5 = (oE ? .5 : 0) + (oF ? .5 : 0) + (oR ? .5 : 0); got += g5; itemState(Q[5].it, g5, 1.5);
+      corr(Q[5].it, g5, 1.5, {why: [].concat(oE ? [] : ['On connaît le prix (' + V.budget + ' €) et on cherche le nombre de ' + u2 + ' : on cherche un antécédent par B, donc on écrit ' + V.c + 'n + ' + V.d + ' = ' + V.budget + '. Le budget est hors du graphique : il faut calculer.']).concat(oF ? [] : ['On enlève ' + V.d + ' aux deux membres : ' + V.c + 'n = ' + (V.budget - V.d) + '.']).concat(oR ? [] : ['On divise par ' + V.c + ' : n = ' + V.nb + '.']),
+        sol: [V.c + 'n + ' + V.d + ' = ' + V.budget, '−' + V.d + ' : ' + V.c + 'n = ' + (V.budget - V.d), '÷ ' + V.c + ' : n = ' + V.nb, 'Avec ' + V.budget + ' €, on peut avoir ' + V.nb + ' ' + u2 + ' avec la formule B.'], tip: 'prix connu → nombre cherché : j’écris B(n) = prix et je résous.'}); }
+    return got;
+  }};
+}
+
+/* ============ Bonus (+1) ============ */
+function genBonus(){
+  return freshK(function(){
+    var t = rnd(0, 3), s = pick([-4, -3, -2, 2, 3, 4, 5, 6]), m1, p1, m2, p2, q, e;
+    if (t === 0){ m1 = rnd(3, 7); m2 = rnd(1, m1 - 1); p1 = pick([-9, -7, -5, -4, -2, 1, 3]); p2 = (m1 - m2) * s + p1; q = 'Par f : x ↦ ' + aff(m1, p1) + ' et g : x ↦ ' + aff(m2, p2) + ', quel nombre a la même image par f et par g ?'; e = [m1 - m2, p2 - p1]; }
+    else if (t === 1){ m1 = rnd(2, 6); p1 = (1 - m1) * s; q = 'Par h : x ↦ ' + aff(m1, p1) + ', quel nombre est égal à son image ?'; e = [m1 - 1, -p1]; }
+    else if (t === 2){ m1 = rnd(3, 7); p1 = (2 - m1) * s; q = 'Par k : x ↦ ' + aff(m1, p1) + ', quel nombre a pour image son double ?'; e = [m1 - 2, -p1]; }
+    else { var kk = rnd(2, 4), aa = rnd(1, 5), b = (kk - 1) * s + kk * aa; q = 'Calcule l’antécédent de ' + nm(b) + ' par p : x ↦ ' + kk + '(x + ' + aa + ') − x.'; e = [kk - 1, b - kk * aa]; }
+    return {q: q, s: e[1] / e[0], A: e[0], B: e[1]};
+  }, function(V){ var g = gcd(V.A, V.B) || 1, A = V.A / g, B = V.B / g; if (A < 0){ A = -A; B = -B; } return ['eq:' + A + '|' + B]; });
+}
+function exBonus(){
+  var B = genBonus(), box = el('div', 'items'), it = el('div', 'item'); it.appendChild(el('div', 'q', B.q)); var f = line(it, 'x =', 'nombre', 'num'); box.appendChild(it);
+  return {box: box, max: 1, fill: function(){ f.value = num(B.s); }, check: function(){ var v = valx(f.value), ok = v !== null && eq(v, B.s); lock([f]); mark(f, ok); itemState(it, ok ? 1 : 0, 1); corr(it, ok ? 1 : 0, 1, {why: ['On écrit une équation, puis on la résout : on trouve x = ' + fr(B.B, B.A) + '.'], sol: ['x = ' + fr(B.B, B.A)]}); return ok ? 1 : 0; }};
+}
+
+/* ============ Pour comprendre (non noté dans l'évaluation blanche) ============ */
+var VARS = [
+  function(){ var a = rnd(-5, 6), b = rnd(-9, 12); return {n: 12, q: 'On sait que f(' + nm(a) + ') = ' + nm(b) + '. Quelle phrase est juste ?', opts: [nm(a) + ' est un antécédent de ' + nm(b), nm(a) + ' est l’image de ' + nm(b), nm(b) + ' est un antécédent de ' + nm(a)], good: nm(a) + ' est un antécédent de ' + nm(b), sol: ['f(' + nm(a) + ') = ' + nm(b) + ' : ' + nm(b) + ' est l’image de ' + nm(a) + ', et ' + nm(a) + ' est un antécédent de ' + nm(b) + '.'], tip: 'dans f(a) = b, a entre, b sort.'}; },
+  function(){ var a = rnd(-4, 5); return {n: 12, q: 'Dans un tableau de valeurs, le nombre ' + nm(a) + ' n’apparaît pas dans la ligne du bas. Que peut-on dire de ses antécédents ?', opts: ['on ne peut pas conclure avec le tableau', a + ' n’a aucun antécédent', a + ' est son propre antécédent'], good: 'on ne peut pas conclure avec le tableau', sol: ['Un tableau ne donne que quelques valeurs : ' + nm(a) + ' a peut-être un antécédent qui n’est pas dans le tableau.'], tip: 'absent du tableau ne veut pas dire « aucun antécédent ».'}; },
+  function(){ var a = rnd(-4, 5), b = rnd(-4, 5); return {n: 13, q: 'Le point (' + nm(a) + ' ; ' + nm(b) + ') est sur la courbe de f. Cela signifie :', opts: ['f(' + nm(a) + ') = ' + nm(b), 'f(' + nm(b) + ') = ' + nm(a), nm(a) + ' est l’image de ' + nm(b)], good: 'f(' + nm(a) + ') = ' + nm(b), sol: ['L’abscisse est le nombre de départ, l’ordonnée est son image.'], tip: 'point (x ; f(x)).'}; },
+  function(){ var k = rnd(-3, 4); return {n: 13, q: 'Résoudre graphiquement l’équation f(x) = ' + nm(k) + ', c’est :', opts: ['lire les abscisses des points de la courbe d’ordonnée ' + nm(k), 'lire l’ordonnée du point d’abscisse ' + nm(k), 'calculer f(' + nm(k) + ')'], good: 'lire les abscisses des points de la courbe d’ordonnée ' + nm(k), sol: ['Les solutions de f(x) = ' + nm(k) + ' sont les antécédents de ' + nm(k) + '.'], tip: 'résoudre f(x) = k, c’est chercher les antécédents de k.'}; },
+  function(){ return {n: 13, q: 'Une droite horizontale ne coupe pas la courbe de f. Le nombre correspondant sur l’axe vertical…', opts: ['n’a aucun antécédent par f', 'n’a pas d’image par f', 'a une infinité d’antécédents'], good: 'n’a aucun antécédent par f', sol: ['Aucun point de la courbe n’a cette ordonnée : le nombre n’a pas d’antécédent.'], tip: 'pas de point de rencontre = pas d’antécédent.'}; },
+  function(){ var m = rnd(2, 6), p = rnd(1, 9), b = m * rnd(2, 6) + p; return {n: 14, q: 'f(x) = ' + aff(m, p) + '. Pour trouver l’antécédent de ' + b + ', on…', opts: ['résout ' + aff(m, p) + ' = ' + b, 'calcule f(' + b + ')', 'calcule ' + b + ' − ' + p], good: 'résout ' + aff(m, p) + ' = ' + b, sol: ['On connaît la sortie (' + b + ') : on résout f(x) = ' + b + '.'], tip: 'antécédent : je résous ; image : je calcule.'}; },
+  function(){ var m = rnd(2, 5); return {n: 14, q: m + 'x = 7, donc x = …', opts: [fr(7, m), String(7 - m), String(7 * m)], good: fr(7, m), sol: [m + 'x veut dire ' + m + ' × x : on divise par ' + m + ', x = ' + fr(7, m) + ' (valeur exacte).'], tip: 'je divise, je ne soustrais pas.'}; }
+];
+function exVar(only){
+  var pool = VARS.map(function(f, k){ return k; }).filter(function(k){ return !only || VARS[k]().n === only; });
+  var idx = shuffle(pool).slice(0, 2), box = el('div', 'items two'), qs = [];
+  idx.forEach(function(k, n){
+    var V = VARS[k](), it = el('div', 'item'), s = sel(shuffle(V.opts.slice()));
+    it.appendChild(el('div', 'q', (n + 1) + '. ' + V.q)); var ln = el('div', 'ln'); ln.appendChild(s); it.appendChild(ln); qs.push({V: V, s: s, it: it}); box.appendChild(it);
+  });
+  return {box: box, max: 2, fill: function(){ qs.forEach(function(x){ x.s.value = x.V.good; }); }, check: function(){
+    var got = 0;
+    qs.forEach(function(x){ var ok = x.s.value === x.V.good; lock([x.s]); mark(x.s, ok); if (ok) got++; itemState(x.it, ok ? 1 : 0, 1);
+      corr(x.it, ok ? 1 : 0, 1, {why: ['La bonne réponse : « ' + x.V.good + ' ».'], sol: x.V.sol, solTitle: 'Explication', noHl: true, tip: x.V.tip, always: true}); });
+    return got;
+  }};
+}
+function exPb12(){ return exPb([1]); }
+function exPb13(){ return exPb([2, 3, 4]); }
+function exPb14(){ return exPb([5]); }
+function exCalcA(){ return exCalc(true); }
+
+/* ============ menu, entraînement, évaluation blanche ============ */
+var EX = [
+  {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Image, antécédent, tableau de valeurs, ou méthode pour calculer un antécédent.', max: 1.5, make: function(){ return exCours(); }},
+  {id: 'tab', n: 'Exercice 2', t: 'Lire dans un tableau', ic: '🧾', d: 'Images, tous les antécédents, phrase avec « antécédent », erreur de lecture.', max: 3.5, make: exTab},
+  {id: 'crb', n: 'Exercice 3', t: 'Lire dans un graphique', ic: '📈', d: 'Images, antécédents, résolution graphique, point de la courbe.', max: 5, make: exCrb},
+  {id: 'calc', n: 'Exercice 4', t: 'Calculer des antécédents', ic: '🧮', d: 'Écrire f(x) = b, résoudre, vérifier ; valeur exacte.', max: 3.5, make: function(){ return exCalc(); }},
+  {id: 'pb', n: 'Exercice 5', t: 'Problème : deux formules', ic: '🎟️', d: 'Tableau, graphique, même prix, formule la moins chère, budget.', max: 5, make: function(){ return exPb(); }},
+  {id: 'bonus', n: 'Bonus', t: 'Pour aller plus loin', ic: '⭐', d: 'Une équation à écrire et à résoudre (même image, nombre égal à son image…).', max: 1, make: exBonus},
+  {id: 'var', n: 'Pour comprendre', t: 'Questions autrement', ic: '🧠', d: 'Des questions posées autrement que dans l’évaluation, pour vérifier que tu as vraiment compris.', max: 2, make: function(){ return exVar(); }, extra: true}
+];
+function byId(id){ return EX.filter(function(e){ return e.id === id; })[0]; }
+// Évaluations par notion : même durée que l'évaluation blanche (40 min), notées sur 20 au prorata des points
+var NOT = {
+  n12: {num: 12, t: 'Lire les images et antécédents dans un tableau', ic: '🧾', parts: [
+    {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', max: 1.5, make: function(){ return exCours(12); }},
+    {id: 'tab', n: 'Exercice 2', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
+    {id: 'tab', n: 'Exercice 3', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
+    {id: 'tab', n: 'Exercice 4', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
+    {id: 'pb12', train: 'pb', n: 'Exercice 5', t: 'Problème : lire un tableau de prix', ic: '🎟️', max: 1, make: exPb12},
+    {id: 'pb12', train: 'pb', n: 'Exercice 6', t: 'Problème : lire un tableau de prix', ic: '🎟️', max: 1, make: exPb12},
+    {id: 'var', train: 'var', n: 'Exercice 7', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(12); }}]},
+  n13: {num: 13, t: 'Lire les images et antécédents dans un graphique', ic: '📈', parts: [
+    {id: 'crb', n: 'Exercice 1', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
+    {id: 'crb', n: 'Exercice 2', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
+    {id: 'crb', n: 'Exercice 3', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
+    {id: 'pb13', train: 'pb', n: 'Exercice 4', t: 'Problème : lire un graphique de prix', ic: '🎟️', max: 2.5, make: exPb13},
+    {id: 'var', train: 'var', n: 'Exercice 5', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(13); }}]},
+  n14: {num: 14, t: 'Calculer des antécédents par une fonction', ic: '🧮', parts: [
+    {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', max: 1.5, make: function(){ return exCours(14); }},
+    {id: 'calc', n: 'Exercice 2', t: 'Calculer des antécédents', ic: '🧮', max: 3.5, make: function(){ return exCalc(); }},
+    {id: 'calc', n: 'Exercice 3', t: 'Calculer des antécédents', ic: '🧮', max: 3.5, make: function(){ return exCalc(); }},
+    {id: 'calcA', train: 'calc', n: 'Exercice 4', t: 'Calculer et vérifier', ic: '🧮', max: 2, make: exCalcA},
+    {id: 'pb14', train: 'pb', n: 'Exercice 5', t: 'Problème : un budget', ic: '🎟️', max: 1.5, make: exPb14},
+    {id: 'pb14', train: 'pb', n: 'Exercice 6', t: 'Problème : un budget', ic: '🎟️', max: 1.5, make: exPb14},
+    {id: 'bonusn', train: 'bonus', n: 'Exercice 7', t: 'Une équation à écrire', ic: '⭐', max: 1, make: exBonus},
+    {id: 'var', train: 'var', n: 'Exercice 8', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(14); }}]}
+};
+
+function cls(got, max){ return eq(got, max) ? 'ok' : got >= max * .6 ? 'mid' : 'ko'; }
+function stat(p, t){ if (window.stat) window.stat(p, t); }
+
+function menu(){
+  tomenu.hidden = true; kbar.hidden = true; main.innerHTML = '';
+  var best = store(KEY + 'best');
+  main.appendChild(el('h2', 'cat', 'Le jour J'));
+  var g0 = el('div', 'grid'), t0 = el('button', 'tile big'); t0.type = 'button';
+  t0.appendChild(el('span', 'ic', '📝'));
+  var s0 = el('span'); s0.appendChild(el('b', null, 'Évaluation blanche')); s0.appendChild(el('span', 'd', 'Un sujet complet comme le jour J, noté sur 20 avec le vrai barème, sans limite de temps. Un nouveau sujet à chaque fois (jamais les questions de ton vrai sujet) : recommence autant de fois que tu veux !'));
+  if (best) s0.appendChild(el('span', 'rec', 'Ta meilleure note : ' + best + '/20'));
+  t0.appendChild(s0); t0.onclick = function(){ location.hash = 'blanc'; }; g0.appendChild(t0); main.appendChild(g0);
+  // Les évaluations par notion sont proposées sur le site élèves (liens #n11, #n12), pas dans ce menu
+  main.appendChild(el('h2', 'cat', 'S’entraîner exercice par exercice'));
+  var g = el('div', 'grid');
+  EX.forEach(function(x){
+    var b = el('button', 'tile'); b.type = 'button'; b.appendChild(el('span', 'ic', x.ic));
+    var s = el('span'); s.appendChild(el('b', null, x.n + ' · ' + x.t)); s.appendChild(el('span', 'd', x.d + (x.extra ? ' (non noté)' : ' (' + pts(x.max) + ' pt' + (x.max > 1 ? 's' : '') + ')')));
+    var rec = store(KEY + x.id); if (rec) s.appendChild(el('span', 'rec', 'Dernier essai : ' + rec + '/' + pts(x.max)));
+    b.appendChild(s); b.onclick = function(){ location.hash = x.id; }; g.appendChild(b);
+  });
+  main.appendChild(g);
+}
+
+function exPanel(x, inst){
+  var p = el('section', 'panel'), h = el('div', 'ph');
+  h.appendChild(el('h2', null, x.ic + ' ' + x.n + ' · ' + x.t)); var sc = el('span', 'pts', pts(x.max) + ' pt' + (x.max > 1 ? 's' : '')); h.appendChild(sc);
+  p.appendChild(h);
+  var c = {cours: 'Le jour J, tu rédiges toi-même (0,5 point par élément juste).', tab: 'Chaque réponse : 0,5 point ; pour « tous les antécédents », 0,5 point par antécédent juste (un nombre en trop enlève 0,5 point). Sépare les nombres par « et ».',
+    crb: 'Chaque lecture : 0,5 point. Sur ta copie, les traits de lecture rapportent 0,5 point de plus. Sépare les nombres par « et ».', calc: 'L’équation (0,5 point), l’étape suivante (0,5 point), la solution (0,5 point) et, en a), la vérification (0,5 point). Écris les divisions avec ÷.', calcA: 'L’équation, l’étape suivante, la solution, la vérification : 0,5 point chacune.',
+    pb: 'Chaque réponse se termine par une phrase sur ta copie.', pb12: 'Deux lectures dans le tableau : 0,5 point chacune.', pb13: 'Lectures sur le graphique et comparaison des formules.', pb14: 'L’équation, l’étape suivante et la réponse : 0,5 point chacune.',
+    bonus: 'Ce point s’ajoute à la note (sans dépasser 20).', bonusn: 'Une équation à écrire puis à résoudre.', var: x.counted ? 'Des questions posées autrement, pour vérifier que tu as compris (1 point chacune).' : 'Ces questions ne sont pas comptées dans la note sur 20 : elles servent à vérifier que tu as compris, au-delà des exercices types.'}[x.id];
+  if (c) p.appendChild(el('p', 'consigne', c));
+  p.appendChild(inst.box); if (inst.note) p.appendChild(el('p', 'consigne', inst.note));
+  return {p: p, sc: sc};
+}
+
+function train(id){
+  var x = byId(id); if (!x){ menu(); return; }
+  stat(PATH + id, 'Préparer l’évaluation 3e E02 · ' + x.t);
+  tomenu.hidden = false; main.innerHTML = '';
+  var inst = x.make(), P = exPanel(x, inst); main.appendChild(P.p);
+  if (/[?&]test\b/.test(location.search)) window.__parts = [{x: x, inst: inst, P: P}];
+  var row = el('div', 'row'), bv = el('button', 'btn main', 'Corriger'); bv.type = 'button'; row.appendChild(bv); P.p.appendChild(row);
+  bv.onclick = function(){
+    var got = inst.check(); bv.remove(); kbar.hidden = true;
+    P.sc.textContent = pts(got) + ' / ' + pts(x.max); P.sc.className = 'pts ' + cls(got, x.max);
+    store(KEY + id, pts(got));
+    var r = el('div', 'res ' + cls(got, x.max), pts(got) + ' / ' + pts(x.max) + (eq(got, x.max) ? ' : parfait !' : ''));
+    r.appendChild(el('small', null, eq(got, x.max) ? 'Tu es prêt(e) pour cet exercice. Essaie l’évaluation blanche !' : 'Lis la correction sous chaque question, puis recommence : les nombres changent à chaque fois.'));
+    P.p.appendChild(r);
+    var r2 = el('div', 'row'), b1 = el('button', 'btn main', '🔁 Recommencer (nouveaux nombres)'), b2 = el('button', 'btn', 'Menu');
+    b1.onclick = function(){ train(id); window.scrollTo(0, 0); }; b2.onclick = function(){ location.hash = ''; };
+    r2.appendChild(b1); r2.appendChild(b2); P.p.appendChild(r2);
+  };
+  window.scrollTo(0, 0);
+}
+
+function blanc(mode){
+  mode = mode || 'blanc';
+  var N = NOT[mode], key = N ? KEY + mode + ':' : KEY, list = N ? N.parts.map(function(x){ var y = {}; for (var k in x) y[k] = x[k]; y.counted = true; return y; }) : EX;
+  stat(PATH + mode, 'Préparer l’évaluation 3e E02 · ' + (N ? 'évaluation N' + N.num : 'évaluation blanche'));
+  tomenu.hidden = false; main.innerHTML = '';
+  if (N) main.appendChild(el('h2', 'cat', 'Évaluation N' + N.num + ' · ' + N.t + ' · 40 min'));
+  var essai = parseInt(store(key + 'essais') || '0', 10) + 1;
+  var bar = el('div', 'timerbar'), tm = el('span', 'timer', 'Sujet n° ' + essai), bend = el('button', 'btn main', 'Rendre ma copie'); bend.type = 'button';
+  bar.appendChild(tm); bar.appendChild(bend); main.appendChild(bar);
+  main.appendChild(el('p', 'consigne', 'Calculatrice autorisée. Prends ton temps : il n’y a pas de limite. Rédige comme sur ta copie, puis touche « Rendre ma copie ».'));
+  var parts = list.map(function(x){ var inst = x.make(), P = exPanel(x, inst); main.appendChild(P.p); return {x: x, inst: inst, P: P}; });
+  if (/[?&]test\b/.test(location.search)) window.__parts = parts;   // tests automatiques (copie parfaite)
+  var done = false, t0 = Date.now();
+  bend.onclick = function(){ finish(); };
+  function finish(){
+    if (done) return; done = true; kbar.hidden = true;
+    var total = 0, bonus = 0, res = [];
+    parts.forEach(function(o){
+      var got = o.inst.check(); o.P.sc.textContent = pts(got) + ' / ' + pts(o.x.max); o.P.sc.className = 'pts ' + cls(got, o.x.max);
+      if (o.x.extra){} else if (o.x.id === 'bonus') bonus = got; else total += got; res.push({x: o.x, got: got});
+    });
+    // le jour J, 1 point récompense le soin et 0,5 point les traits de lecture : ici, les 18,5 autres points sont ramenés sur 20
+    var maxN = list.reduce(function(s, x){ return s + (x.extra || x.id === 'bonus' ? 0 : x.max); }, 0);
+    var note = Math.min(20, total / maxN * 20 + bonus);
+    note = Math.round(note * 4) / 4;
+    var best = parseFloat((store(key + 'best') || '0').replace(',', '.'));
+    if (note > best) store(key + 'best', pts(note));
+    store(key + 'essais', String(essai));
+    var hist = (store(key + 'notes') || '').split(';').filter(Boolean).concat([pts(note)]).slice(-6); store(key + 'notes', hist.join(';'));
+    bar.remove();
+    var sum = el('section', 'panel');
+    sum.appendChild(el('div', 'note', pts(note) + '/20'));
+    var used = Math.max(1, Math.round((Date.now() - t0) / 60000));
+    sum.appendChild(el('p', 'consigne', '⏱️ Tu as mis ' + used + ' min' + (used > 40 ? ' : le jour J, tu auras 40 min, entraîne-toi à aller un peu plus vite.' : ' : le jour J, tu auras 40 min, c’est bon !')));
+    sum.lastChild.style.textAlign = 'center';
+    sum.appendChild(el('p', 'consigne', 'Sujet n° ' + essai + '. ' + (note > best && essai > 1 ? '🏆 Ta meilleure note !' : best ? 'Ta meilleure note : ' + pts(Math.max(best, note)) + '/20.' : '') + (hist.length > 1 ? ' Tes dernières notes : ' + hist.join(' → ') + '.' : '')));
+    sum.lastChild.style.textAlign = 'center';
+    var again = el('div', 'row'), ba = el('button', 'btn main', '🔁 Recommencer avec un nouveau sujet'); ba.type = 'button'; ba.onclick = function(){ blanc(mode); }; again.appendChild(ba); sum.appendChild(again);
+    var bl = el('div', 'bilan');
+    res.forEach(function(r){
+      var ln = el('div', 'bl'), left = el('span'); left.appendChild(el('b', null, r.x.n + ' · ' + r.x.t + ' : '));
+      left.appendChild(el('span', 'pts ' + cls(r.got, r.x.max), pts(r.got) + '/' + pts(r.x.max) + (r.x.extra ? ' (non noté)' : '')));
+      ln.appendChild(left);
+      if (!eq(r.got, r.x.max) && r.x.id !== 'bonus' && !r.x.extra){ var b = el('button', 'btn', 'À retravailler →'); b.type = 'button'; b.onclick = function(){ location.hash = r.x.train || r.x.id; }; ln.appendChild(b); }
+      bl.appendChild(ln);
+    });
+    sum.appendChild(bl);
+    sum.appendChild(el('p', 'consigne', (N ? 'Note ramenée sur 20 : ' + pts(total) + ' points sur ' + pts(maxN) + '. ' : 'Le jour J, 1 point récompense le soin de ta copie et 0,5 point tes traits de lecture : ici, tes ' + pts(total) + ' points sur ' + pts(maxN) + ' sont ramenés sur 20. ') + 'Sur ta vraie copie, termine chaque réponse par une phrase. Les corrections détaillées sont sous chaque exercice.'));
+    var r2 = el('div', 'row'), b2 = el('button', 'btn', 'Menu'); b2.onclick = function(){ location.hash = ''; }; r2.appendChild(b2); sum.appendChild(r2);
+    main.insertBefore(sum, main.firstChild);
+    var foot = el('section', 'panel'); foot.appendChild(el('p', 'consigne', 'Tu as lu toutes les corrections ? Entraîne-toi encore : un nouveau sujet est tiré à chaque fois, tu peux recommencer autant de fois que tu veux.'));
+    var fr = el('div', 'row'), fb1 = el('button', 'btn main', '🔁 Recommencer avec un nouveau sujet'), fb2 = el('button', 'btn', 'Menu');
+    fb1.onclick = function(){ blanc(mode); }; fb2.onclick = function(){ location.hash = ''; }; fr.appendChild(fb1); fr.appendChild(fb2); foot.appendChild(fr); main.appendChild(foot);
+    window.scrollTo(0, 0);
+    stat(PATH + mode + '/note', (N ? 'Évaluation N' + N.num : 'Évaluation blanche') + ' 3e E02 rendue');
+  }
+  window.scrollTo(0, 0);
+}
+
+function route(){
+  var id = location.hash.slice(1);
+  if (id === 'blanc' || NOT[id]) blanc(id); else if (id) train(id); else menu();
+}
+tomenu.onclick = function(){ location.hash = ''; };
+try { if (document.referrer && new URL(document.referrer).pathname.replace(/index\.html$/, '') === new URL('../', location.href).pathname) document.getElementById('home').href = document.referrer; } catch(e){}
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+<script>
+// « ← Retour » : revient à l'onglet Évaluations de la page de la classe
+(function(){ var a = document.getElementById('home'); if (!a) return;
+  a.textContent = '← Retour';
+  var u = ''; try { u = localStorage.getItem('mp:retour') || ''; } catch(e){}
+  if (u.indexOf(location.origin) !== 0) u = '../';
+  var i = u.indexOf('#'), base = (i < 0 ? u : u.slice(0, i)).split('?')[0], hash = i < 0 ? '' : u.slice(i);
+  a.href = base + '?vue=evals' + hash;
+})();
+</script>
+<script src="../stats.js"></script>
+</body>
+</html>
