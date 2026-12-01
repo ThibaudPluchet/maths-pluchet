@@ -204,6 +204,40 @@ footer.wrap::before{content:"π ≈ 3,14159…   √2 ≈ 1,414…   a² + b² =
 .upcard .blanc{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--accent-ink);background:var(--accent);border-radius:14px;padding:12px 16px;margin:4px 0 14px;font-weight:700}
 .upcard .blanc .ic{font-size:26px}
 .upcard .blanc small{display:block;font-weight:400;opacity:.9}
+/* tableau de révision d'une évaluation sur plusieurs notions */
+.umx-wrap{overflow-x:auto;margin-top:4px}
+.umx{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
+.umx th,.umx td{text-align:left;vertical-align:middle;padding:6px 8px}
+.umx thead th{vertical-align:bottom;padding-bottom:2px}
+.umx thead th b{display:block;font:700 16px "Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;color:var(--accent)}
+.umx thead th small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.3}
+.umx .umx-c0{width:31%}
+.umx tbody th{font-weight:700;font-size:15px;background:var(--cs);border-radius:10px 0 0 10px;border-left:4px solid var(--c)}
+.umx tbody th>span:last-child{vertical-align:middle}
+.umx tbody td{background:var(--cs)}
+.umx tbody td:last-child{border-radius:0 10px 10px 0}
+.umx .umx-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--card);font-size:12px;margin-right:8px;vertical-align:middle}
+.umx td{display:table-cell}
+.umx td .umx-b{display:flex;width:100%;justify-content:space-between;min-height:38px;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);margin:0}
+.umx td .umx-b + .umx-b{margin-top:6px}
+.umx td .umx-b .t{flex:1;text-align:left;font-size:14.5px}
+.umx .umx-none{color:var(--muted)}
+@media (max-width:620px){
+  /* téléphone : l'intitulé de la ligne au-dessus, puis une case par notion */
+  .umx,.umx thead,.umx tbody{display:block}
+  .umx tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:8px;margin-top:8px;border-radius:10px}
+  .umx thead tr{padding:0 8px;margin:0}
+  .umx thead .umx-c0{display:none}
+  .umx thead th small{display:none}
+  .umx tbody tr{background:var(--cs);border-left:4px solid var(--c)}
+  .umx tbody th{grid-column:1/-1;background:none;border:0;padding:0 2px;font-size:14px}
+  .umx tbody td,.umx tbody td:last-child{display:block;background:none;padding:0;border-radius:0}
+  .umx tbody td[colspan]{grid-column:1/-1}
+  .umx .umx-c0{width:auto}
+  .umx td .umx-b{min-height:40px;padding:6px 8px}
+  .umx td .umx-b .t{font-size:13.5px}
+  .umx td .umx-b .ext{display:none}
+}
 .upbanner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--hi,#d6336c);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:var(--card)}
 .upbanner b{color:var(--hi,#d6336c)}
 .upbanner{cursor:pointer;transition:box-shadow .15s,transform .15s}
@@ -649,6 +683,43 @@ function start(D){
     b.appendChild(t); b.appendChild(go); return b;
   }
   var REV = [['Revoir le cours', 'g1', ['revision', 'carte', 'cours']], ['S’entraîner', 'g2', ['correction-exo', 'exo']], ['Revoir en vidéo', 'g3', ['video']]];
+  // Évaluation sur plusieurs notions : un tableau, une ligne par type de document, une colonne par notion
+  var MROWS = [
+    {k: 'eval', g: 'g4', ic: '📝', t: 'Évaluation de la notion', lab: 'S’entraîner'},
+    {k: 'revision', g: 'g1', t: 'Fiche de révision', lab: 'Ouvrir'},
+    {k: 'carte', g: 'g1', t: 'Carte mentale', lab: 'Ouvrir'},
+    {k: 'cours', g: 'g1', t: 'Cours (complété)', lab: 'Ouvrir'},
+    {k: 'correction-exo', g: 'g2', t: 'Fiche d’exercices corrigée', lab: 'Ouvrir'},
+    {k: 'exo', g: 'g2', t: 'Exercices interactifs', lab: 'S’entraîner'},
+    {k: 'video', g: 'g3', t: 'Vidéos', lab: null}
+  ];
+  function upMatrix(e, items, nums){
+    var wrap = el('div', 'umx-wrap'), tb = el('table', 'umx'); tb.style.setProperty('--n', nums.length); var thead = el('thead'), hr = el('tr');
+    hr.appendChild(el('th', 'umx-c0', ''));
+    nums.forEach(function(n){ var th = el('th'); th.appendChild(el('b', null, 'N' + n)); var x = (e.ns.filter(function(y){ return y.num === n; })[0] || {}).titre; if (x) th.appendChild(el('small', null, x)); hr.appendChild(th); });
+    thead.appendChild(hr); tb.appendChild(thead);
+    var body = el('tbody');
+    function chip(it, lab){ var a = link(it); a.classList.add('chip', 'umx-b'); var ic = a.querySelector('.ic'); if (ic) a.removeChild(ic); if (lab) a.querySelector('.t').textContent = lab; return a; }
+    MROWS.forEach(function(r){
+      var cells = nums.map(function(n){
+        if (r.k === 'eval') return e.blanc && (e.parNotion || []).indexOf(n) > -1 ? [{type: 'blanc', label: 'Évaluation N' + n, href: e.blanc + '#n' + ('0' + n).slice(-2)}] : [];
+        return items.filter(function(it){ return it._n === n && it.type === r.k; });
+      });
+      var single = r.k === 'revision' && e.rev;
+      if (!single && !cells.some(function(c){ return c.length; })) return;
+      var tr = el('tr', r.g), th = el('th', 'umx-c0'); var s = el('span', 'umx-ic', r.ic || ICON[r.k] || '•'); th.appendChild(s); th.appendChild(el('span', null, r.t)); tr.appendChild(th);
+      if (single){
+        var td = el('td'); td.colSpan = nums.length; td.appendChild(chip({type: 'revision', label: 'Fiche de révision · ' + nums.map(function(n){ return 'N' + n; }).join(', '), href: e.rev}, 'Une seule fiche pour les ' + nums.length + ' notions')); tr.appendChild(td);
+      } else cells.forEach(function(c){
+        var td = el('td');
+        c.forEach(function(it){ var lab = r.lab; if (!lab){ var b = (it._base || it.label).replace(/^(Vidéo\s*:\s*|Animation\s+)/i, ''); lab = b.charAt(0).toUpperCase() + b.slice(1); } td.appendChild(chip(it, lab)); });
+        if (!c.length) td.appendChild(el('span', 'umx-none', '—'));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.appendChild(tb); return wrap;
+  }
   function upCard(e, full){
     var box = el('article', 'notion evcard upcard');
     var k = el('p', 'evkind', 'Évaluation à venir · ' + dayTxt(dOf(e))); k.appendChild(el('span', 'when', whenTxt(dOf(e)))); box.appendChild(k);
@@ -657,13 +728,13 @@ function start(D){
     if (e.blanc){
       var a = el('a', 'blanc'); a.href = e.blanc; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'ic', '📝'));
       var t = el('span'); t.appendChild(document.createTextNode('Évaluation blanche')); t.appendChild(el('small', null, 'Un sujet comme le jour J, corrigé et noté sur 20. À refaire autant de fois que tu veux.')); a.appendChild(t); box.appendChild(a);
-      if (e.parNotion && e.parNotion.length){
+      if (e.parNotion && e.parNotion.length && e.ns.length < 2){
         var pn = el('div', 'grp g4 pn'); pn.appendChild(el('h4', null, 'Une évaluation par notion')); var pl = el('div', 'links');
         e.parNotion.forEach(function(n){ var x = (e.ns.filter(function(y){ return y.num === n; })[0] || {}).titre || ''; pl.appendChild(link({type: 'blanc', label: 'Évaluation N' + n + (x ? ' · ' + x : ''), href: e.blanc + '#n' + ('0' + n).slice(-2)})); });
         pn.appendChild(pl); var gw = el('div', 'groups'); gw.appendChild(pn); box.appendChild(gw);
       }
     }
-    if (e.rev){
+    if (e.rev && e.ns.length < 2){
       // fiche de révision commune aux notions de l'évaluation (produite par /eval-multi)
       var rg = el('div', 'groups'), rd = el('div', 'grp g1'); rd.appendChild(el('h4', null, 'Fiche de révision de l’évaluation'));
       var rl = el('div', 'links'); rl.appendChild(link({type: 'revision', label: 'Fiche de révision' + (e.ns.length > 1 ? ' · ' + e.ns.map(function(x){ return 'N' + x.num; }).join(', ') : ''), href: e.rev}));
@@ -673,6 +744,7 @@ function start(D){
     full.forEach(function(s){ s.notions.forEach(function(n){ if (nums.indexOf(n.num) < 0) return;
       n.items.forEach(function(it){ if (e.rev && nums.length > 1 && it.type === 'revision') return; /* la fiche de révision de l'évaluation remplace celles des notions */ if (isEval(it) || (e.blanc && (it.href === e.blanc || /(^|\/)exos\/[^\/]*-eval\.html/.test(it.href)))) return; var c = {}; for (var kk in it) c[kk] = it[kk]; if (nums.length > 1) c.label = 'N' + n.num + ' · ' + it.label; c._n = n.num; c._base = it.type === 'correction-exo' ? 'Fiche d’exercices corrigée' : it.label; if (it.type === 'correction-exo') c.label = (nums.length > 1 ? 'N' + n.num + ' · ' : '') + c._base; items.push(c); }); }); });
     items.sort(function(x, y){ return x._n - y._n; });
+    if (nums.length > 1){ box.appendChild(upMatrix(e, items, nums)); return box; }
     var gr = el('div', 'groups');
     REV.forEach(function(g){
       var list = items.filter(function(it){ return g[2].indexOf(it.type) > -1; }); if (!list.length) return;
