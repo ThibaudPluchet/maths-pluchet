@@ -723,11 +723,20 @@ function projStart(qs){
   var ps = Math.min(2, Math.max(0.6, +(store('auto:cl:ps') || 1)));
   function setPs(v){ ps = Math.round(Math.min(2, Math.max(0.6, v)) * 10) / 10; store('auto:cl:ps', ps); proj.style.setProperty('--ps', ps); [].forEach.call(proj.querySelectorAll('.fsz .pc'), function(x){ x.textContent = Math.round(ps * 100) + ' %'; }); }
   setPs(ps);
-  try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); } catch(e){}
+  // plein écran : demandé au lancement, puis bouton ⛶ dans la barre du haut (et touche F) pour y revenir ou en sortir
+  function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function fsOn(){ var r = document.documentElement; try { var p = (r.requestFullscreen || r.webkitRequestFullscreen).call(r); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+  function fsOff(){ try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch(e){} }
+  function fsToggle(){ if (fsEl()) fsOff(); else fsOn(); }
+  var canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  function fsLabel(){ [].forEach.call(proj.querySelectorAll('.pfs'), function(b){ b.textContent = fsEl() ? '⤡ Quitter le plein écran' : '⛶ Plein écran'; b.setAttribute('aria-pressed', !!fsEl()); }); }
+  document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
+  fsOn();
   function quit(){
     stopAll(); proj.hidden = true; proj.innerHTML = ''; document.body.style.overflow = '';
     document.removeEventListener('keydown', key);
-    try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
+    document.removeEventListener('fullscreenchange', fsLabel); document.removeEventListener('webkitfullscreenchange', fsLabel);
+    if (fsEl()) fsOff();
   }
   function topbar(label, withTimer){
     var t = el('div','ptop'); t.appendChild(el('span','pn', label));
@@ -737,6 +746,7 @@ function projStart(qs){
     var up = btn('', function(){ setPs(ps + 0.1); }, 'Texte plus grand (touche +)'); up.innerHTML = '<span class="b">A</span>+';
     var pc = el('span','pc', Math.round(ps * 100) + ' %'); pc.title = 'Double-clic : taille normale'; pc.ondblclick = function(){ setPs(1); };
     fz.appendChild(dn); fz.appendChild(pc); fz.appendChild(up); t.appendChild(fz);
+    if (canFs){ var fb = btn(fsEl() ? '⤡ Quitter le plein écran' : '⛶ Plein écran', fsToggle, 'Plein écran (touche F)'); fb.classList.add('pfs'); fb.setAttribute('aria-pressed', !!fsEl()); t.appendChild(fb); }
     return {el: t, tm: tm};
   }
   function btn(txt, f, title){ var b = el('button','icon', txt); b.type = 'button'; if (title){ b.title = title; b.setAttribute('aria-label', title); } b.onclick = f; return b; }
@@ -811,6 +821,7 @@ function projStart(qs){
     if (ev.key === '+' || ev.key === '='){ ev.preventDefault(); setPs(ps + 0.1); return; }
     if (ev.key === '-' || ev.key === '_'){ ev.preventDefault(); setPs(ps - 0.1); return; }
     if (ev.key === '0'){ setPs(1); return; }
+    if ((ev.key === 'f' || ev.key === 'F') && canFs){ ev.preventDefault(); fsToggle(); return; }
     if (phase === 'q' && (ev.key === 'c' || ev.key === 'C')){ ev.preventDefault(); revealQ(); return; }
     if (phase === 'q' && (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown')){ ev.preventDefault(); advance(); }
     else if (phase === 'q' && (ev.key === 'ArrowLeft' || ev.key === 'PageUp')){ ev.preventDefault(); prev(); }
