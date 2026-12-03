@@ -238,7 +238,9 @@ async function load(){
       if (e.message !== 'absent') throw new Error('copie des statistiques sur le site illisible : ' + (e.message || e));
     }
     // pas encore de copie sur le site : lecture directe de GoatCounter
-    const hits = await allHits(cur);
+    let hits;
+    try { hits = await allHits(cur); }
+    catch(e){ if (e.message === 'cle') throw e; throw new Error('copie tableau.bin introuvable sur le site, et GoatCounter bloqué par ce navigateur : ' + (e.message || e)); }
     const prevTot = await api('/stats/total', prev);
     const prevCls = await allHits(prev, { path_by_name: true, include_paths: allCls().map(c => '/' + c).join(',') });
     const sizes = await api('/stats/sizes', cur), systems = await api('/stats/systems', cur), browsers = await api('/stats/browsers', cur);
@@ -249,7 +251,7 @@ async function load(){
     if (me !== loadId) return;
     if (e.message === 'clesnap') return setup('Cette clé ne correspond pas à celle enregistrée sur GitHub (secret GC_TOKEN) : collez la même clé dans les deux.');
     if (e.message === 'cle') return setup('La clé n’est plus acceptée par GoatCounter (supprimée ou sans le droit « Read statistics »). Collez une nouvelle clé.');
-    main.innerHTML = '<div class="card state"><p class="err">Impossible de lire les statistiques (' + esc(e.message) + ').</p><button class="act" id="retry">Réessayer</button></div>';
+    main.innerHTML = '<div class="card state"><p class="err">Impossible de lire les statistiques (' + esc(e.message) + ').</p><p class="muted small">version de la page : 3</p><button class="act" id="retry">Réessayer</button></div>';
     $('retry').onclick = load;
   }
 }
