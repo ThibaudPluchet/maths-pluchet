@@ -31,7 +31,9 @@ def api(path, params):
             with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403): sys.exit('Clé GoatCounter refusée (GC_TOKEN) : ' + str(e.code))
-            if e.code != 429 and e.code < 500: raise
+            if e.code != 429 and e.code < 500:
+                body = e.read().decode('utf-8', 'replace')[:300]
+                sys.exit(f'GoatCounter {path} : erreur {e.code} {body} (paramètres {params})')
         except urllib.error.URLError: pass
         time.sleep(3 * (tries + 1))
     sys.exit('GoatCounter ne répond pas')
