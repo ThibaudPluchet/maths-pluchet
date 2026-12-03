@@ -190,6 +190,36 @@ function classify(h){
 }
 const lvOf = c => Object.keys(CLASSES).find(l => CLASSES[l].includes(c)) || '';
 
+// ---------- copie chiffrée (outils/stats.bin, mise à jour toutes les 3 heures par GitHub) ----------
+// Lue sur le site lui-même : aucun appel à goatcounter.com depuis le navigateur (souvent bloqué par les bloqueurs de pistage).
+let SNAP = null, snapAt = 0;
+async function snapshot(){
+  if (SNAP && Date.now() - snapAt < 10 * 60e3) return SNAP;
+  const msg = document.getElementById('progress'); if (msg) msg.textContent = 'Lecture des statistiques…';
+  const r = await fetch('stats.bin?t=' + Date.now(), { cache: 'no-store' });
+  if (r.status === 404) throw new Error('absent');
+  if (!r.ok) throw new Error('erreur ' + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('maths-pluchet-stats|' + get('mp:gctoken').trim())), 'AES-GCM', false, ['decrypt']);
+  let plain;
+  try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12)); }
+  catch(e){ throw new Error('clesnap'); }
+  const json = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  SNAP = JSON.parse(json); snapAt = Date.now(); return SNAP;
+}
+// même forme que les réponses de l'API, pour la période [a, b]
+function fromSnap(S, R){
+  const days = (a, b) => { const out = new Set(); for (let d = new Date(a); d <= b; d = addDays(d, 1)) out.add(iso(d)); return out; };
+  const cut = (a, b) => { const D = days(a, b); return S.paths.map(p => {
+    const stats = Object.keys(p.d).filter(d => D.has(d)).sort().map(d => { const hr = Array(24).fill(0); Object.entries(p.d[d][1] || {}).forEach(([i, v]) => hr[i] = v); return { day: d, daily: p.d[d][0], hourly: hr }; });
+    return { path_id: p.id, path: p.p, title: p.t, event: p.e, count: sum(stats, s => s.daily), stats };
+  }).filter(h => h.count); };
+  const hits = cut(R.a, R.b), prev = cut(R.pa, R.pb);
+  const k = ['today', 'yesterday', '7', '30', 'rentree'].includes(period) ? period : 'rentree', dv = (S.dev || {})[k] || {};
+  return { R, hits, prevTot: { total: sum(prev, h => h.count), total_events: sum(prev.filter(h => h.event), h => h.count) }, prevCls: prev.filter(h => allCls().some(c => h.path === '/' + c)),
+    sizes: dv.sizes || [], systems: dv.systems || [], browsers: dv.browsers || [], at: new Date(S.at), snap: true, devPeriod: k };
+}
+
 // ---------- chargement ----------
 let loadId = 0;
 async function load(){
@@ -200,6 +230,11 @@ async function load(){
   nreq = 0; main.innerHTML = '<div class="card state muted" id="progress">Lecture des statistiques GoatCounter…</div>';
   const R = range(), cur = span(R.a, R.b), prev = span(R.pa, R.pb);
   try {
+    try {
+      const S = await snapshot(); if (me !== loadId) return;
+      DATA = fromSnap(S, R); render(); return;
+    } catch(e){ if (e.message === 'clesnap') throw new Error('clesnap'); if (e.message !== 'absent') console.warn('copie des statistiques illisible', e); }
+    // pas encore de copie sur le site : lecture directe de GoatCounter
     const hits = await allHits(cur);
     const prevTot = await api('/stats/total', prev);
     const prevCls = await allHits(prev, { path_by_name: true, include_paths: allCls().map(c => '/' + c).join(',') });
@@ -209,6 +244,7 @@ async function load(){
     render();
   } catch(e){
     if (me !== loadId) return;
+    if (e.message === 'clesnap') return setup('Cette clé ne correspond pas à celle enregistrée sur GitHub (secret GC_TOKEN) : collez la même clé dans les deux.');
     if (e.message === 'cle') return setup('La clé n’est plus acceptée par GoatCounter (supprimée ou sans le droit « Read statistics »). Collez une nouvelle clé.');
     main.innerHTML = '<div class="card state"><p class="err">Impossible de lire les statistiques (' + esc(e.message) + ').</p><button class="act" id="retry">Réessayer</button></div>';
     $('retry').onclick = load;
@@ -218,7 +254,7 @@ function setup(msg){
   $('controls').hidden = true; $('subtitle').textContent = 'Première utilisation : reliez la page à GoatCounter.';
   main.innerHTML = '<div class="card setup"><h2>Clé d’accès GoatCounter</h2>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : '') +
     '<ol><li>Sur <a href="' + SITE + '/user/api" target="_blank" rel="noopener">GoatCounter → Settings → API</a>, cliquez sur <b>New API token</b>.</li><li>Cochez seulement <b>Read statistics</b>, puis enregistrez.</li><li>Copiez la clé et collez-la ci-dessous.</li></ol>' +
-    '<p class="muted small">La clé reste dans ce navigateur (rien n’est envoyé sur le site ni sur GitHub). À refaire une fois par navigateur : maison, collège.</p>' +
+    '<p class="muted small">La clé reste dans ce navigateur. Utilisez la même clé que celle enregistrée sur GitHub (secret GC_TOKEN) : elle sert à lire la copie chiffrée des statistiques. À refaire une fois par navigateur : maison, collège.</p>' +
     '<form id="tf"><input type="password" id="tok" autocomplete="off" placeholder="Clé d’API" aria-label="Clé d’API GoatCounter" required><button class="act">Enregistrer</button></form></div>';
   $('tf').onsubmit = e => { e.preventDefault(); const v = $('tok').value.trim(); if (v){ set('mp:gctoken', v); load(); } };
 }
@@ -274,7 +310,7 @@ function render(){
   // titre
   const lab = { 'today': 'aujourd’hui', 'yesterday': 'hier', '7': '7 derniers jours', '30': '30 derniers jours', 'rentree': 'depuis la rentrée', 'custom': 'du ' + R.a.toLocaleDateString('fr-FR') + ' au ' + R.b.toLocaleDateString('fr-FR') }[period];
   $('title').textContent = (cls === 'all' ? 'Visites du site élèves' : 'Visites de la ' + cls) + ' · ' + lab;
-  $('subtitle').textContent = (R.n === 1 ? 'Comparaison avec la veille' : 'Comparaison avec les ' + R.n + ' jours précédents') + ' · données GoatCounter lues à ' + DATA.at.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · actualisation automatique toutes les heures (vos propres visites ne sont pas comptées)';
+  $('subtitle').textContent = (R.n === 1 ? 'Comparaison avec la veille' : 'Comparaison avec les ' + R.n + ' jours précédents') + (DATA.snap ? ' · chiffres du ' + DATA.at.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + DATA.at.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' (mis à jour toutes les 3 heures environ, de 6 h à 21 h)' : ' · données GoatCounter lues à ' + DATA.at.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + ' · vos propres visites ne sont pas comptées';
 
   const avg = (totPages + totDocs) / days.length;
   // une seule journée : graphique heure par heure
@@ -325,7 +361,7 @@ function render(){
   html += '<section class="card"><h2>Autres rubriques</h2>' + bars(Object.entries(secs).sort((x, y) => y[1] - x[1])) +
     (exos.length ? '<h2 style="margin-top:16px;font-size:17px">Préparation des évaluations en ligne</h2>' + bars(exos.slice(0, 10).map(h => [h.title || h.path, h.count])) : '') + '</section>';
   // appareils
-  html += '<section class="card"><h2>Appareils</h2><p class="muted small" style="margin:0 0 6px">Taille d’écran</p>' + bars(DATA.sizes.map(s => [sizeName(s), s.count]), true) +
+  html += '<section class="card"><h2>Appareils</h2><p class="muted small" style="margin:0 0 6px">' + (DATA.snap && period === 'custom' ? 'Depuis la rentrée (pas de détail pour des dates choisies) · ' : '') + 'Taille d’écran</p>' + bars(DATA.sizes.map(s => [sizeName(s), s.count]), true) +
     '<p class="muted small" style="margin:14px 0 6px">Système</p>' + bars(DATA.systems.slice(0, 6).map(s => [s.name || 'inconnu', s.count]), true) +
     '<p class="muted small" style="margin:14px 0 6px">Navigateur</p>' + bars(DATA.browsers.slice(0, 6).map(s => [s.name || 'inconnu', s.count]), true) + '</section>';
   html += '</div><p class="muted small">Les compteurs de GoatCounter sont des visites (une même personne qui recharge la page n’est comptée qu’une fois par jour). Tableau de bord complet : <a href="' + SITE + '" target="_blank" rel="noopener">thibaudpluchet.goatcounter.com</a>.</p>';
