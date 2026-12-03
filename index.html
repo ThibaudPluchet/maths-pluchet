@@ -205,38 +205,54 @@ footer.wrap::before{content:"π ≈ 3,14159…   √2 ≈ 1,414…   a² + b² =
 .upcard .blanc .ic{font-size:26px}
 .upcard .blanc small{display:block;font-weight:400;opacity:.9}
 /* tableau de révision d'une évaluation sur plusieurs notions */
-.umx-wrap{overflow-x:auto;margin-top:4px}
-.umx{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
-.umx th,.umx td{text-align:left;vertical-align:middle;padding:6px 8px}
-.umx thead th{vertical-align:bottom;padding-bottom:2px}
-.umx thead th b{display:block;font:700 16px "Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;color:var(--accent)}
-.umx thead th small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.3}
-.umx .umx-c0{width:31%}
-.umx tbody th{font-weight:700;font-size:15px;background:var(--cs);border-radius:10px 0 0 10px;border-left:4px solid var(--c)}
-.umx tbody th>span:last-child{vertical-align:middle}
-.umx tbody td{background:var(--cs)}
-.umx tbody td:last-child{border-radius:0 10px 10px 0}
-.umx .umx-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--card);font-size:12px;margin-right:8px;vertical-align:middle}
-.umx td{display:table-cell}
-.umx td .umx-b{display:flex;width:100%;justify-content:space-between;min-height:38px;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);margin:0}
-.umx td .umx-b + .umx-b{margin-top:6px}
-.umx td .umx-b .t{flex:1;text-align:left;font-size:14.5px}
-.umx .umx-none{color:var(--muted)}
+@media (min-width:621px){.upcard .evns.multi{display:none}} /* grand écran : les notions sont en tête du tableau */
+.umx-wrap{margin-top:6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.umx{width:100%;border-collapse:collapse;table-layout:fixed}
+.umx th,.umx td{text-align:left;vertical-align:middle;padding:7px 12px}
+.umx .umx-c0{width:30%}
+.umx thead th{background:var(--soft);padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+.umx .umx-num{display:inline-block;font:700 14px "Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;color:var(--card);background:var(--accent);border-radius:7px;padding:1px 8px;margin-bottom:3px}
+.umx .umx-tit{display:block;font-size:13.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.umx .umx-g th{padding:12px 12px 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.umx .umx-g th span{display:inline-flex;align-items:center;gap:7px}
+.umx .umx-g th span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.umx tbody tr:not(.umx-g) + tr:not(.umx-g) > *{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.umx tbody + tbody .umx-g th{border-top:1px solid var(--line)}
+.umx tbody th.umx-c0{font-weight:600;font-size:14.5px;color:var(--ink)}
+.umx .umx-c0{white-space:normal}
+.umx .umx-ic{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;font-size:13px;vertical-align:middle;filter:saturate(.9)}
+.umx .umx-lab{vertical-align:middle}
+.umx .umx-b{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:34px;padding:5px 12px;border-radius:999px;background:var(--cs);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.25;transition:border-color .15s,background .15s}
+.umx .umx-b:hover,.umx .umx-b:focus-visible{border-color:var(--c);background:var(--card)}
+.umx .umx-b .t{min-width:0}
+.umx .umx-b .umx-bi{color:var(--c);font-size:11px}
+.umx .umx-b .ext{color:var(--c);font-size:12px}
+.umx .umx-b .badge{font-size:11px;padding:1px 7px}
+.umx td .umx-b + .umx-b{margin-top:5px}
+.umx td > .umx-b{display:flex;width:fit-content}
+.umx .umx-none{font-size:13px;color:var(--muted);font-style:italic}
+.umx .umx-bn{display:none;font-size:11px;font-weight:700;color:var(--card);background:var(--c);border-radius:5px;padding:0 5px}
 @media (max-width:620px){
   /* téléphone : l'intitulé de la ligne au-dessus, puis une case par notion */
   .umx,.umx thead,.umx tbody{display:block}
-  .umx tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:8px;margin-top:8px;border-radius:10px}
-  .umx thead tr{padding:0 8px;margin:0}
-  .umx thead .umx-c0{display:none}
-  .umx thead th small{display:none}
-  .umx tbody tr{background:var(--cs);border-left:4px solid var(--c)}
-  .umx tbody th{grid-column:1/-1;background:none;border:0;padding:0 2px;font-size:14px}
-  .umx tbody td,.umx tbody td:last-child{display:block;background:none;padding:0;border-radius:0}
+  .umx tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px 8px;padding:6px 10px}
+  .umx thead{display:none}
+  .umx tbody th,.umx tbody td{padding:0;border:0!important}
+  .umx tbody tr:not(.umx-g) + tr:not(.umx-g){border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+  .umx tbody th.umx-c0{grid-column:1/-1;font-size:13.5px;padding-top:2px}
+  .umx .umx-g{display:block;padding:10px 10px 0}
+  .umx .umx-g th{display:block;padding:0}
   .umx tbody td[colspan]{grid-column:1/-1}
   .umx .umx-c0{width:auto}
-  .umx td .umx-b{min-height:40px;padding:6px 8px}
-  .umx td .umx-b .t{font-size:13.5px}
-  .umx td .umx-b .ext{display:none}
+  .umx td > .umx-b{width:100%;font-size:13px;padding:5px 10px;justify-content:center}
+  .umx td > .umx-b:not(.vid) .t{display:none}
+  .umx td > .umx-b .badge{font-size:0;width:8px;height:8px;padding:0;border-radius:50%}
+  .umx td[colspan] > .umx-b .t{display:inline}
+  .umx tr.umx-vid{grid-template-columns:1fr}
+  .umx tr.umx-vid td > .umx-b{justify-content:flex-start}
+  .umx .umx-bn{font-size:12.5px;padding:1px 7px}
+  .umx .umx-bn{display:inline-block}
+  .umx .umx-b .ext{display:none}
 }
 .upbanner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--hi,#d6336c);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:var(--card)}
 .upbanner b{color:var(--hi,#d6336c)}
@@ -684,47 +700,65 @@ function start(D){
   }
   var REV = [['Revoir le cours', 'g1', ['revision', 'carte', 'cours']], ['S’entraîner', 'g2', ['correction-exo', 'exo']], ['Revoir en vidéo', 'g3', ['video']]];
   // Évaluation sur plusieurs notions : un tableau, une ligne par type de document, une colonne par notion
-  var MROWS = [
-    {k: 'eval', g: 'g4', ic: '📝', t: 'Évaluation de la notion', lab: 'S’entraîner'},
-    {k: 'revision', g: 'g1', t: 'Fiche de révision', lab: 'Ouvrir'},
-    {k: 'carte', g: 'g1', t: 'Carte mentale', lab: 'Ouvrir'},
-    {k: 'cours', g: 'g1', t: 'Cours (complété)', lab: 'Ouvrir'},
-    {k: 'correction-exo', g: 'g2', t: 'Fiche d’exercices corrigée', lab: 'Ouvrir'},
-    {k: 'exo', g: 'g2', t: 'Exercices interactifs', lab: 'S’entraîner'},
-    {k: 'video', g: 'g3', t: 'Vidéos', lab: null}
+  // trois temps : réviser, s'entraîner, regarder ; une ligne par document, une colonne par notion
+  var MGROUPS = [
+    {g: 'g1', t: 'Réviser', rows: [
+      {k: 'revision', t: 'Fiche de révision', lab: 'Ouvrir la fiche'},
+      {k: 'carte', t: 'Carte mentale', lab: 'Voir la carte'},
+      {k: 'cours', t: 'Cours complété', lab: 'Voir le cours'}]},
+    {g: 'g2', t: 'S’entraîner', rows: [
+      {k: 'eval', t: 'Évaluation de la notion', lab: 'Faire l’évaluation'},
+      {k: 'correction-exo', t: 'Fiche d’exercices corrigée', lab: 'Voir la correction'},
+      {k: 'exo', t: 'Exercices interactifs', lab: 'S’entraîner'}]},
+    {g: 'g3', t: 'Revoir en vidéo', rows: [
+      {k: 'video', t: 'Vidéos', lab: null}]}
   ];
   function upMatrix(e, items, nums){
-    var wrap = el('div', 'umx-wrap'), tb = el('table', 'umx'); tb.style.setProperty('--n', nums.length); var thead = el('thead'), hr = el('tr');
+    var wrap = el('div', 'umx-wrap'), tb = el('table', 'umx'); tb.style.setProperty('--n', nums.length);
+    var thead = el('thead'), hr = el('tr');
     hr.appendChild(el('th', 'umx-c0', ''));
-    nums.forEach(function(n){ var th = el('th'); th.appendChild(el('b', null, 'N' + n)); var x = (e.ns.filter(function(y){ return y.num === n; })[0] || {}).titre; if (x) th.appendChild(el('small', null, x)); hr.appendChild(th); });
+    nums.forEach(function(n){ var th = el('th', 'umx-n'), x = (e.ns.filter(function(y){ return y.num === n; })[0] || {}).titre; th.appendChild(el('span', 'umx-num', 'N' + n)); if (x) th.appendChild(el('span', 'umx-tit', x)); hr.appendChild(th); });
     thead.appendChild(hr); tb.appendChild(thead);
-    var body = el('tbody');
-    function chip(it, lab){ var a = link(it); a.classList.add('chip', 'umx-b'); var ic = a.querySelector('.ic'); if (ic) a.removeChild(ic); if (lab) a.querySelector('.t').textContent = lab; return a; }
-    MROWS.forEach(function(r){
-      var cells = nums.map(function(n){
-        if (r.k === 'eval') return e.blanc && (e.parNotion || []).indexOf(n) > -1 ? [{type: 'blanc', label: 'Évaluation N' + n, href: e.blanc + '#n' + ('0' + n).slice(-2)}] : [];
-        return items.filter(function(it){ return it._n === n && it.type === r.k; });
+    function chip(it, lab, ic, n){ var a = link(it); a.className = 'umx-b'; var i0 = a.querySelector('.ic'); if (i0) a.removeChild(i0); var t = a.querySelector('.t'); if (lab) t.textContent = lab; if (n) a.insertBefore(el('span', 'umx-bn', 'N' + n), t); if (ic){ a.insertBefore(el('span', 'umx-bi', ic), t); a.classList.add('vid'); } return a; }
+    MGROUPS.forEach(function(G){
+      var rows = [];
+      G.rows.forEach(function(r){
+        var cells = nums.map(function(n){
+          if (r.k === 'eval') return e.blanc && (e.parNotion || []).indexOf(n) > -1 ? [{type: 'blanc', label: 'Évaluation N' + n, href: e.blanc + '#n' + ('0' + n).slice(-2)}] : [];
+          return items.filter(function(it){ return it._n === n && it.type === r.k; });
+        });
+        var single = r.k === 'revision' && e.rev;
+        if (single || cells.some(function(c){ return c.length; })) rows.push({r: r, cells: cells, single: single});
       });
-      var single = r.k === 'revision' && e.rev;
-      if (!single && !cells.some(function(c){ return c.length; })) return;
-      var tr = el('tr', r.g), th = el('th', 'umx-c0'); var s = el('span', 'umx-ic', r.ic || ICON[r.k] || '•'); th.appendChild(s); th.appendChild(el('span', null, r.t)); tr.appendChild(th);
-      if (single){
-        var td = el('td'); td.colSpan = nums.length; td.appendChild(chip({type: 'revision', label: 'Fiche de révision · ' + nums.map(function(n){ return 'N' + n; }).join(', '), href: e.rev}, 'Une seule fiche pour les ' + nums.length + ' notions')); tr.appendChild(td);
-      } else cells.forEach(function(c){
-        var td = el('td');
-        c.forEach(function(it){ var lab = r.lab; if (!lab){ var b = (it._base || it.label).replace(/^(Vidéo\s*:\s*|Animation\s+)/i, ''); lab = b.charAt(0).toUpperCase() + b.slice(1); } td.appendChild(chip(it, lab)); });
-        if (!c.length) td.appendChild(el('span', 'umx-none', '—'));
-        tr.appendChild(td);
+      if (!rows.length) return;
+      var body = el('tbody', G.g), gh = el('tr', 'umx-g'), gth = el('th'); gth.colSpan = nums.length + 1; gth.appendChild(el('span', null, G.t)); gh.appendChild(gth); body.appendChild(gh);
+      rows.forEach(function(R){
+        var tr = el('tr', R.r.k === 'video' ? 'umx-vid' : ''), th = el('th', 'umx-c0'); th.appendChild(el('span', 'umx-ic', ICON[R.r.k] || (R.r.k === 'eval' ? '📝' : '•'))); th.appendChild(el('span', 'umx-lab', R.r.t)); tr.appendChild(th);
+        if (R.single){
+          var td = el('td'); td.colSpan = nums.length;
+          td.appendChild(chip({type: 'revision', label: 'Fiche de révision · ' + nums.map(function(n){ return 'N' + n; }).join(', '), href: e.rev}, 'Ouvrir la fiche commune aux ' + nums.length + ' notions'));
+          tr.appendChild(td);
+        } else R.cells.forEach(function(c, ci){
+          var td = el('td');
+          c.forEach(function(it){
+            var lab = R.r.lab, ic = null;
+            if (!lab){ var b = (it._base || it.label).replace(/^(Vidéo\s*:\s*|Animation\s+)/i, ''); lab = b.charAt(0).toUpperCase() + b.slice(1); ic = '▶'; }
+            td.appendChild(chip(it, lab, ic, nums[ci]));
+          });
+          if (!c.length) td.appendChild(el('span', 'umx-none', 'pas encore'));
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
       });
-      body.appendChild(tr);
+      tb.appendChild(body);
     });
-    tb.appendChild(body); wrap.appendChild(tb); return wrap;
+    wrap.appendChild(tb); return wrap;
   }
   function upCard(e, full){
     var box = el('article', 'notion evcard upcard');
     var k = el('p', 'evkind', 'Évaluation à venir · ' + dayTxt(dOf(e))); k.appendChild(el('span', 'when', whenTxt(dOf(e)))); box.appendChild(k);
     var h3 = el('h3'); if (e.doc) h3.appendChild(el('span', 'code', e.doc)); h3.appendChild(document.createTextNode(e.ns.length > 1 ? upTitle(e) : (e.ns[0] ? e.ns[0].titre : upTitle(e)))); box.appendChild(h3);
-    if (e.ns.length){ var ns = el('div', 'evns'); e.ns.forEach(function(x){ var sp = el('span'); sp.appendChild(el('b', null, 'N' + x.num)); sp.appendChild(document.createTextNode(x.titre)); ns.appendChild(sp); }); box.appendChild(ns); }
+    if (e.ns.length){ var ns = el('div', 'evns' + (e.ns.length > 1 ? ' multi' : '')); e.ns.forEach(function(x){ var sp = el('span'); sp.appendChild(el('b', null, 'N' + x.num)); sp.appendChild(document.createTextNode(x.titre)); ns.appendChild(sp); }); box.appendChild(ns); }
     if (e.blanc){
       var a = el('a', 'blanc'); a.href = e.blanc; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'ic', '📝'));
       var t = el('span'); t.appendChild(document.createTextNode('Évaluation blanche')); t.appendChild(el('small', null, 'Un sujet comme le jour J, corrigé et noté sur 20. À refaire autant de fois que tu veux.')); a.appendChild(t); box.appendChild(a);
