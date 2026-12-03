@@ -152,7 +152,7 @@ async function api(path, params, tries){
   const msg = document.getElementById('progress'); if (msg) msg.textContent = 'Lecture des statistiques GoatCounter… (' + (++nreq) + ')';
   let r;
   try { r = await fetch(SITE + '/api/v0' + path + '?' + new URLSearchParams(params), { headers: { Authorization: 'Bearer ' + get('mp:gctoken'), 'Content-Type': 'application/json' }, cache: 'no-store' }); }
-  catch(e){ if (tries < 4){ await new Promise(r2 => setTimeout(r2, 2000 * (tries + 1))); return api(path, params, tries + 1); } throw new Error('GoatCounter ne répond pas, réessayez dans une minute'); }
+  catch(e){ if (tries < 4){ await new Promise(r2 => setTimeout(r2, 2000 * (tries + 1))); return api(path, params, tries + 1); } throw new Error('GoatCounter injoignable depuis ce réseau. Au collège, le filtrage internet bloque souvent goatcounter.com : consultez les statistiques depuis la maison ou sur un téléphone en 4G'); }
   if (r.status === 401 || r.status === 403) throw new Error('cle');
   if (r.status === 429 && tries < 4){ await new Promise(r2 => setTimeout(r2, 2000 * (tries + 1))); return api(path, params, tries + 1); }
   if (!r.ok) throw new Error('erreur ' + r.status);
