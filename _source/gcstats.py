@@ -8,7 +8,7 @@ Lancé par .github/workflows/stats.yml (toutes les 3 heures en journée). La cl�
 (secret GitHub GC_TOKEN, droit « Read statistics ») sert aussi à chiffrer le fichier : seule la page
 où cette même clé a été collée peut le lire.
 
-Usage : GC_TOKEN=… python3 _source/gcstats.py outils/stats.bin
+Usage : GC_TOKEN=… python3 _source/gcstats.py outils/tableau.bin
 """
 import base64, datetime as dt, gzip, hashlib, json, os, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo

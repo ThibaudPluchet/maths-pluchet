@@ -196,7 +196,7 @@ let SNAP = null, snapAt = 0;
 async function snapshot(){
   if (SNAP && Date.now() - snapAt < 10 * 60e3) return SNAP;
   const msg = document.getElementById('progress'); if (msg) msg.textContent = 'Lecture des statistiques…';
-  const r = await fetch('stats.bin?t=' + Date.now(), { cache: 'no-store' });
+  const r = await fetch('tableau.bin?t=' + Date.now(), { cache: 'no-store' });  // nom neutre : les listes des bloqueurs visent les adresses en « stats »
   if (r.status === 404) throw new Error('absent');
   if (!r.ok) throw new Error('erreur ' + r.status);
   const buf = new Uint8Array(await r.arrayBuffer());
@@ -233,7 +233,10 @@ async function load(){
     try {
       const S = await snapshot(); if (me !== loadId) return;
       DATA = fromSnap(S, R); render(); return;
-    } catch(e){ if (e.message === 'clesnap') throw new Error('clesnap'); if (e.message !== 'absent') console.warn('copie des statistiques illisible', e); }
+    } catch(e){
+      if (e.message === 'clesnap') throw new Error('clesnap');
+      if (e.message !== 'absent') throw new Error('copie des statistiques sur le site illisible : ' + (e.message || e));
+    }
     // pas encore de copie sur le site : lecture directe de GoatCounter
     const hits = await allHits(cur);
     const prevTot = await api('/stats/total', prev);

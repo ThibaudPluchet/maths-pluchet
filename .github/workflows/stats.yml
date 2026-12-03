@@ -1,5 +1,5 @@
 name: Statistiques GoatCounter
-# Copie chiffrée des statistiques (outils/stats.bin), lue par outils/stats.html sans appeler goatcounter.com
+# Copie chiffrée des statistiques (outils/tableau.bin), lue par outils/stats.html sans appeler goatcounter.com
 # depuis le navigateur (bloqué par uBlock sur les PC du collège). Toutes les 3 heures de 6 h à 21 h environ.
 on:
   schedule:
@@ -25,12 +25,13 @@ jobs:
         run: |
           # sans le secret, ne rien faire (pas d'échec ni de mail toutes les 3 heures)
           if [ -z "$GC_TOKEN" ]; then echo "::warning::Secret GC_TOKEN manquant (Settings > Secrets and variables > Actions)"; exit 0; fi
-          python3 _source/gcstats.py outils/stats.bin
+          python3 _source/gcstats.py outils/tableau.bin
           echo "ok=1" >> "$GITHUB_OUTPUT"
       - name: Enregistrer et recopier sur la forge
         if: steps.gc.outputs.ok == '1'
         run: |
-          git add outils/stats.bin outils/stats.bin.sha
+          git rm -q --ignore-unmatch outils/stats.bin outils/stats.bin.sha
+          git add outils/tableau.bin outils/tableau.bin.sha
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
