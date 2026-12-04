@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Préparer l'évaluation E02 : images et antécédents (3e) – M. Pluchet</title>
-<meta name="description" content="Exerciseur pour préparer l'évaluation E02 de 3e (40 min) : images et antécédents dans un tableau, sur un graphique et par le calcul.">
+<meta name="description" content="Exerciseur pour préparer l'évaluation E02 de 3e (40 min, niveau exigeant) : images et antécédents dans un tableau, sur un graphique et par le calcul.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -119,7 +119,8 @@ svg.gr .lb{font:700 14px "Bricolage Grotesque",sans-serif;fill:currentColor;pain
 svg.mini{width:170px;max-width:100%;height:auto;color:var(--ink)}
 svg.mini .pt{fill:currentColor} svg.mini .tk{font:700 13px sans-serif;fill:var(--muted)}
 .ln .lab{font-weight:700;white-space:normal;max-width:100%}
-@media (max-width:520px){ table.tp{font-size:15px} table.tp td,table.tp th{padding:4px 5px;min-width:0} }
+@media (max-width:520px){ table.tp{font-size:14px} table.tp td,table.tp th{padding:4px 3px;min-width:0} }
+.tpw{max-width:100%;overflow-x:auto}
 </style>
 </head>
 <body>
@@ -261,7 +262,7 @@ function eur(x){ return eq(x, Math.round(x)) ? num(x) : (Math.round(x * 100) / 1
 function tab(rows){ // rows : [[en-tête, v1, v2], [en-tête, v1, v2]]
   var t = el('table', 'tp');
   rows.forEach(function(r){ var tr = el('tr'); r.forEach(function(c, k){ tr.appendChild(el(k === 0 && r.length > 2 && rows[0][0] !== '' ? 'th' : 'td', null, c)); }); t.appendChild(tr); });
-  return t;
+  var w = el('div', 'tpw'); w.appendChild(t); return w;
 }
 var NS = 'http://www.w3.org/2000/svg';
 function S(svg, t, at, txt){ var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
@@ -371,101 +372,131 @@ function scoreListe(got, want, per){
 
 /* ============ Exercice 1 : question de cours (1,5 point) ============ */
 var COURS = [
-  {n: 12, q: 'Si f(a) = b, comment appelle-t-on b ? et a ? Combien d’images un nombre a-t-il par f, et combien d’antécédents peut-il avoir ?',
-   good: 'b est l’image de a par f, et a est un antécédent de b par f ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
-   bad: ['a est l’image de b par f, et b est un antécédent de a par f ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
-         'b est l’image de a par f, et a est un antécédent de b par f ; un nombre peut avoir plusieurs images, mais il a toujours un seul antécédent.',
-         'b est l’image de a par f, et a est un antécédent de b par f ; un nombre a une seule image, et il a toujours au moins un antécédent.'],
-   parts: ['b est l’image de a', 'a est un antécédent de b', 'une seule image ; aucun, un ou plusieurs antécédents']},
-  {n: 12, q: 'Dans un tableau de valeurs d’une fonction f, que lit-on sur la première ligne ? sur la deuxième ? Comment trouve-t-on tous les antécédents d’un nombre ?',
-   good: 'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, à chaque fois qu’il apparaît, et on remonte.',
-   bad: ['Sur la première ligne, on lit des images f(x) ; sur la deuxième, les nombres x ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, à chaque fois qu’il apparaît, et on remonte.',
-         'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la première ligne et on descend.',
-         'Sur la première ligne, on lit des nombres x ; sur la deuxième, leurs images f(x) ; pour les antécédents d’un nombre, on le repère dans la deuxième ligne, la première fois qu’il apparaît seulement, et on remonte.'],
-   parts: ['1re ligne : les nombres x', '2e ligne : leurs images f(x)', 'antécédents : repérer le nombre en bas, à chaque fois, et remonter']},
-  {n: 14, q: 'Explique comment on calcule l’antécédent d’un nombre b par une fonction f donnée par une formule, puis comment on vérifie le résultat.',
-   good: 'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
-   bad: ['On calcule f(b), on écrit le résultat (c’est l’antécédent de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
-         'On écrit l’équation f(x) = b, on la résout (sa solution est l’image de b), puis on vérifie en calculant l’image du nombre trouvé : on doit retrouver b.',
-         'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on vérifie en calculant l’image de b : on doit retrouver le nombre trouvé.'],
-   parts: ['écrire l’équation f(x) = b', 'la résoudre', 'vérifier : l’image de la solution est b']},
-  {n: 14, q: 'Quelle est la différence entre calculer l’image d’un nombre par une fonction f et calculer un antécédent d’un nombre b par f ?',
-   good: 'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on écrit l’équation f(x) = b et on la résout.',
-   bad: ['Pour l’image, on écrit l’équation f(x) = b et on la résout ; pour un antécédent de b, on remplace x par b dans la formule et on calcule.',
-         'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on remplace x par b dans la formule et on calcule.',
-         'Pour l’image, on remplace x par le nombre dans la formule et on calcule ; pour un antécédent de b, on écrit l’équation f(b) = x et on la résout.'],
-   parts: ['image : remplacer x et calculer', 'antécédent : écrire f(x) = b', 'puis résoudre l’équation']}
+  {n: 12, q: 'Que signifie l’égalité g(3) = 8 ? Traduis-la avec le mot « image », puis avec le mot « antécédent ». Pourquoi dit-on « l’image » mais « un antécédent » ?',
+   good: '8 est l’image de 3 par g, et 3 est un antécédent de 8 par g ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
+   bad: ['3 est l’image de 8 par g, et 8 est un antécédent de 3 par g ; un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.',
+         '8 est l’image de 3 par g, et 3 est un antécédent de 8 par g ; un nombre peut avoir plusieurs images, mais il a toujours un seul antécédent.',
+         '8 est l’image de 3 par g, et 3 est un antécédent de 8 par g ; un nombre a une seule image, et il a toujours au moins un antécédent.'],
+   parts: ['phrase avec « image »', 'phrase avec « antécédent »', 'une seule image ; aucun, un ou plusieurs antécédents']},
+  {n: 12, q: 'Dans un tableau de valeurs d’une fonction f, que contient chacune des deux lignes ? Comment y lit-on l’image d’un nombre, puis ses antécédents ?',
+   good: 'La première ligne contient des nombres x, la deuxième leurs images f(x) ; pour l’image, on part du haut et on descend ; pour les antécédents, on cherche le nombre dans toute la ligne du bas et on remonte.',
+   bad: ['La première ligne contient des images f(x), la deuxième les nombres x ; pour l’image, on part du haut et on descend ; pour les antécédents, on cherche le nombre dans toute la ligne du bas et on remonte.',
+         'La première ligne contient des nombres x, la deuxième leurs images f(x) ; pour l’image, on part du bas et on remonte ; pour les antécédents, on cherche le nombre dans la ligne du haut et on descend.',
+         'La première ligne contient des nombres x, la deuxième leurs images f(x) ; pour l’image, on part du haut et on descend ; pour les antécédents, on s’arrête à la première fois où le nombre apparaît en bas.'],
+   parts: ['contenu des deux lignes', 'lecture d’une image', 'lecture de tous les antécédents']},
+  {n: 13, q: 'Sur la courbe d’une fonction f, comment lit-on l’image d’un nombre ? ses antécédents ? Que signifie « le point (a ; b) est sur la courbe » ?',
+   good: 'Image : on part de l’axe des abscisses, on va à la courbe, on lit l’ordonnée ; antécédents : on trace l’horizontale depuis l’axe des ordonnées et on lit les abscisses de tous les points de rencontre ; (a ; b) sur la courbe signifie f(a) = b.',
+   bad: ['Image : on part de l’axe des ordonnées, on va à la courbe, on lit l’abscisse ; antécédents : on trace l’horizontale depuis l’axe des ordonnées et on lit les abscisses de tous les points de rencontre ; (a ; b) sur la courbe signifie f(a) = b.',
+         'Image : on part de l’axe des abscisses, on va à la courbe, on lit l’ordonnée ; antécédents : on trace l’horizontale depuis l’axe des ordonnées et on lit l’abscisse du premier point de rencontre ; (a ; b) sur la courbe signifie f(a) = b.',
+         'Image : on part de l’axe des abscisses, on va à la courbe, on lit l’ordonnée ; antécédents : on trace l’horizontale depuis l’axe des ordonnées et on lit les abscisses de tous les points de rencontre ; (a ; b) sur la courbe signifie f(b) = a.'],
+   parts: ['lecture d’une image', 'lecture de tous les antécédents', 'f(a) = b']},
+  {n: 14, q: 'Explique comment on calcule l’antécédent d’un nombre b par une fonction f donnée par une formule, puis comment on contrôle le résultat.',
+   good: 'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on contrôle en calculant l’image du nombre trouvé : on doit retrouver b.',
+   bad: ['On calcule f(b), on écrit le résultat (c’est l’antécédent de b), puis on contrôle en calculant l’image du nombre trouvé : on doit retrouver b.',
+         'On écrit l’équation f(x) = b, on la résout (sa solution est l’image de b), puis on contrôle en calculant l’image du nombre trouvé : on doit retrouver b.',
+         'On écrit l’équation f(x) = b, on la résout (sa solution est l’antécédent de b), puis on contrôle en calculant l’image de b : on doit retrouver le nombre trouvé.'],
+   parts: ['écrire l’équation f(x) = b', 'la solution est l’antécédent', 'contrôle : l’image de la solution est b']},
+  {n: 14, q: 'Que veut dire « résoudre l’équation f(x) = 4 » ? Quel lien avec les antécédents de 4 ? Comment s’assurer qu’un nombre trouvé convient ?',
+   good: 'C’est trouver tous les nombres x dont l’image par f est 4 ; ce sont exactement les antécédents de 4 par f ; on calcule l’image du nombre trouvé : on doit obtenir 4.',
+   bad: ['C’est calculer l’image de 4 par f ; ce sont exactement les antécédents de 4 par f ; on calcule l’image du nombre trouvé : on doit obtenir 4.',
+         'C’est trouver tous les nombres x dont l’image par f est 4 ; ce sont exactement les images de 4 par f ; on calcule l’image du nombre trouvé : on doit obtenir 4.',
+         'C’est trouver tous les nombres x dont l’image par f est 4 ; ce sont exactement les antécédents de 4 par f ; on calcule f(4) : on doit obtenir le nombre trouvé.'],
+   parts: ['sens de « résoudre »', 'solutions = antécédents de 4', 'contrôle par le calcul de l’image']},
+  {n: 14, q: 'Pour trouver les antécédents de 10 par une fonction f donnée par son expression, quelle équation écrit-on ? Que représentent ses solutions ? Comment vérifie-t-on une solution ?',
+   good: 'On écrit f(x) = 10 ; ses solutions sont les antécédents de 10 par f ; on remplace x par la solution dans f(x) : on doit trouver 10.',
+   bad: ['On écrit f(10) = x ; ses solutions sont les antécédents de 10 par f ; on remplace x par la solution dans f(x) : on doit trouver 10.',
+         'On écrit f(x) = 10 ; ses solutions sont les images de 10 par f ; on remplace x par la solution dans f(x) : on doit trouver 10.',
+         'On écrit f(x) = 10 ; ses solutions sont les antécédents de 10 par f ; on remplace x par 10 dans f(x) : on doit trouver la solution.'],
+   parts: ['équation f(x) = 10', 'solutions = antécédents', 'vérification par l’image']}
 ];
 function exCours(only){
   var pool = only ? COURS.filter(function(c){ return c.n === only; }) : COURS, Q = pick(pool), box = el('div', 'items'), it = el('div', 'item');
-  it.appendChild(el('div', 'q', Q.q)); it.appendChild(el('p', 'consigne', 'Sur ta copie, tu l’écris toi-même. Ici, choisis la seule phrase entièrement juste (lis-les bien : une erreur d’un mot suffit).'));
+  it.appendChild(el('div', 'q', Q.q)); it.appendChild(el('p', 'consigne', 'Sur ta copie, tu l’écris toi-même, sans aide. Ici, choisis la seule réponse entièrement juste (une erreur d’un mot suffit).'));
   var opts = shuffle([Q.good].concat(Q.bad)), rs = [], nmz = 'c' + Math.random().toString(36).slice(2);
   opts.forEach(function(o){ var lb = el('label', 'ln'), r = el('input'); r.type = 'radio'; r.name = nmz; r.value = o; lb.appendChild(r); lb.appendChild(el('span', null, o)); lb.style.alignItems = 'flex-start'; it.appendChild(lb); rs.push(r); });
   box.appendChild(it);
   return {box: box, max: 1.5, fill: function(){ rs.forEach(function(r){ r.checked = r.value === Q.good; }); }, check: function(){
     var ch = rs.filter(function(r){ return r.checked; })[0], ok = !!ch && ch.value === Q.good; lock(rs);
     var g = ok ? 1.5 : 0; itemState(it, g, 1.5);
-    corr(it, g, 1.5, {why: [ch ? 'Cette phrase contient une erreur. Il faut les trois éléments : ' + Q.parts.join(' ; ') + '.' : 'Aucune phrase choisie.'], sol: [Q.good], solTitle: 'La bonne réponse (0,5 point par élément sur ta copie)', noHl: true, tip: 'apprends la phrase du cours : ' + Q.parts.join(', ') + '.'});
+    corr(it, g, 1.5, {why: [ch ? 'Cette réponse contient une erreur. Il faut les trois éléments : ' + Q.parts.join(' ; ') + '.' : 'Aucune réponse choisie.'], sol: [Q.good], solTitle: 'La bonne réponse (trois éléments attendus sur ta copie)', noHl: true, tip: 'apprends le cours : ' + Q.parts.join(', ') + '.'});
     return g;
   }};
 }
 
-/* ============ Exercice 2 : lire dans un tableau de valeurs (3,5 points) ============ */
+/* ============ Exercice 2 : vrai, faux ou on ne peut pas savoir (3 points) ============ */
+var VFO = ['vrai', 'faux', 'on ne peut pas savoir'];
+function h2(x){ return Math.round(x * 2) / 2; }
 function genTab(){
   return freshK(function(){
-    var a = pick([1, -1]), p = rnd(-1, 3), q = a > 0 ? rnd(-5, 2) : rnd(2, 7), x0 = p - rnd(2, 4), xs = [], ys = [];
-    for (var x = x0; x < x0 + 8; x++){ xs.push(x); ys.push(a * (x - p) * (x - p) + q); }
-    return {xs: xs, ys: ys, p: p, q: q};
-  }, function(T){ return ['tab:' + T.ys.join(';')]; });
+    var pool = []; for (var v = -4; v <= 5; v += .5) pool.push(v);
+    var xs, ys;
+    for (;;){
+      xs = shuffle(pool.slice()).slice(0, 8).sort(function(a, b){ return a - b; });
+      if (xs.filter(function(x){ return !Number.isInteger(x); }).length < 2) continue;
+      var idx = shuffle([0, 1, 2, 3, 4, 5, 6, 7]), iv = idx[0], iu = idx[1], ik = idx.slice(2, 5), ir = idx.slice(5);
+      var u = xs[iu], v2 = xs[iv], k = h2(rnd(-8, 10) / 2);
+      if (k === u) continue;
+      ys = new Array(8); ys[iv] = u; ik.forEach(function(i){ ys[i] = k; });
+      var vals = []; for (var w = -5; w <= 6; w += .5) if (w !== k && w !== u) vals.push(w);
+      ys[iu] = pick(vals.filter(function(w){ return w !== v2; }));
+      ir.forEach(function(i){ ys[i] = pick(vals); });
+      if (ys.filter(function(y){ return y === k; }).length !== 3) continue;
+      if (ys.filter(function(y){ return y === u; }).length !== 1) continue;
+      return {xs: xs, ys: ys, u: u, v: v2, k: k};
+    }
+  }, function(T){ return ['tab:' + T.ys.map(num).join(';')]; });
 }
-function antTab(T, y){ return T.xs.filter(function(x, i){ return T.ys[i] === y; }); }
 function exTab(){
-  var T = genTab(), box = el('div', 'items'), it = el('div', 'item');
-  var cnt = {}; T.ys.forEach(function(y){ cnt[y] = (cnt[y] || 0) + 1; });
-  var dbl = shuffle(Object.keys(cnt).filter(function(y){ return cnt[y] === 2; }).map(Number)), one = T.q;
-  var ixs = shuffle(T.xs.slice()), xa = ixs[0], xb = ixs[1], xe = ixs[2], xm = ixs[3];
-  var yc = dbl[0], ya = T.ys[T.xs.indexOf(xa)], yb = T.ys[T.xs.indexOf(xb)], ye = T.ys[T.xs.indexOf(xe)], ym = T.ys[T.xs.indexOf(xm)];
-  it.appendChild(el('p', null, 'Voici un tableau de valeurs d’une fonction f.'));
+  var T = genTab(), box = el('div', 'items'), it = el('div', 'item'), f = function(x){ return T.ys[T.xs.indexOf(x)]; };
+  var pq = shuffle(T.xs.slice()).slice(0, 2), p = pq[0], q = pq[1], d = f(p) - f(q);
+  var vraiA = Math.random() < .5, wrong = shuffle([f(p) + f(q), f(q) - f(p), -f(p) - f(q)].filter(function(w){ return !eq(w, d); }))[0], claim = vraiA ? d : wrong;
+  var antk = T.xs.filter(function(x){ return f(x) === T.k; });
+  it.appendChild(el('p', null, 'Voici un tableau de valeurs d’une fonction f. Pour chaque affirmation, choisis « vrai », « faux » ou « on ne peut pas savoir », puis justifie.'));
   it.appendChild(tab([['x'].concat(T.xs.map(nm)), ['f(x)'].concat(T.ys.map(nm))]));
-  var fa = line(it, '1. L’image de ' + nm(xa) + ' par f :', 'nombre', 'num');
-  var fb = line(it, '2. f(' + nm(xb) + ') =', 'nombre', 'num');
-  var fc = line(it, '3. Tous les antécédents de ' + nm(yc) + ' par f :', 'ex. 2 et 5');
-  var fd = line(it, '4. Tous les antécédents de ' + nm(one) + ' par f :', 'ex. 2 et 5');
-  var good5 = nm(xe) + ' est un antécédent de ' + nm(ye) + ' par f.';
-  var l5 = el('div', 'ln'), s5 = sel(shuffle([good5, nm(ye) + ' est un antécédent de ' + nm(xe) + ' par f.', nm(xe) + ' est l’image de ' + nm(ye) + ' par f.', nm(ye) + ' a pour image ' + nm(xe) + ' par f.']), 'phrase');
-  l5.appendChild(el('span', 'lab', '5. Traduis f(' + nm(xe) + ') = ' + nm(ye) + ' avec le mot « antécédent » :')); l5.appendChild(s5); it.appendChild(l5);
-  var good6 = 'Non : ' + nm(ym) + ' est l’image de ' + nm(xm) + ', il a lu le tableau à l’envers.';
-  var l6 = el('div', 'ln'), s6 = sel(shuffle([good6, 'Oui : le nombre écrit sous ' + nm(xm) + ' est son antécédent.', 'Oui : un nombre n’a qu’un seul antécédent.', 'Non : ' + nm(xm) + ' n’a pas d’image dans le tableau.']), 'ta réponse');
-  l6.appendChild(el('span', 'lab', '6. Max affirme : « L’antécédent de ' + nm(xm) + ' par f est ' + nm(ym) + '. » A-t-il raison ?')); l6.appendChild(s6); it.appendChild(l6);
+  function affi(txt){ var l = el('div', 'ln'), s = sel(VFO, 'réponse'); l.appendChild(el('span', 'lab', txt)); l.appendChild(s); it.appendChild(l); return s; }
+  var sa = affi('a) « L’image de ' + nm(p) + ' par f moins l’image de ' + nm(q) + ' par f est égale à ' + nm(claim) + '. »');
+  var ja = line(it, '   Justification : f(' + nm(p) + ') − f(' + nm(q) + ') =', 'calcul = résultat');
+  var sb = affi('b) « ' + nm(T.u) + ' est un antécédent de ' + nm(T.v) + ' par f. »');
+  var jb = line(it, '   Justification : f(' + nm(T.u) + ') =', 'nombre', 'num');
+  var sc = affi('c) « Le nombre ' + nm(T.k) + ' a exactement trois antécédents par f. »');
+  var jc = line(it, '   Les antécédents de ' + nm(T.k) + ' qu’on voit dans le tableau :', 'ex. 2 et 5');
   box.appendChild(it);
-  var Ac = antTab(T, yc), Ad = antTab(T, one), Am = antTab(T, xm);
-  return {box: box, max: 3.5, fill: function(){ fa.value = nm(ya); fb.value = nm(yb); fc.value = Ac.map(nm).join(' et '); fd.value = Ad.map(nm).join(' et '); s5.value = good5; s6.value = good6; }, check: function(){
-    var va = val(fa.value), vb = val(fb.value), oa = va !== null && eq(va, ya), ob = vb !== null && eq(vb, yb);
-    var c = scoreListe(liste(fc.value), Ac, .5), d = scoreListe(liste(fd.value), Ad, .5);
-    var o5 = s5.value === good5, o6 = s6.value === good6;
-    lock([fa, fb, fc, fd, s5, s6]); mark(fa, oa); mark(fb, ob); mark(fc, eq(c.g, 1) ? true : c.g > 0 ? 'mid' : false); mark(fd, eq(d.g, .5)); mark(s5, o5); mark(s6, o6);
-    var g = (oa ? .5 : 0) + (ob ? .5 : 0) + c.g + d.g + (o5 ? .5 : 0) + (o6 ? .5 : 0); itemState(it, g, 3.5);
+  var goodA = vraiA ? 'vrai' : 'faux';
+  return {box: box, max: 3, fill: function(){ sa.value = goodA; ja.value = nm(f(p)) + ' − ' + (f(q) < 0 ? '(' + nm(f(q)) + ')' : nm(f(q))) + ' = ' + nm(d); sb.value = 'faux'; jb.value = nm(f(T.u)); sc.value = 'on ne peut pas savoir'; jc.value = antk.map(nm).join(' et '); }, check: function(){
+    var oa = sa.value === goodA, c = calc(ja.value), rr = String(ja.value).split('='), res = rr.length > 1 ? val(rr[rr.length - 1]) : val(ja.value);
+    var oja = res !== null && eq(res, d), cOk = !!c && eq(c.v, d);
+    var ob = sb.value === 'faux', ojb = okv(val(jb.value), f(T.u));
+    var oc = sc.value === 'on ne peut pas savoir', lc = scoreListe(liste(jc.value), antk, 1 / 6), ojc = eq(lc.g, .5);
+    lock([sa, ja, sb, jb, sc, jc]); mark(sa, oa); mark(ja, oja ? (cOk || rr.length < 2 ? true : 'mid') : false); mark(sb, ob); mark(jb, ojb); mark(sc, oc); mark(jc, ojc ? true : lc.g > 0 ? 'mid' : false);
+    var g = (oa ? .5 : 0) + (oja ? .5 : 0) + (ob ? .5 : 0) + (ojb ? .5 : 0) + (oc ? .5 : 0) + (ojc ? .5 : 0); itemState(it, g, 3);
     var why = [];
-    if (!oa) why.push('1. Je repère ' + nm(xa) + ' dans la ligne du haut et je descends : l’image est ' + nm(ya) + '.');
-    if (!ob) why.push('2. f(' + nm(xb) + ') se lit sous ' + nm(xb) + ' : ' + nm(yb) + '.');
-    if (!eq(c.g, 1)) why.push('3. ' + nm(yc) + ' apparaît deux fois dans la ligne du bas : ses antécédents sont ' + lst(Ac) + (c.ok === 1 && !c.bad ? ' (tu en as trouvé un seul : 0,5 point sur 1).' : c.bad ? ' (un nombre en trop enlève 0,5 point).' : '.'));
-    if (!eq(d.g, .5)) why.push('4. ' + nm(one) + ' n’apparaît qu’une fois dans la ligne du bas : son seul antécédent est ' + lst(Ad) + '.');
-    if (!o5) why.push('5. f(' + nm(xe) + ') = ' + nm(ye) + ' : ' + nm(ye) + ' est l’image de ' + nm(xe) + ', donc ' + nm(xe) + ' est un antécédent de ' + nm(ye) + '.');
-    if (!o6) why.push('6. ' + nm(ym) + ' est sous ' + nm(xm) + ' : c’est son image. ' + (Am.length ? 'Les antécédents de ' + nm(xm) + ' se lisent en partant de la ligne du bas : ' + lst(Am) + '.' : nm(xm) + ' n’est pas dans la ligne du bas : on ne peut pas lire ses antécédents.'));
-    corr(it, g, 3.5, {why: why, sol: ['1. ' + nm(ya) + '   2. f(' + nm(xb) + ') = ' + nm(yb), '3. ' + lst(Ac) + '   4. ' + lst(Ad), '5. ' + good5, '6. ' + good6], noHl: true, tip: 'image : je pars du haut et je descends ; antécédents : je pars du bas, je regarde TOUTE la ligne, et je remonte.'});
+    if (!oa || !oja) why.push('a) f(' + nm(p) + ') = ' + nm(f(p)) + ' et f(' + nm(q) + ') = ' + nm(f(q)) + ', donc ' + nm(f(p)) + ' − ' + (f(q) < 0 ? '(' + nm(f(q)) + ')' : nm(f(q))) + ' = ' + nm(d) + (vraiA ? ' : c’est vrai.' : ' et non ' + nm(claim) + ' : c’est faux.') + (f(q) < 0 ? ' Soustraire un nombre négatif revient à ajouter son opposé.' : ''));
+    if (!ob || !ojb) why.push('b) f(' + nm(T.u) + ') = ' + nm(f(T.u)) + ' et non ' + nm(T.v) + ' : c’est faux. Le piège : f(' + nm(T.v) + ') = ' + nm(T.u) + ', donc ' + nm(T.u) + ' est l’image de ' + nm(T.v) + ' (tableau lu dans le mauvais sens).');
+    if (!oc || !ojc) why.push('c) On voit trois antécédents de ' + nm(T.k) + ' (' + lst(antk) + '), mais le tableau ne donne pas toutes les valeurs de x : il peut y en avoir d’autres. On ne peut pas savoir.' + (lc.ok && !ojc ? ' Il manquait des antécédents dans ta liste.' : ''));
+    corr(it, g, 3, {why: why, sol: ['a) ' + goodA + ' : ' + nm(f(p)) + ' − ' + (f(q) < 0 ? '(' + nm(f(q)) + ')' : nm(f(q))) + ' = ' + nm(d), 'b) faux : f(' + nm(T.u) + ') = ' + nm(f(T.u)), 'c) on ne peut pas savoir : on voit ' + lst(antk) + ', mais pas toutes les valeurs'], noHl: true, tip: 'pour chaque affirmation, une réponse ET une justification (un calcul, une lecture). Un tableau ne montre que quelques valeurs.'});
     return g;
   }};
 }
 
-/* ============ Exercice 3 : lire sur une courbe (5 points en ligne, + 0,5 pour les traits sur la copie) ============ */
-// [k num, k dén, r1, r2, r3, c, x0, x1, {y: [2 antécédents]}, {y: [1 antécédent]}, min, max] : f(x) = k(x−r1)(x−r2)(x−r3) + c
-var CRB = [[1,12,-4,-2,3,-1,-3,4,{"-3":[0,2],"-1":[-2,3]},{"3":[4]},-3.503,3.0],[1,12,-4,-2,3,1,-3,4,{"-1":[0,2],"1":[-2,3]},{"5":[4]},-1.503,5.0],[1,12,-4,1,3,-3,-2,5,{"-3":[1,3],"-1":[-1,4]},{"3":[5]},-3.503,3.0],[1,12,-4,1,3,-2,-2,5,{"-2":[1,3],"0":[-1,4]},{"4":[5]},-2.503,4.0],[1,12,-4,1,3,-1,-2,5,{"-1":[1,3],"1":[-1,4]},{"5":[5]},-1.503,5.0],[1,12,-3,-1,4,-1,-2,5,{"-3":[1,3],"-1":[-1,4]},{"3":[5]},-3.503,3.0],[1,12,-3,-1,4,0,-2,5,{"-2":[1,3],"0":[-1,4]},{"4":[5]},-2.503,4.0],[1,12,-3,-1,4,1,-2,5,{"-1":[1,3],"1":[-1,4]},{"5":[5]},-1.503,5.0],[1,12,-3,2,4,-3,-1,6,{"-3":[2,4],"-1":[0,5]},{"3":[6]},-3.503,3.0],[1,12,-3,2,4,-1,-1,6,{"-1":[2,4],"1":[0,5]},{"5":[6]},-1.503,5.0],[1,12,-3,2,4,1,-4,3,{"1":[-3,2],"3":[-2,0]},{"-3":[-4]},-3.0,3.503],[1,12,-3,2,4,2,-4,3,{"2":[-3,2],"4":[-2,0]},{"-2":[-4]},-2.0,4.503],[1,12,-2,0,5,-1,-1,6,{"-3":[2,4],"-1":[0,5]},{"3":[6]},-3.503,3.0],[1,12,-2,0,5,1,-1,6,{"-1":[2,4],"1":[0,5]},{"5":[6]},-1.503,5.0],[1,12,-2,0,5,3,-4,3,{"1":[-3,2],"3":[-2,0]},{"-3":[-4]},-3.0,3.503],[1,12,-1,4,6,1,-2,5,{"1":[-1,4],"3":[0,2]},{"-3":[-2]},-3.0,3.503],[1,12,-1,4,6,2,-2,5,{"2":[-1,4],"4":[0,2]},{"-2":[-2]},-2.0,4.503],[-1,12,-4,-2,3,0,-3,4,{"0":[-2,3],"2":[0,2]},{"-4":[4]},-4.0,2.503],[-1,12,-4,-2,3,1,-3,4,{"1":[-2,3],"3":[0,2]},{"-3":[4]},-3.0,3.503],[-1,12,-4,-2,3,2,-3,4,{"2":[-2,3],"4":[0,2]},{"-2":[4]},-2.0,4.503],[-1,12,-4,1,3,2,-2,5,{"0":[-1,4],"2":[1,3]},{"-4":[5]},-4.0,2.503],[-1,12,-3,-1,4,0,-2,5,{"0":[-1,4],"2":[1,3]},{"-4":[5]},-4.0,2.503],[-1,12,-3,-1,4,2,-2,5,{"2":[-1,4],"4":[1,3]},{"-2":[5]},-2.0,4.503],[-1,12,-3,2,4,0,-4,3,{"-2":[-2,0],"0":[-3,2]},{"4":[-4]},-2.503,4.0],[-1,12,-3,2,4,1,-4,3,{"-1":[-2,0],"1":[-3,2]},{"5":[-4]},-1.503,5.0],[-1,12,-3,2,4,3,-1,6,{"1":[0,5],"3":[2,4]},{"-3":[6]},-3.0,3.503],[-1,12,-2,0,5,-2,-4,3,{"-2":[-2,0],"0":[-3,2]},{"4":[-4]},-2.503,4.0],[-1,12,-2,0,5,-1,-4,3,{"-1":[-2,0],"1":[-3,2]},{"5":[-4]},-1.503,5.0],[-1,12,-2,0,5,1,-1,6,{"1":[0,5],"3":[2,4]},{"-3":[6]},-3.0,3.503],[-1,12,-2,0,5,2,-1,6,{"2":[0,5],"4":[2,4]},{"-2":[6]},-2.0,4.503],[-1,12,-1,4,6,-1,-2,5,{"-3":[0,2],"-1":[-1,4]},{"3":[-2]},-3.503,3.0],[-1,12,-1,4,6,0,-2,5,{"-2":[0,2],"0":[-1,4]},{"4":[-2]},-2.503,4.0],[-1,12,-1,4,6,1,-2,5,{"-1":[0,2],"1":[-1,4]},{"5":[-2]},-1.503,5.0]];
+/* ============ Exercice 3 : lire et compter sur une courbe (5 points) ============ */
+// [r1, r2, r3, d, x0, x1] : f(x) = (x − r1)(x − r2)(x − r3) / d
+var CRB = [[-4, -3, 1, 12, -4, 2], [-4, -3, 1, -12, -4, 2], [-4, -2, 3, 12, -4, 3], [-4, -2, 3, -12, -4, 3], [-4, -1, 1, 4, -4, 2], [-4, -1, 2, -4, -4, 2], [-4, 1, 3, 12, -4, 3], [-4, 1, 3, -12, -4, 3], [-3, -2, 2, 12, -3, 3], [-3, -2, 2, -12, -3, 3], [-3, -1, 4, 12, -3, 4], [-3, -1, 4, 12, -3, 5], [-3, -1, 4, -12, -3, 4], [-3, 1, 2, 12, -4, 2], [-3, 1, 2, -12, -4, 2], [-3, 2, 4, 12, -3, 4], [-3, 2, 4, -12, -4, 4], [-3, 2, 4, -12, -3, 4], [-2, -1, 3, 12, -2, 4], [-2, -1, 3, -12, -2, 4], [-2, 1, 3, 4, -2, 4], [-2, 1, 4, -4, -2, 4], [-2, 2, 3, 12, -3, 3], [-2, 2, 3, -12, -3, 3], [-2, 3, 5, 12, -2, 5], [-2, 3, 5, -12, -3, 5], [-2, 3, 5, -12, -2, 5], [-1, 2, 4, 4, -1, 5], [-1, 2, 5, 4, -1, 5], [-1, 2, 5, -4, -1, 5], [-1, 3, 4, 12, -2, 4], [-1, 3, 4, -12, -2, 4]];
 function genCrb(){
   return freshK(function(){
-    var t = pick(CRB), k = t[0] / t[1];
-    var f = function(x){ return k * (x - t[2]) * (x - t[3]) * (x - t[4]) + t[5]; };
-    return {t: t, f: f, x0: t[6], x1: t[7], deux: t[8], un: t[9], mn: t[10], mx: t[11]};
+    var t = pick(CRB), f = function(x){ return (x - t[0]) * (x - t[1]) * (x - t[2]) / t[3]; };
+    return {t: t, f: f, x0: t[4], x1: t[5], r: [t[0], t[1], t[2]]};
   }, function(C){ return ['crb:' + C.x0 + '|' + C.x1 + '|' + num(C.f(0))]; });
+}
+function nSol(C, k){
+  var n = 0, N = 2000, prev = C.f(C.x0) - k;
+  if (Math.abs(prev) < 1e-9) n++;
+  for (var i = 1; i <= N; i++){ var x = C.x0 + (C.x1 - C.x0) * i / N, y = C.f(x) - k; if (Math.abs(y) < 1e-9) n++; else if (prev * y < 0 && Math.abs(prev) > 1e-9) n++; prev = y; }
+  return n;
+}
+function solsApprox(C, k){
+  var out = [], N = 4000, prev = C.f(C.x0) - k, xp = C.x0;
+  for (var i = 1; i <= N; i++){ var x = C.x0 + (C.x1 - C.x0) * i / N, y = C.f(x) - k; if (prev === 0) out.push(xp); else if (prev * y < 0) out.push(xp + (x - xp) * prev / (prev - y)); prev = y; xp = x; }
+  if (prev === 0) out.push(xp); return out;
 }
 function curveSvg(C){
   var c = 30, ymin = -4, ymax = 5, L = 22, T = 16, W = L + (C.x1 - C.x0) * c + 30, H = T + (ymax - ymin) * c + 24;
@@ -478,185 +509,215 @@ function curveSvg(C){
   for (y = ymin; y <= ymax; y++) if (y) S(svg, 'text', {x: X(0) - 5, y: Y(y) + 5, 'text-anchor': 'end', 'class': 'tk'}, nm(y));
   S(svg, 'text', {x: X(0) - 5, y: Y(0) + 16, 'text-anchor': 'end', 'class': 'tk'}, '0');
   var d = '';
-  for (var i = 0; i <= 140; i++){ var xx = C.x0 + (C.x1 - C.x0) * i / 140; d += (i ? ' L' : 'M') + X(xx).toFixed(1) + ' ' + Y(C.f(xx)).toFixed(1); }
+  for (var i = 0; i <= 160; i++){ var xx = C.x0 + (C.x1 - C.x0) * i / 160; d += (i ? ' L' : 'M') + X(xx).toFixed(1) + ' ' + Y(C.f(xx)).toFixed(1); }
   S(svg, 'path', {d: d, 'class': 'dr'});
   [C.x0, C.x1].forEach(function(x){ S(svg, 'circle', {cx: X(x), cy: Y(C.f(x)), r: 4, fill: 'currentColor'}); });
-  var xl = C.f(C.x1) > 0 ? C.x1 - .7 : C.x0 + .7, yl = C.f(xl);
-  S(svg, 'text', {x: X(xl), y: Y(yl + (yl < 3.5 ? .7 : -.9)), 'class': 'lb', 'text-anchor': 'middle'}, 'Cf');
+  var xl = C.x1 - .6, yl = C.f(xl);
+  S(svg, 'text', {x: X(xl) + 14, y: Y(Math.max(ymin + .6, Math.min(ymax - .4, yl))), 'class': 'lb', 'text-anchor': 'start'}, 'Cf');
   return svg;
 }
 function exCrb(){
   var C = genCrb(), box = el('div', 'items'), it = el('div', 'item'), fr0 = el('div', 'figrow'), tx = el('div', 'txt');
-  var ks2 = shuffle(Object.keys(C.deux)), y2 = Number(ks2[0]), y0 = Number(ks2[1]), y1 = Number(pick(Object.keys(C.un)));
-  var ints = []; for (var x = C.x0; x <= C.x1; x++) if (x && Number.isInteger(C.f(x) * 2)) ints.push(x);
-  var full = ints.filter(function(x){ return Number.isInteger(C.f(x)); }), half = ints.filter(function(x){ return !Number.isInteger(C.f(x)); });
-  var a = pick(full), b = half.length ? pick(half) : pick(full.filter(function(x){ return x !== a; }));
-  var cand = ints.filter(function(u){ var v = C.f(u); return Number.isInteger(v) && v >= C.x0 && v <= C.x1 && Math.abs(C.f(v) - u) > .2; });
-  var u = cand.length ? pick(cand) : null, onM = !u;
-  if (!u){ u = pick(full); }
-  var Mx = onM ? u : C.f(u), My = onM ? C.f(u) : u;
-  tx.appendChild(el('p', null, 'La courbe Cf représente une fonction f définie pour x compris entre ' + nm(C.x0) + ' et ' + nm(C.x1) + '. Sur ta copie, laisse apparaître tes traits de lecture (0,5 point).'));
+  var ints = []; for (var x = C.x0; x <= C.x1; x++) if (x) ints.push(x);
+  var x1 = pick(ints.filter(function(x){ return Math.abs(C.f(x)) > .4 && C.r.indexOf(x) < 0; }));
+  var r0 = C.r.filter(function(x){ return x >= C.x0 && x <= C.x1; });
+  var ks = []; for (var k = -3; k <= 4; k++) if (k !== 0){ var n = nSol(C, k); if (n > 0 && nSol(C, k - .08) === n && nSol(C, k + .08) === n) ks.push(k); }
+  if (!ks.length) ks = [1]; var kk = pick(ks), nk = nSol(C, kk), sk = solsApprox(C, kk);
+  var two = []; for (var y = -3.5; y <= 4.5; y += .25) if (nSol(C, y) === 2 && nSol(C, y - .06) === 2 && nSol(C, y + .06) === 2) two.push(y);
+  tx.appendChild(el('p', null, 'La courbe Cf représente une fonction f définie pour x compris entre ' + nm(C.x0) + ' et ' + nm(C.x1) + '. Sur ta copie, laisse apparaître tes traits de lecture.'));
   fr0.appendChild(tx); fr0.appendChild(curveSvg(C)); it.appendChild(fr0);
-  var f0 = line(it, '1. f(0) =', 'nombre', 'num'), fa = line(it, '2. f(' + nm(a) + ') =', 'nombre', 'num'), fb = line(it, '   L’image de ' + nm(b) + ' est', 'nombre', 'num');
-  var f2 = line(it, '3. Tous les antécédents de ' + nm(y2) + ' :', 'ex. 2 et 5'), f1 = line(it, '4. Tous les antécédents de ' + nm(y1) + ' :', 'ex. 2 et 5');
-  var fe = line(it, '5. Solutions de l’équation f(x) = ' + nm(y0) + ' :', 'ex. x = 2 ou x = 5'), fs = line(it, '6. Un nombre qui n’a aucun antécédent par f :', 'nombre', 'num');
-  var l7 = el('div', 'ln'), s7 = sel(['oui', 'non'], 'oui ou non'); l7.appendChild(el('span', 'lab', '7. Le point M(' + nm(Mx) + ' ; ' + nm(My) + ') est-il sur Cf ?')); l7.appendChild(s7); it.appendChild(l7);
-  var fM = line(it, '   Justification : f(' + nm(Mx) + ') =', 'nombre', 'num');
+  var f0 = line(it, '1. f(0) =', 'nombre', 'num'), fa = line(it, '   f(' + nm(x1) + ') =', 'nombre', 'num');
+  var fz = line(it, '2. Tous les antécédents de 0 par f :', 'ex. 2 et 5');
+  var f3 = line(it, '3. Nombre de solutions de l’équation f(x) = ' + nm(kk) + ' :', 'nombre', 'num');
+  var just3 = 'la droite horizontale d’ordonnée ' + nm(kk) + ' coupe la courbe en ' + nk + ' point' + (nk > 1 ? 's' : '');
+  var l3 = el('div', 'ln'), s3 = sel(shuffle([just3, 'on calcule f(' + nm(kk) + ')', 'la droite verticale d’abscisse ' + nm(kk) + ' coupe la courbe une fois', 'une équation a toujours une seule solution']), 'justification'); l3.appendChild(el('span', 'lab', '   Justification :')); l3.appendChild(s3); it.appendChild(l3);
+  var f4 = line(it, '4. Un nombre qui a exactement deux antécédents par f :', 'nombre', 'num');
+  var just4 = 'la droite horizontale à cette hauteur coupe la courbe en deux points';
+  var l4 = el('div', 'ln'), s4 = sel(shuffle([just4, 'ce nombre a deux images', 'la courbe passe deux fois par l’axe des abscisses', 'on lit deux nombres sur l’axe des ordonnées']), 'justification'); l4.appendChild(el('span', 'lab', '   Justification :')); l4.appendChild(s4); it.appendChild(l4);
   box.appendChild(it);
-  var A2 = C.deux[y2], A1 = C.un[y1], A0 = C.deux[y0];
-  return {box: box, max: 5, fill: function(){ f0.value = num(C.f(0)); fa.value = num(C.f(a)); fb.value = num(C.f(b)); f2.value = A2.join(' et '); f1.value = A1.join(' et '); fe.value = 'x = ' + A0.join(' ou x = '); fs.value = String(Math.ceil(C.mx) + 1); s7.value = onM ? 'oui' : 'non'; fM.value = num(C.f(Mx)); }, check: function(){
-    var o0 = okv(val(f0.value), C.f(0)), oa = okv(val(fa.value), C.f(a)), ob = okv(val(fb.value), C.f(b));
-    var r2 = scoreListe(liste(f2.value), A2, .5), r1 = scoreListe(liste(f1.value), A1, .5), r0 = scoreListe(liste(fe.value), A0, .25);
-    var vs = val(fs.value), os = vs !== null && (vs > C.mx + .01 || vs < C.mn - .1), o7 = s7.value === (onM ? 'oui' : 'non'), oM = okv(val(fM.value), C.f(Mx));
-    lock([f0, fa, fb, f2, f1, fe, fs, s7, fM]);
-    mark(f0, o0); mark(fa, oa); mark(fb, ob); mark(f2, eq(r2.g, 1) ? true : r2.g > 0 ? 'mid' : false); mark(f1, eq(r1.g, .5)); mark(fe, eq(r0.g, .5) ? true : r0.g > 0 ? 'mid' : false); mark(fs, os); mark(s7, o7); mark(fM, oM);
-    var g = (o0 ? .5 : 0) + (oa ? .5 : 0) + (ob ? .5 : 0) + r2.g + r1.g + r0.g + (os ? .5 : 0) + (o7 ? .5 : 0) + (oM ? .5 : 0); itemState(it, g, 5);
+  return {box: box, max: 5, fill: function(){ f0.value = num(C.f(0)); fa.value = num(C.f(x1)); fz.value = r0.map(nm).join(' et '); f3.value = String(nk); s3.value = just3; f4.value = num(two[Math.floor(two.length / 2)]); s4.value = just4; }, check: function(){
+    var o0 = okv(val(f0.value), C.f(0)), oa = okv(val(fa.value), C.f(x1)), rz = scoreListe(liste(fz.value), r0, 1 / 3), oz = eq(rz.g, 1);
+    var o3 = okv(val(f3.value), nk), oj3 = s3.value === just3, v4 = val(f4.value), o4 = v4 !== null && nSol(C, v4) === 2 && nSol(C, v4 - .05) === 2 && nSol(C, v4 + .05) === 2, oj4 = s4.value === just4;
+    lock([f0, fa, fz, f3, s3, f4, s4]); mark(f0, o0); mark(fa, oa); mark(fz, oz ? true : rz.g > 0 ? 'mid' : false); mark(f3, o3); mark(s3, oj3); mark(f4, o4); mark(s4, oj4);
+    var gz = oz ? 1 : rz.ok >= 2 && !rz.bad ? .5 : 0;
+    var g = (o0 ? .5 : 0) + (oa ? .5 : 0) + gz + (o3 ? 1 : 0) + (oj3 ? .5 : 0) + (o4 ? 1 : 0) + (oj4 ? .5 : 0); itemState(it, g, 5);
     var why = [];
     if (!o0) why.push('1. f(0) : la courbe coupe l’axe des ordonnées à ' + nm(C.f(0)) + '.');
-    if (!oa) why.push('2. Je pars de ' + nm(a) + ' sur l’axe horizontal, je vais à la courbe, puis à l’axe vertical : ' + nm(C.f(a)) + '.');
-    if (!ob) why.push('2. Pour ' + nm(b) + ', on arrive au milieu d’un carreau : ' + num(C.f(b)).replace(/^-/, '−') + '.');
-    if (!eq(r2.g, 1)) why.push('3. La droite horizontale à la hauteur ' + nm(y2) + ' coupe la courbe deux fois : ' + lst(A2) + (r2.ok === 1 && !r2.bad ? ' (il en manquait un : 0,5 point sur 1).' : '.'));
-    if (!eq(r1.g, .5)) why.push('4. À la hauteur ' + nm(y1) + ', la droite ne coupe la courbe qu’une fois : ' + lst(A1) + '.');
-    if (!eq(r0.g, .5)) why.push('5. Résoudre f(x) = ' + nm(y0) + ', c’est chercher les antécédents de ' + nm(y0) + ' : x = ' + A0.map(nm).join(' ou x = ') + '.');
-    if (!os) why.push('6. Il faut un nombre plus grand que ' + num(C.mx) + ' (le plus haut de la courbe) ou plus petit que son minimum (environ ' + num(Math.round(C.mn * 10) / 10).replace(/^-/, '−') + ').');
-    if (!o7 || !oM) why.push('7. Je lis f(' + nm(Mx) + ') = ' + num(C.f(Mx)).replace(/^-/, '−') + (onM ? ' : c’est bien l’ordonnée de M, donc M est sur Cf.' : ', et non ' + nm(My) + ' : M n’est pas sur Cf (attention à ne pas inverser abscisse et ordonnée).'));
-    corr(it, g, 5, {why: why, sol: ['1. ' + num(C.f(0)) + '   2. ' + num(C.f(a)) + ' et ' + num(C.f(b)), '3. ' + lst(A2) + '   4. ' + lst(A1) + '   5. x = ' + A0.map(nm).join(' ou x = '), '6. par exemple ' + (Math.ceil(C.mx) + 1) + '   7. ' + (onM ? 'oui' : 'non') + ', car f(' + nm(Mx) + ') = ' + num(C.f(Mx))], noHl: true, tip: 'image : axe horizontal → courbe → axe vertical ; antécédents : droite horizontale d’un bout à l’autre de la courbe.'});
+    if (!oa) why.push('1. Je pars de ' + nm(x1) + ' sur l’axe horizontal, je vais à la courbe, puis à l’axe vertical : f(' + nm(x1) + ') = ' + nm(C.f(x1)) + (Number.isInteger(C.f(x1)) ? '.' : ' (au milieu d’un carreau).'));
+    if (!oz) why.push('2. La courbe coupe l’axe des abscisses en ' + r0.length + ' points : ' + lst(r0) + (rz.ok && !rz.bad ? ' (il en manquait : regarde jusqu’aux extrémités de la courbe).' : '.'));
+    if (!o3 || !oj3) why.push('3. Je trace la droite horizontale d’ordonnée ' + nm(kk) + ' : elle coupe la courbe ' + nk + ' fois (vers ' + sk.map(function(s){ return nm(Math.round(s * 10) / 10); }).join(' ; ') + '), donc l’équation a ' + nk + ' solution' + (nk > 1 ? 's' : '') + '.');
+    if (!o4) why.push('4. ' + (v4 === null ? 'Écris un nombre.' : 'À la hauteur ' + nm(v4) + ', l’horizontale coupe la courbe ' + nSol(C, v4) + ' fois, pas exactement deux.') + ' Des nombres qui conviennent : ' + two.filter(function(y, i){ return i % 2 === 0; }).slice(0, 5).map(nm).join(', ') + '…');
+    if (!oj4) why.push('4. Un nombre a deux antécédents quand l’horizontale à sa hauteur coupe la courbe exactement deux fois.');
+    corr(it, g, 5, {why: why, sol: ['1. f(0) = ' + nm(C.f(0)) + ' et f(' + nm(x1) + ') = ' + nm(C.f(x1)), '2. ' + lst(r0), '3. ' + nk + ' solution' + (nk > 1 ? 's' : '') + ' : ' + just3, '4. par exemple ' + nm(two[Math.floor(two.length / 2)]) + ' : ' + just4], noHl: true, tip: 'antécédents de k = solutions de f(x) = k = points de rencontre de la courbe et de l’horizontale à la hauteur k. Je balaie la courbe d’un bout à l’autre.'});
     return g;
   }};
 }
 
-/* ============ Exercice 4 : calculer des antécédents (3,5 points) ============ */
-function genLin(neg){
+/* ============ Exercice 4 : calculer des antécédents (3 points) ============ */
+function genLin(){
   return freshK(function(){
-    if (!neg){ var m = rnd(2, 9), p = pick([-1, 1]) * rnd(2, 15), s = pick([-1, 1]) * rnd(2, 9); return {m: m, p: p, b: m * s + p, s: s}; }
-    var m2 = rnd(2, 8), p2 = rnd(1, 12), b2, sol; do { b2 = rnd(-12, 15); sol = (b2 - p2) / -m2; } while (Number.isInteger(sol) || b2 === p2);
-    return {m: -m2, p: p2, b: b2, s: sol};
-  }, function(L){ return ['lin:' + L.m + '|' + L.p + '|' + L.b]; });
+    var m = pick([-6, -5, -4, -3, -2.5, -1.5, 2.5, 3, 4, 5, 1.5]), s = pick([-4, -3, -2, 2, 3, 4, 5, 6, 7]), p = pick([-4.5, -3.5, -2.5, -1.5, 1.5, 2.5, 3.5, 4.5, 3, -3, 4]);
+    return {m: m, p: p, b: m * s + p, s: s};
+  }, function(L){ return ['lin:' + num(L.m) + '|' + num(L.p) + '|' + num(L.b)]; });
 }
-function exCalc(onlyA){
-  var A = genLin(false), B = genLin(true), box = el('div', 'items'), rows = [];
-  [A].concat(onlyA ? [] : [B]).forEach(function(L, k){
-    var it = el('div', 'item'), nmf = k ? 'g' : 'f', ex = k ? num(L.p) + ' − ' + num(-L.m) + 'x' : aff(L.m, L.p);
-    it.appendChild(el('div', 'q', (k ? 'b) ' : 'a) ') + nmf + '(x) = ' + ex + '. Calcule l’antécédent de ' + nm(L.b) + ' par ' + nmf + (k ? ' (valeur exacte).' : ', puis vérifie.')));
-    var fe = line(it, 'Équation :', 'ex. 2x + 5 = 17'), fl = line(it, 'Étape suivante :', 'ex. 2x = 12'), fx = line(it, 'x =', k ? 'valeur exacte, ex. −7 ÷ 3' : 'nombre', k ? '' : 'num');
-    var fv = k ? null : line(it, 'Vérification :', 'calcul = résultat, ex. 2 × 6 + 5 = 17');
-    rows.push({L: L, k: k, it: it, fe: fe, fl: fl, fx: fx, fv: fv, nmf: nmf, ex: ex}); box.appendChild(it);
-  });
-  var max = onlyA ? 2 : 3.5;
-  return {box: box, max: max, fill: function(){ rows.forEach(function(r){ var L = r.L; r.fe.value = r.ex + ' = ' + num(L.b); r.fl.value = num(L.m) + 'x = ' + num(L.b - L.p); r.fx.value = r.k ? fr(L.b - L.p, L.m) : num(L.s); if (r.fv) r.fv.value = num(L.m) + ' × ' + (L.s < 0 ? '(' + num(L.s) + ')' : num(L.s)) + (L.p < 0 ? ' − ' + num(-L.p) : ' + ' + num(L.p)) + ' = ' + num(L.b); }); }, check: function(){
+function genH(){
+  return freshK(function(){
+    var a, b, g, d, e, A, C, hb, sol;
+    do { a = rnd(2, 6); b = rnd(1, 5); g = pick([-5, -4, -3, -2, -1, 1, 2, 3]); d = rnd(2, 6); e = pick([-4, -3, -2, -1, 1, 2, 3]); A = a - b + d; C = -g + d * e; hb = rnd(-6, 15); sol = (hb - C) / A; }
+    while (A <= 1 || Number.isInteger(sol) || hb === C || Math.abs(sol) > 6);
+    return {a: a, b: b, g: g, d: d, e: e, A: A, C: C, hb: hb};
+  }, function(H){ return ['lin:' + num(H.A) + '|' + num(H.C) + '|' + num(H.hb)]; });
+}
+function hExpr(H){ return (H.a === 1 ? '' : H.a) + 'x − (' + (H.b === 1 ? '' : H.b) + 'x ' + (H.g > 0 ? '+ ' + H.g : '− ' + (-H.g)) + ') + ' + H.d + '(x ' + (H.e > 0 ? '+ ' + H.e : '− ' + (-H.e)) + ')'; }
+function exCalc(part){
+  var box = el('div', 'items'), rows = [], doA = part !== 'b', doB = part !== 'a';
+  if (doA){
+    var L = genLin(), ita = el('div', 'item'), ex = aff(L.m, L.p);
+    ita.appendChild(el('div', 'q', 'a) Calcule l’antécédent de ' + nm(L.b) + ' par la fonction f : x ↦ ' + ex + '.'));
+    var ae = line(ita, 'Équation :', 'ex. 2x + 5 = 17'), al = line(ita, 'Étape suivante :', 'ex. 2x = 12'), ax = line(ita, 'x =', 'nombre', 'num');
+    rows.push({k: 'a', L: L, it: ita, e: ae, l: al, x: ax, ex: ex}); box.appendChild(ita);
+  }
+  if (doB){
+    var H = genH(), itb = el('div', 'item');
+    itb.appendChild(el('div', 'q', (doA ? 'b) ' : '') + 'h(x) = ' + hExpr(H) + '. Détermine l’antécédent de ' + nm(H.hb) + ' par h. Donne sa valeur exacte.'));
+    var br = line(itb, 'h(x) réduite :', 'ex. 3x + 7'), be = line(itb, 'Équation :', 'ex. 3x + 7 = 2'), bx = line(itb, 'x =', 'valeur exacte, ex. −5 ÷ 3');
+    rows.push({k: 'b', H: H, it: itb, r: br, e: be, x: bx}); box.appendChild(itb);
+  }
+  var max = (doA ? 1.5 : 0) + (doB ? 1.5 : 0);
+  return {box: box, max: max, fill: function(){ rows.forEach(function(r){
+    if (r.k === 'a'){ var L = r.L; r.e.value = r.ex + ' = ' + num(L.b); r.l.value = num(L.m) + 'x = ' + num(L.b - L.p); r.x.value = num(L.s); }
+    else { var H = r.H; r.r.value = aff(H.A, H.C); r.e.value = aff(H.A, H.C) + ' = ' + num(H.hb); r.x.value = fr(H.hb - H.C, H.A); }
+  }); }, check: function(){
     var got = 0;
     rows.forEach(function(r){
-      var L = r.L, E = equ(r.fe.value), F1 = equ(r.fl.value), vx = valx(r.fx.value), why = [];
-      var oE = !!E && E.sol !== null && eq(E.sol, L.s) && ((same(E.L, {a: L.m, b: L.p}) && same(E.R, {a: 0, b: L.b})) || (same(E.R, {a: L.m, b: L.p}) && same(E.L, {a: 0, b: L.b})));
-      var midE = !oE && !!E && E.sol !== null && eq(E.sol, L.s);
-      var oF = !!F1 && F1.sol !== null && eq(F1.sol, L.s) && !(E && same(F1.L, E.L) && same(F1.R, E.R));
-      var oX = vx !== null && eq(vx, L.s), approx = vx !== null && !oX && Math.abs(vx - L.s) < .01;
-      if (r.k && oX && /^[+-−]?\d+[,.]\d{3,}/.test(String(r.fx.value).trim())) oX = false;
-      var oV = true;
-      if (r.fv){ var c = calc(r.fv.value), rr = String(r.fv.value).split('='), res = rr.length > 1 ? val(rr[rr.length - 1]) : null; oV = !!c && eq(c.v, L.b) && res !== null && eq(res, L.b) && usesAll(c, [Math.abs(L.m), Math.abs(L.s)]); }
-      lock([r.fe, r.fl, r.fx].concat(r.fv ? [r.fv] : [])); mark(r.fe, oE ? true : midE ? 'mid' : false); mark(r.fl, oF); mark(r.fx, oX); if (r.fv) mark(r.fv, oV);
-      var g = (oE ? .5 : 0) + (oF ? .5 : 0) + (oX ? .5 : 0) + (r.fv && oV ? .5 : 0), mx = r.fv ? 2 : 1.5; got += g; itemState(r.it, g, mx);
-      if (!oE) why.push(midE ? 'L’équation donne la bonne solution, mais écris d’abord exactement ' + r.nmf + '(x) = ' + nm(L.b) + ', avec la formule : ' + r.ex + ' = ' + nm(L.b) + ' (0,5 point).' : 'On cherche l’antécédent de ' + nm(L.b) + ' : on écrit ' + r.ex + ' = ' + nm(L.b) + '. Ne calcule pas ' + r.nmf + '(' + nm(L.b) + ') : ce serait une image.');
-      if (!oF) why.push('Première étape : on ' + (L.p > 0 ? 'soustrait ' + num(L.p) : 'ajoute ' + num(-L.p)) + ' aux deux membres : ' + num(L.m).replace(/^-/, '−') + 'x = ' + nm(L.b - L.p) + '.');
-      if (!oX) why.push(approx ? 'C’est une valeur arrondie : il faut la valeur exacte ' + fr(L.b - L.p, L.m) + '.' : 'On divise par ' + nm(L.m) + (L.m < 0 ? ', avec son signe' : '') + ' : x = ' + fr(L.b - L.p, L.m) + '.');
-      if (r.fv && !oV) why.push('Vérification : on calcule l’image du nombre trouvé : ' + num(L.m) + ' × ' + (L.s < 0 ? '(' + nm(L.s) + ')' : num(L.s)) + (L.p < 0 ? ' − ' + num(-L.p) : ' + ' + num(L.p)) + ' = ' + nm(L.b) + '.');
-      corr(r.it, g, mx, {why: why, sol: [r.ex + ' = ' + nm(L.b), (L.p > 0 ? '−' + num(L.p) : '+' + num(-L.p)) + ' sur les deux membres : ' + num(L.m).replace(/^-/, '−') + 'x = ' + nm(L.b - L.p), (L.m < 0 ? '÷ (' + nm(L.m) + ')' : '÷ ' + num(L.m)) + ' : x = ' + fr(L.b - L.p, L.m), 'L’antécédent de ' + nm(L.b) + ' par ' + r.nmf + ' est ' + fr(L.b - L.p, L.m) + '.'].concat(r.fv ? ['Vérification : ' + r.nmf + '(' + nm(L.s) + ') = ' + nm(L.b) + ' ✓'] : []), tip: 'un antécédent se calcule en résolvant ' + r.nmf + '(x) = ' + nm(L.b) + ' ; je garde la valeur exacte.'});
+      var why = [], g;
+      if (r.k === 'a'){
+        var L = r.L, E = equ(r.e.value), F1 = equ(r.l.value), vx = valx(r.x.value);
+        var oE = !!E && E.sol !== null && eq(E.sol, L.s) && ((same(E.L, {a: L.m, b: L.p}) && same(E.R, {a: 0, b: L.b})) || (same(E.R, {a: L.m, b: L.p}) && same(E.L, {a: 0, b: L.b})));
+        var midE = !oE && !!E && E.sol !== null && eq(E.sol, L.s);
+        var oF = !!F1 && F1.sol !== null && eq(F1.sol, L.s) && !(E && same(F1.L, E.L) && same(F1.R, E.R)), oX = vx !== null && eq(vx, L.s);
+        lock([r.e, r.l, r.x]); mark(r.e, oE ? true : midE ? 'mid' : false); mark(r.l, oF); mark(r.x, oX);
+        g = (oE ? .5 : 0) + (oF ? .5 : 0) + (oX ? .5 : 0);
+        if (!oE) why.push(midE ? 'L’équation donne la bonne solution, mais écris d’abord exactement f(x) = ' + nm(L.b) + ' : ' + r.ex + ' = ' + nm(L.b) + '.' : 'On cherche l’antécédent de ' + nm(L.b) + ' : on écrit ' + r.ex + ' = ' + nm(L.b) + '. Ne calcule pas f(' + nm(L.b) + ') : ce serait une image.');
+        if (!oF) why.push('Première étape : on ' + (L.p > 0 ? 'soustrait ' + num(L.p) : 'ajoute ' + num(-L.p)) + ' aux deux membres : ' + nm(L.m) + 'x = ' + nm(L.b - L.p) + (L.b - L.p !== Math.round(L.b - L.p) ? '' : '') + '.');
+        if (!oX) why.push('On divise par ' + nm(L.m) + (L.m < 0 ? ', avec son signe' : '') + ' : x = ' + nm(L.s) + '. Contrôle : f(' + nm(L.s) + ') = ' + nm(L.b) + '.');
+        corr(r.it, g, 1.5, {why: why, sol: [r.ex + ' = ' + nm(L.b), (L.p > 0 ? '−' + num(L.p) : '+' + num(-L.p)) + ' : ' + nm(L.m) + 'x = ' + nm(L.b - L.p), (L.m < 0 ? '÷ (' + nm(L.m) + ')' : '÷ ' + num(L.m)) + ' : x = ' + nm(L.s), 'L’antécédent de ' + nm(L.b) + ' par f est ' + nm(L.s) + '.'], tip: 'un antécédent se calcule en résolvant f(x) = b ; je divise par le coefficient avec son signe.'});
+        itemState(r.it, g, 1.5);
+      } else {
+        var H = r.H, R = affx(r.r.value), E2 = equ(r.e.value), v = valx(r.x.value), sol = (H.hb - H.C) / H.A;
+        var oR = !!R && eq(R.a, H.A) && eq(R.b, H.C), oE2 = !!E2 && E2.sol !== null && eq(E2.sol, sol);
+        var oX2 = v !== null && eq(v, sol) && !/^[+\-−]?\d+[,.]\d{2,}/.test(String(r.x.value).trim()), approx = v !== null && !oX2 && Math.abs(v - sol) < .01;
+        lock([r.r, r.e, r.x]); mark(r.r, oR); mark(r.e, oE2); mark(r.x, oX2);
+        g = (oR ? .5 : 0) + (oE2 ? .5 : 0) + (oX2 ? .5 : 0);
+        var signe = (H.b === 1 ? '' : H.b) + 'x ' + (H.g > 0 ? '+ ' + H.g : '− ' + (-H.g));
+        if (!oR) why.push('Rappel : le signe − devant la parenthèse change les signes de tous ses termes : −(' + signe + ') = ' + aff(-H.b, -H.g) + ' ; et ' + H.d + '(x ' + (H.e > 0 ? '+ ' + H.e : '− ' + (-H.e)) + ') = ' + aff(H.d, H.d * H.e) + '. On regroupe : h(x) = ' + aff(H.A, H.C) + '.');
+        if (!oE2) why.push('On résout ' + aff(H.A, H.C) + ' = ' + nm(H.hb) + '.');
+        if (!oX2) why.push(approx ? 'C’est une valeur arrondie : il faut la valeur exacte ' + fr(H.hb - H.C, H.A) + '.' : 'x = ' + fr(H.hb - H.C, H.A) + ' (on ' + (H.C > 0 ? 'soustrait ' + H.C : 'ajoute ' + (-H.C)) + ', puis on divise par ' + H.A + ').');
+        corr(r.it, g, 1.5, {why: why, sol: ['h(x) = ' + hExpr(H), 'h(x) = ' + aff(H.A, H.C), aff(H.A, H.C) + ' = ' + nm(H.hb) + ' donc ' + H.A + 'x = ' + nm(H.hb - H.C), 'x = ' + fr(H.hb - H.C, H.A) + ' (valeur exacte)'], tip: 'je réduis d’abord h(x) (attention au signe − devant une parenthèse), puis je résous ; je garde la fraction.'});
+        itemState(r.it, g, 1.5);
+      }
+      got += g;
     });
     return got;
   }};
 }
 
-/* ============ Exercice 5 : problème « deux formules » (5 points) ============ */
+/* ============ Exercice 5 : problème « deux formules » (7,5 points) ============ */
 var CTX5 = [
-  {t: 'Des cours de tennis à Yvetot', ctx: 'Un club de tennis d’Yvetot propose des cours', u1: 'cours', u2: 'cours'},
-  {t: 'Des séances de cinéma à Fécamp', ctx: 'Un cinéma de Fécamp propose des séances', u1: 'séance', u2: 'séances'},
-  {t: 'De l’accrobranche près de Fécamp', ctx: 'Un parc d’accrobranche près de Fécamp propose des parcours', u1: 'parcours', u2: 'parcours'},
-  {t: 'Un atelier de poterie à Cany-Barville', ctx: 'Un atelier de poterie de Cany-Barville propose des séances', u1: 'séance', u2: 'séances'},
-  {t: 'Du bowling à Yvetot', ctx: 'Un bowling d’Yvetot propose des parties', u1: 'partie', u2: 'parties'},
-  {t: 'Des cours de natation au Havre', ctx: 'Une piscine du Havre propose des cours de natation', u1: 'cours', u2: 'cours'},
-  {t: 'Du kayak de mer à Étretat', ctx: 'Un club d’Étretat propose des sorties en kayak de mer', u1: 'sortie', u2: 'sorties'}
+  {t: 'Des cours de tennis à Yvetot', ctx: 'Un club de tennis d’Yvetot propose des cours', u1: 'cours', u2: 'cours', il: 'il'},
+  {t: 'Des séances de cinéma à Fécamp', ctx: 'Un cinéma de Fécamp propose des séances', u1: 'séance', u2: 'séances', il: 'elle'},
+  {t: 'De l’accrobranche près de Fécamp', ctx: 'Un parc d’accrobranche près de Fécamp propose des parcours', u1: 'parcours', u2: 'parcours', il: 'il'},
+  {t: 'Un atelier de poterie à Cany-Barville', ctx: 'Un atelier de poterie de Cany-Barville propose des séances', u1: 'séance', u2: 'séances', il: 'elle'},
+  {t: 'Du bowling à Yvetot', ctx: 'Un bowling d’Yvetot propose des parties', u1: 'partie', u2: 'parties', il: 'elle'},
+  {t: 'Des cours de natation au Havre', ctx: 'Une piscine du Havre propose des cours de natation', u1: 'cours', u2: 'cours', il: 'il'},
+  {t: 'Du kayak de mer à Étretat', ctx: 'Un club d’Étretat propose des sorties en kayak de mer', u1: 'sortie', u2: 'sorties', il: 'elle'}
 ];
+var PRE = [['Léo', 'il'], ['Inès', 'elle'], ['Noah', 'il'], ['Chloé', 'elle'], ['Malo', 'il'], ['Zoé', 'elle']];
 function genPb(){
   return freshK(function(){
-    var c = pick([10, 20]), a = pick([15, 20, 25, 30, 40].filter(function(x){ return x > c; })), ns, d;
-    do { ns = rnd(3, 6); d = (a - c) * ns; } while (d % 20 || d > 120);
-    var n1 = pick([2, 3, 4, 5, 6]), P1n = pick([1, 2, 3, 4, 5, 6, 7, 8].filter(function(n){ return n !== n1; }));
-    var n2; do { n2 = rnd(1, 8); } while ((c * n2 + d) % 20 || n2 === ns);
-    var okP = [1, 2, 3, 4, 5, 6, 7, 8].filter(function(n){ return !((c * n + d) % 20) && n !== n2 && n !== ns; });
-    var bestP = okP.filter(function(n){ return c * n + d !== a * P1n && c * n + d !== a * n1; }), p2n = pick(bestP.length ? bestP : okP);
-    var n3 = pick([1, 2, 7, 8].filter(function(n){ return n !== ns; })), nb = rnd(11, 22);
-    return {a: a, c: c, d: d, ns: ns, n1: n1, P1n: P1n, n2: n2, p2n: p2n, n3: n3, nb: nb, budget: c * nb + d};
-  }, function(V){ return ['pb:' + V.a + '|' + V.c + '|' + V.d]; });
+    for (;;){
+      var u = rnd(8, 16), v = pick([5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]), ns = rnd(3, 8), a = (u - v) * ns;
+      if (u - v < 2 || !Number.isInteger(a) || a > 45 || a < 12) continue;
+      var t0 = pick([2, 3, 4, 6]), budget = rnd(3, 9) * 5 + (u > 12 ? 30 : 15);
+      var tA = budget / u, tB = (budget - a) / v;
+      if (tB <= 0.5 || Math.abs(tA - tB) < .8 || Math.max(tA, tB) > 9.5) continue;
+      var n = rnd(12, 24), P = v * n + a; if (!Number.isInteger(P * 2)) continue;
+      var pc = 100 * a / P; if (Math.abs(pc - Math.round(pc)) > .42) continue;
+      return {u: u, v: v, a: a, ns: ns, t0: t0, B: budget, tA: tA, tB: tB, n: n, P: P, pc: Math.round(pc)};
+    }
+  }, function(V){ return ['pb:' + num(V.u) + '|' + num(V.v) + '|' + num(V.a)]; });
 }
 function exPb(parts){
-  parts = parts || [1, 2, 3, 4, 5];
-  var C = pick(CTX5), V = genPb(), A = function(n){ return V.a * n; }, B = function(n){ return V.c * n + V.d; };
-  var box = el('div', 'items'), head = el('div', 'item'), fr0 = el('div', 'figrow'), tx = el('div', 'txt'), u2 = C.u2;
-  var tb = [1, 2, 3, 5, 6, 8].concat([V.n1, V.P1n]).filter(function(x, i, s){ return s.indexOf(x) === i; }).sort(function(x, y){ return x - y; }).slice(0, 7);
-  if (tb.indexOf(V.n1) < 0) tb[tb.length - 1] = V.n1; if (tb.indexOf(V.P1n) < 0) tb[0] = V.P1n; tb.sort(function(x, y){ return x - y; });
-  tx.appendChild(el('p', null, C.ctx + ', avec deux formules (prix inventés). Formule A : chaque ' + C.u1 + ' coûte le même prix (tableau). Formule B : on paie ' + V.d + ' € d’inscription, puis ' + V.c + ' € par ' + C.u1 + ' : B(n) = ' + V.c + 'n + ' + V.d + '. Le graphique représente les deux formules (B en pointillés).'));
-  tx.appendChild(tab([['n'].concat(tb.map(String)), ['A(n)'].concat(tb.map(function(n){ return String(A(n)); }))]));
+  parts = parts || [1, 2, 3, 4];
+  var C = pick(CTX5), V = genPb(), u2 = C.u2, pre = pick(PRE), pre2 = pick(PRE.filter(function(p){ return p[0] !== pre[0]; }));
+  var box = el('div', 'items'), head = el('div', 'item'), fr0 = el('div', 'figrow'), tx = el('div', 'txt');
+  tx.appendChild(el('p', null, C.ctx + ', avec deux formules (prix inventés). Formule Liberté : prix P(n), en euros, pour n ' + u2 + ' (tableau). Formule Club : une adhésion de ' + num(V.a) + ' € pour la saison, puis ' + eur(V.v) + ' € par ' + C.u1 + '. Le graphique représente les deux formules (Club en pointillés).'));
+  tx.appendChild(tab([['n', '1', '2', '3', '4', '6'], ['P(n)'].concat([1, 2, 3, 4, 6].map(function(t){ return num(V.u * t); }))]));
   fr0.appendChild(tx);
-  var ny = Math.ceil(A(8) / 20);
-  fr0.appendChild(graph({nx: 8, ny: ny, px: 1, py: 20, ex: 1, ey: 2, nomx: 'n', nomy: 'Prix (€)', lines: [{a: V.a, b: 0, lab: 'A', t: .85, dx: -10, dy: -6, anchor: 'end'}, {a: V.c, b: V.d, dash: true, lab: 'B', t: .95, dx: 4, dy: 18}]}));
+  var ymax = Math.max(V.u * 10, V.a + 10 * V.v), ny = Math.ceil(ymax / 10);
+  fr0.appendChild(graph({nx: 10, ny: ny, px: 1, py: 10, ex: 1, ey: 2, nomx: 'n', nomy: 'Prix (€)', lines: [{a: V.u, b: 0, lab: 'Liberté', t: .8, dx: -8, dy: -6, anchor: 'end'}, {a: V.v, b: V.a, dash: true, lab: 'Club', t: .95, dx: 4, dy: 18}]}));
   head.appendChild(fr0); box.appendChild(head);
   var Q = {}, k = 0;
   function it(txt){ var x = el('div', 'item'); x.appendChild(el('div', 'q', txt)); box.appendChild(x); return x; }
-  if (parts.indexOf(1) > -1){ var i1 = it((++k) + '. Dans le tableau (formule A) :'); Q[1] = {it: i1, a: line(i1, 'Prix de ' + V.n1 + ' ' + u2 + ' :', '€', 'num'), b: line(i1, 'Nombre de ' + u2 + ' pour ' + A(V.P1n) + ' € :', u2, 'num')}; }
-  if (parts.indexOf(2) > -1){ var i2 = it((++k) + '. Par lecture graphique, avec la formule B :'); Q[2] = {it: i2, a: line(i2, 'Prix de ' + V.n2 + ' ' + u2 + ' :', '€', 'num'), b: line(i2, 'Nombre de ' + u2 + ' pour ' + B(V.p2n) + ' € :', u2, 'num')}; }
-  if (parts.indexOf(3) > -1){ var i3 = it((++k) + '. Par lecture graphique, pour combien de ' + u2 + ' les deux formules coûtent-elles le même prix ? Quel est ce prix ?'); Q[3] = {it: i3, a: line(i3, 'Nombre de ' + u2 + ' :', u2, 'num'), b: line(i3, 'Prix :', '€', 'num')}; }
-  if (parts.indexOf(4) > -1){ var i4 = it((++k) + '. Pour ' + V.n3 + ' ' + u2 + ', quelle formule est la moins chère ?'); var l4 = el('div', 'ln'), s4 = sel(['la formule A : sa droite est en dessous', 'la formule B : sa droite est en dessous', 'la formule A : sa droite monte plus vite', 'la formule B : elle a un prix d’inscription'], 'réponse'); l4.appendChild(s4); i4.appendChild(l4); Q[4] = {it: i4, s: s4}; }
-  if (parts.indexOf(5) > -1){ var i5 = it((++k) + '. Avec la formule B, combien de ' + u2 + ' peut-on avoir avec un budget de ' + V.budget + ' € ? Écris une équation, puis résous-la.'); Q[5] = {it: i5, e: line(i5, 'Équation :', 'ex. 10n + 30 = 150'), l: line(i5, 'Étape suivante :', 'ex. 10n = 120'), r: line(i5, 'n =', u2, 'num')}; }
-  var cheap = A(V.n3) < B(V.n3) ? 'la formule A : sa droite est en dessous' : 'la formule B : sa droite est en dessous';
-  var W = {1: 1, 2: 1, 3: 1, 4: .5, 5: 1.5}, max = 0; parts.forEach(function(p){ max += W[p]; });
-  return {box: box, max: max, note: 'Sur ta copie, chaque réponse se termine par une phrase (elle est comptée ici quand le résultat est juste).', fill: function(){
-    if (Q[1]){ Q[1].a.value = A(V.n1); Q[1].b.value = V.P1n; }
-    if (Q[2]){ Q[2].a.value = B(V.n2); Q[2].b.value = V.p2n; }
-    if (Q[3]){ Q[3].a.value = V.ns; Q[3].b.value = A(V.ns); }
-    if (Q[4]) Q[4].s.value = cheap;
-    if (Q[5]){ Q[5].e.value = V.c + 'n + ' + V.d + ' = ' + V.budget; Q[5].l.value = V.c + 'n = ' + (V.budget - V.d); Q[5].r.value = V.nb; }
+  var X = V.u * V.t0, good1 = num(X) + ' est l’image de ' + V.t0 + ' par P : ' + V.t0 + ' ' + u2 + ' coûtent ' + num(X) + ' € avec la formule Liberté.';
+  var best = V.tA > V.tB ? 'Liberté' : 'Club';
+  if (parts.indexOf(1) > -1){ var i1 = it((++k) + '. Que représente le nombre ' + num(X) + ' dans le tableau ? (phrase avec le mot « image »)'); var l1 = el('div', 'ln'), s1 = sel(shuffle([good1, V.t0 + ' est l’image de ' + num(X) + ' par P : ' + V.t0 + ' ' + u2 + ' coûtent ' + num(X) + ' € avec la formule Liberté.', num(X) + ' est un antécédent de ' + V.t0 + ' par P.', num(X) + ' est l’image de ' + V.t0 + ' par P : ' + num(X) + ' ' + u2 + ' coûtent ' + V.t0 + ' €.']), 'phrase'); l1.appendChild(s1); i1.appendChild(l1); Q[1] = {it: i1, s: s1}; }
+  if (parts.indexOf(2) > -1){ var i2 = it((++k) + '. ' + pre[0] + ' dispose de ' + V.B + ' €. Avec quelle formule peut-' + pre[1] + ' avoir le plus de ' + u2 + ' ? Justifie à l’aide du graphique.'); Q[2] = {it: i2, a: line(i2, 'Avec ' + V.B + ' €, formule Liberté : environ', u2, 'num'), b: line(i2, 'Avec ' + V.B + ' €, formule Club : environ', u2, 'num'), s: (function(){ var l = el('div', 'ln'), s = sel(['la formule Liberté', 'la formule Club'], 'formule'); l.appendChild(el('span', 'lab', 'Il faut choisir :')); l.appendChild(s); i2.appendChild(l); return s; })()}; }
+  if (parts.indexOf(3) > -1){ var i3 = it((++k) + '. À partir de combien de ' + u2 + ' la formule Club devient-elle la moins chère ? Justifie.'); Q[3] = {it: i3, a: line(i3, 'Les droites se coupent pour n =', u2, 'num'), b: line(i3, 'au prix de', '€', 'num'), c: line(i3, 'Club moins chère à partir de', u2, 'num')}; }
+  if (parts.indexOf(4) > -1){ var i4 = it((++k) + '. ' + pre2[0] + ' a payé ' + eur(V.P) + ' € avec la formule Club. Combien de ' + u2 + ' a-t-' + pre2[1] + ' payés ? Quel pourcentage de cette somme l’adhésion représente-t-elle (arrondi à l’unité) ?'); Q[4] = {it: i4, x: line(i4, 'Prix de n ' + u2 + ' (formule Club) :', 'ex. 6n + 25'), e: line(i4, 'Équation :', 'ex. 6n + 25 = 133'), n: line(i4, 'n =', u2, 'num'), p: line(i4, 'Pourcentage de l’adhésion :', '%', 'num')}; }
+  var W = {1: 1, 2: 2, 3: 2, 4: 2.5}, max = 0; parts.forEach(function(p){ max += W[p]; });
+  return {box: box, max: max, note: 'Sur ta copie, chaque réponse se termine par une phrase.', fill: function(){
+    if (Q[1]) Q[1].s.value = good1;
+    if (Q[2]){ Q[2].a.value = num(Math.round(V.tA * 10) / 10); Q[2].b.value = num(Math.round(V.tB * 10) / 10); Q[2].s.value = 'la formule ' + best; }
+    if (Q[3]){ Q[3].a.value = V.ns; Q[3].b.value = num(V.u * V.ns); Q[3].c.value = V.ns + 1; }
+    if (Q[4]){ Q[4].x.value = num(V.v) + 'n + ' + num(V.a); Q[4].e.value = num(V.v) + 'n + ' + num(V.a) + ' = ' + num(V.P); Q[4].n.value = V.n; Q[4].p.value = V.pc; }
   }, check: function(){
     var got = 0;
-    function two(q, wa, wb, wa2, wb2, sol, tip){ var oa = okv(val(q.a.value), wa), ob = okv(val(q.b.value), wb); lock([q.a, q.b]); mark(q.a, oa); mark(q.b, ob); var g = (oa ? .5 : 0) + (ob ? .5 : 0); got += g; itemState(q.it, g, 1); corr(q.it, g, 1, {why: [].concat(oa ? [] : [wa2]).concat(ob ? [] : [wb2]), sol: sol, tip: tip}); }
-    if (Q[1]) two(Q[1], A(V.n1), V.P1n, 'Sous ' + V.n1 + ', on lit ' + A(V.n1) + ' € (c’est une image).', A(V.P1n) + ' € est dans la ligne du bas : on remonte, ' + V.P1n + ' ' + u2 + ' (c’est un antécédent).', ['Prix de ' + V.n1 + ' ' + u2 + ' : ' + A(V.n1) + ' €', 'Pour ' + A(V.P1n) + ' € : ' + V.P1n + ' ' + u2], 'dans un tableau : je descends pour l’image, je remonte pour l’antécédent.');
-    if (Q[2]) two(Q[2], B(V.n2), V.p2n, 'Je pars de ' + V.n2 + ' sur l’axe horizontal, je monte jusqu’à la droite B (pointillés), je lis ' + B(V.n2) + ' €.', 'Je pars de ' + B(V.p2n) + ' € sur l’axe vertical, je vais jusqu’à la droite B, je lis ' + V.p2n + ' ' + u2 + '.', ['B(' + V.n2 + ') = ' + B(V.n2) + ' €', 'Pour ' + B(V.p2n) + ' € : ' + V.p2n + ' ' + u2], 'je lis la graduation, sur la bonne droite.');
-    if (Q[3]) two(Q[3], V.ns, A(V.ns), 'Les droites se coupent au point d’abscisse ' + V.ns + '.', 'Ce point a pour ordonnée ' + A(V.ns) + ' €.', ['Pour ' + V.ns + ' ' + u2 + ', les deux formules coûtent ' + A(V.ns) + ' €.'], 'même prix ↔ point d’intersection des deux droites.');
-    if (Q[4]){ var o4 = Q[4].s.value === cheap; lock([Q[4].s]); mark(Q[4].s, o4); got += o4 ? .5 : 0; itemState(Q[4].it, o4 ? .5 : 0, .5); corr(Q[4].it, o4 ? .5 : 0, .5, {why: ['Pour ' + V.n3 + ' ' + u2 + ' : A = ' + A(V.n3) + ' € et B = ' + B(V.n3) + ' €.'], sol: ['La moins chère : ' + cheap + '.'], tip: 'la formule la moins chère est celle dont la droite est la plus basse.'}); }
-    if (Q[5]){ var E = equ(Q[5].e.value), F1 = equ(Q[5].l.value), vr = val(Q[5].r.value);
-      var oE = !!E && E.sol !== null && eq(E.sol, V.nb) && ((same(E.L, {a: V.c, b: V.d}) && same(E.R, {a: 0, b: V.budget})) || (same(E.R, {a: V.c, b: V.d}) && same(E.L, {a: 0, b: V.budget})));
-      var oF = !!F1 && F1.sol !== null && eq(F1.sol, V.nb) && !(E && same(F1.L, E.L) && same(F1.R, E.R)), oR = vr !== null && eq(vr, V.nb);
-      lock([Q[5].e, Q[5].l, Q[5].r]); mark(Q[5].e, oE); mark(Q[5].l, oF); mark(Q[5].r, oR); var g5 = (oE ? .5 : 0) + (oF ? .5 : 0) + (oR ? .5 : 0); got += g5; itemState(Q[5].it, g5, 1.5);
-      corr(Q[5].it, g5, 1.5, {why: [].concat(oE ? [] : ['On connaît le prix (' + V.budget + ' €) et on cherche le nombre de ' + u2 + ' : on cherche un antécédent par B, donc on écrit ' + V.c + 'n + ' + V.d + ' = ' + V.budget + '. Le budget est hors du graphique : il faut calculer.']).concat(oF ? [] : ['On enlève ' + V.d + ' aux deux membres : ' + V.c + 'n = ' + (V.budget - V.d) + '.']).concat(oR ? [] : ['On divise par ' + V.c + ' : n = ' + V.nb + '.']),
-        sol: [V.c + 'n + ' + V.d + ' = ' + V.budget, '−' + V.d + ' : ' + V.c + 'n = ' + (V.budget - V.d), '÷ ' + V.c + ' : n = ' + V.nb, 'Avec ' + V.budget + ' €, on peut avoir ' + V.nb + ' ' + u2 + ' avec la formule B.'], tip: 'prix connu → nombre cherché : j’écris B(n) = prix et je résous.'}); }
+    if (Q[1]){ var o1 = Q[1].s.value === good1; lock([Q[1].s]); mark(Q[1].s, o1); got += o1 ? 1 : 0; itemState(Q[1].it, o1 ? 1 : 0, 1); corr(Q[1].it, o1 ? 1 : 0, 1, {why: ['Dans le tableau, ' + num(X) + ' est sous ' + V.t0 + ' : c’est l’image de ' + V.t0 + ' par P, c’est-à-dire le prix de ' + V.t0 + ' ' + u2 + '.'], sol: [good1], tip: 'en haut le nombre de ' + u2 + ', en bas son image : le prix.'}); }
+    if (Q[2]){ var va = val(Q[2].a.value), vb = val(Q[2].b.value), oa = va !== null && Math.abs(va - V.tA) <= .35, ob = vb !== null && Math.abs(vb - V.tB) <= .35, os = Q[2].s.value === 'la formule ' + best;
+      lock([Q[2].a, Q[2].b, Q[2].s]); mark(Q[2].a, oa); mark(Q[2].b, ob); mark(Q[2].s, os); var g2 = (oa ? .5 : 0) + (ob ? .5 : 0) + (os ? 1 : 0); got += g2; itemState(Q[2].it, g2, 2);
+      corr(Q[2].it, g2, 2, {why: [].concat(oa && ob ? [] : ['Je pars de ' + V.B + ' € sur l’axe vertical et je vais jusqu’à chaque droite : on lit environ ' + num(Math.round(V.tA * 10) / 10) + ' ' + u2 + ' (Liberté) et ' + num(Math.round(V.tB * 10) / 10) + ' (Club). Ce sont des antécédents de ' + V.B + '.']).concat(os ? [] : ['Le plus grand nombre de ' + u2 + ' : la formule ' + best + '.']), sol: ['Liberté : environ ' + num(Math.round(V.tA * 10) / 10) + ' ; Club : environ ' + num(Math.round(V.tB * 10) / 10), 'Avec ' + V.B + ' €, il faut choisir la formule ' + best + '.'], tip: 'prix connu → je pars de l’axe vertical (je cherche un antécédent).'}); }
+    if (Q[3]){ var o3a = okv(val(Q[3].a.value), V.ns), o3b = okv(val(Q[3].b.value), V.u * V.ns), o3c = okv(val(Q[3].c.value), V.ns + 1);
+      lock([Q[3].a, Q[3].b, Q[3].c]); mark(Q[3].a, o3a); mark(Q[3].b, o3b); mark(Q[3].c, o3c); var g3 = (o3a ? .5 : 0) + (o3b ? .5 : 0) + (o3c ? 1 : 0); got += g3; itemState(Q[3].it, g3, 2);
+      corr(Q[3].it, g3, 2, {why: [].concat(o3a && o3b ? [] : ['Les deux droites se coupent au point (' + V.ns + ' ; ' + num(V.u * V.ns) + ') : même prix pour ' + V.ns + ' ' + u2 + '.']).concat(o3c ? [] : ['Pour ' + V.ns + ' ' + u2 + ', les prix sont égaux : la formule Club n’est la moins chère qu’à partir de ' + (V.ns + 1) + ' ' + u2 + ' (sa droite passe en dessous).']), sol: ['Les droites se coupent en (' + V.ns + ' ; ' + num(V.u * V.ns) + ').', 'Après, la droite Club est en dessous : Club est la moins chère à partir de ' + (V.ns + 1) + ' ' + u2 + '.'], tip: 'moins chère = droite la plus basse ; au point d’intersection, les prix sont égaux.'}); }
+    if (Q[4]){ var X4 = affx(Q[4].x.value), E = equ(Q[4].e.value), vn = val(Q[4].n.value), vp = val(Q[4].p.value);
+      var ox = !!X4 && eq(X4.a, V.v) && eq(X4.b, V.a), oe = !!E && E.sol !== null && eq(E.sol, V.n), on = vn !== null && eq(vn, V.n), op = vp !== null && eq(vp, V.pc), opm = vp !== null && !op && Math.abs(vp - 100 * V.a / V.P) < .6;
+      lock([Q[4].x, Q[4].e, Q[4].n, Q[4].p]); mark(Q[4].x, ox); mark(Q[4].e, oe); mark(Q[4].n, on); mark(Q[4].p, op ? true : opm ? 'mid' : false);
+      var g4 = (ox ? .5 : 0) + (oe ? .5 : 0) + (on ? .5 : 0) + (op ? 1 : opm ? .5 : 0); got += g4; itemState(Q[4].it, g4, 2.5);
+      corr(Q[4].it, g4, 2.5, {why: [].concat(ox ? [] : ['Avec la formule Club, n ' + u2 + ' coûtent ' + num(V.v) + '×n euros, plus l’adhésion : ' + num(V.v) + 'n + ' + num(V.a) + '.']).concat(oe && on ? [] : ['Le prix (' + eur(V.P) + ' €) est hors du graphique : on résout ' + num(V.v) + 'n + ' + num(V.a) + ' = ' + eur(V.P) + ', donc ' + num(V.v) + 'n = ' + eur(V.P - V.a) + ' et n = ' + V.n + '.']).concat(op ? [] : [(opm ? 'Arrondis à l’unité : ' : 'Pourcentage = partie ÷ total × 100 : ') + num(V.a) + ' ÷ ' + eur(V.P) + ' × 100 ≈ ' + V.pc + ' %.']),
+        sol: [num(V.v) + 'n + ' + num(V.a) + ' = ' + eur(V.P), '−' + num(V.a) + ' : ' + num(V.v) + 'n = ' + eur(V.P - V.a), '÷ ' + num(V.v) + ' : n = ' + V.n + ' ' + u2, 'Adhésion : ' + num(V.a) + ' ÷ ' + eur(V.P) + ' × 100 ≈ ' + V.pc + ' % du prix payé.'], tip: 'prix connu → nombre cherché : j’écris l’expression du prix, puis l’équation, et je résous.'}); }
     return got;
   }};
 }
 
-/* ============ Bonus (+1) ============ */
-function genBonus(){
-  return freshK(function(){
-    var t = rnd(0, 3), s = pick([-4, -3, -2, 2, 3, 4, 5, 6]), m1, p1, m2, p2, q, e;
-    if (t === 0){ m1 = rnd(3, 7); m2 = rnd(1, m1 - 1); p1 = pick([-9, -7, -5, -4, -2, 1, 3]); p2 = (m1 - m2) * s + p1; q = 'Par f : x ↦ ' + aff(m1, p1) + ' et g : x ↦ ' + aff(m2, p2) + ', quel nombre a la même image par f et par g ?'; e = [m1 - m2, p2 - p1]; }
-    else if (t === 1){ m1 = rnd(2, 6); p1 = (1 - m1) * s; q = 'Par h : x ↦ ' + aff(m1, p1) + ', quel nombre est égal à son image ?'; e = [m1 - 1, -p1]; }
-    else if (t === 2){ m1 = rnd(3, 7); p1 = (2 - m1) * s; q = 'Par k : x ↦ ' + aff(m1, p1) + ', quel nombre a pour image son double ?'; e = [m1 - 2, -p1]; }
-    else { var kk = rnd(2, 4), aa = rnd(1, 5), b = (kk - 1) * s + kk * aa; q = 'Calcule l’antécédent de ' + nm(b) + ' par p : x ↦ ' + kk + '(x + ' + aa + ') − x.'; e = [kk - 1, b - kk * aa]; }
-    return {q: q, s: e[1] / e[0], A: e[0], B: e[1]};
-  }, function(V){ var g = gcd(V.A, V.B) || 1, A = V.A / g, B = V.B / g; if (A < 0){ A = -A; B = -B; } return ['eq:' + A + '|' + B]; });
-}
+/* ============ Bonus (+0,5 et +1) ============ */
 function exBonus(){
-  var B = genBonus(), box = el('div', 'items'), it = el('div', 'item'); it.appendChild(el('div', 'q', B.q)); var f = line(it, 'x =', 'nombre', 'num'); box.appendChild(it);
-  return {box: box, max: 1, fill: function(){ f.value = num(B.s); }, check: function(){ var v = valx(f.value), ok = v !== null && eq(v, B.s); lock([f]); mark(f, ok); itemState(it, ok ? 1 : 0, 1); corr(it, ok ? 1 : 0, 1, {why: ['On écrit une équation, puis on la résout : on trouve x = ' + fr(B.B, B.A) + '.'], sol: ['x = ' + fr(B.B, B.A)]}); return ok ? 1 : 0; }};
+  var H = genH(), L = genLin(), box = el('div', 'items'), ita = el('div', 'item'), itb = el('div', 'item');
+  var hv = H.A * (-2) + H.C, fp = L.p / (1 - L.m);
+  var P = Math.round(L.p * 2), Qd = Math.round((1 - L.m) * 2);
+  ita.appendChild(el('div', 'q', 'a) (+0,5) h(x) = ' + hExpr(H) + '. Calcule l’image de −2 par h.')); var fa = line(ita, 'h(−2) =', 'nombre', 'num');
+  itb.appendChild(el('div', 'q', 'b) (+1) Quel nombre est égal à son image par la fonction f : x ↦ ' + aff(L.m, L.p) + ' ?')); var fb = line(itb, 'x =', 'valeur exacte, ex. 5 ÷ 7');
+  box.appendChild(ita); box.appendChild(itb);
+  return {box: box, max: 1.5, fill: function(){ fa.value = nm(hv); fb.value = fr(P, Qd); }, check: function(){
+    var oa = okv(val(fa.value), hv), v = valx(fb.value), ob = v !== null && eq(v, fp); lock([fa, fb]); mark(fa, oa); mark(fb, ob);
+    itemState(ita, oa ? .5 : 0, .5); itemState(itb, ob ? 1 : 0, 1);
+    corr(ita, oa ? .5 : 0, .5, {why: ['On remplace x par −2 (ou on réduit d’abord : h(x) = ' + aff(H.A, H.C) + ') : h(−2) = ' + nm(hv) + '.'], sol: ['h(−2) = ' + H.A + ' × (−2) ' + (H.C >= 0 ? '+ ' + H.C : '− ' + (-H.C)) + ' = ' + nm(hv)]});
+    corr(itb, ob ? 1 : 0, 1, {why: ['On cherche x tel que f(x) = x : ' + aff(L.m, L.p) + ' = x, soit ' + num(1 - L.m) + 'x = ' + nm(L.p) + ', donc x = ' + fr(P, Qd) + '.'], sol: ['x = ' + fr(P, Qd)]});
+    return (oa ? .5 : 0) + (ob ? 1 : 0);
+  }};
 }
 
 /* ============ Pour comprendre (non noté dans l'évaluation blanche) ============ */
 var VARS = [
   function(){ var a = rnd(-5, 6), b = rnd(-9, 12); return {n: 12, q: 'On sait que f(' + nm(a) + ') = ' + nm(b) + '. Quelle phrase est juste ?', opts: [nm(a) + ' est un antécédent de ' + nm(b), nm(a) + ' est l’image de ' + nm(b), nm(b) + ' est un antécédent de ' + nm(a)], good: nm(a) + ' est un antécédent de ' + nm(b), sol: ['f(' + nm(a) + ') = ' + nm(b) + ' : ' + nm(b) + ' est l’image de ' + nm(a) + ', et ' + nm(a) + ' est un antécédent de ' + nm(b) + '.'], tip: 'dans f(a) = b, a entre, b sort.'}; },
-  function(){ var a = rnd(-4, 5); return {n: 12, q: 'Dans un tableau de valeurs, le nombre ' + nm(a) + ' n’apparaît pas dans la ligne du bas. Que peut-on dire de ses antécédents ?', opts: ['on ne peut pas conclure avec le tableau', a + ' n’a aucun antécédent', a + ' est son propre antécédent'], good: 'on ne peut pas conclure avec le tableau', sol: ['Un tableau ne donne que quelques valeurs : ' + nm(a) + ' a peut-être un antécédent qui n’est pas dans le tableau.'], tip: 'absent du tableau ne veut pas dire « aucun antécédent ».'}; },
+  function(){ var a = rnd(-4, 5); return {n: 12, q: 'Un tableau de valeurs montre deux antécédents de ' + nm(a) + '. Peut-on affirmer que ' + nm(a) + ' a exactement deux antécédents ?', opts: ['non, on ne peut pas savoir', 'oui, le tableau le montre', 'non, il en a forcément trois'], good: 'non, on ne peut pas savoir', sol: ['Un tableau ne donne que quelques valeurs de x : il peut y avoir d’autres antécédents.'], tip: 'au moins deux, oui ; exactement deux, on ne peut pas savoir.'}; },
+  function(){ var a = rnd(-6, -1), b = rnd(1, 6); return {n: 12, q: 'f(1) = ' + nm(a) + ' et f(2) = ' + nm(b) + '. Combien vaut f(1) − f(2) ?', opts: [nm(a - b), nm(a + b), nm(b - a)], good: nm(a - b), sol: [nm(a) + ' − ' + nm(b) + ' = ' + nm(a - b)], tip: 'je remplace chaque image par sa valeur, puis je calcule avec les relatifs.'}; },
   function(){ var a = rnd(-4, 5), b = rnd(-4, 5); return {n: 13, q: 'Le point (' + nm(a) + ' ; ' + nm(b) + ') est sur la courbe de f. Cela signifie :', opts: ['f(' + nm(a) + ') = ' + nm(b), 'f(' + nm(b) + ') = ' + nm(a), nm(a) + ' est l’image de ' + nm(b)], good: 'f(' + nm(a) + ') = ' + nm(b), sol: ['L’abscisse est le nombre de départ, l’ordonnée est son image.'], tip: 'point (x ; f(x)).'}; },
-  function(){ var k = rnd(-3, 4); return {n: 13, q: 'Résoudre graphiquement l’équation f(x) = ' + nm(k) + ', c’est :', opts: ['lire les abscisses des points de la courbe d’ordonnée ' + nm(k), 'lire l’ordonnée du point d’abscisse ' + nm(k), 'calculer f(' + nm(k) + ')'], good: 'lire les abscisses des points de la courbe d’ordonnée ' + nm(k), sol: ['Les solutions de f(x) = ' + nm(k) + ' sont les antécédents de ' + nm(k) + '.'], tip: 'résoudre f(x) = k, c’est chercher les antécédents de k.'}; },
+  function(){ var k = rnd(-3, 4); return {n: 13, q: 'Combien de solutions a l’équation f(x) = ' + nm(k) + ' ? Pour le savoir, on…', opts: ['compte les points de rencontre de la courbe et de l’horizontale d’ordonnée ' + nm(k), 'lit l’ordonnée du point d’abscisse ' + nm(k), 'calcule f(' + nm(k) + ')'], good: 'compte les points de rencontre de la courbe et de l’horizontale d’ordonnée ' + nm(k), sol: ['Les solutions de f(x) = ' + nm(k) + ' sont les antécédents de ' + nm(k) + '.'], tip: 'résoudre f(x) = k, c’est chercher les antécédents de k.'}; },
   function(){ return {n: 13, q: 'Une droite horizontale ne coupe pas la courbe de f. Le nombre correspondant sur l’axe vertical…', opts: ['n’a aucun antécédent par f', 'n’a pas d’image par f', 'a une infinité d’antécédents'], good: 'n’a aucun antécédent par f', sol: ['Aucun point de la courbe n’a cette ordonnée : le nombre n’a pas d’antécédent.'], tip: 'pas de point de rencontre = pas d’antécédent.'}; },
+  function(){ var b = rnd(2, 5), c = rnd(1, 7); return {n: 14, q: '−(' + b + 'x − ' + c + ') est égal à :', opts: ['−' + b + 'x + ' + c, '−' + b + 'x − ' + c, b + 'x + ' + c], good: '−' + b + 'x + ' + c, sol: ['Le signe − devant la parenthèse change le signe de chaque terme.'], tip: '−(a − b) = −a + b.'}; },
   function(){ var m = rnd(2, 6), p = rnd(1, 9), b = m * rnd(2, 6) + p; return {n: 14, q: 'f(x) = ' + aff(m, p) + '. Pour trouver l’antécédent de ' + b + ', on…', opts: ['résout ' + aff(m, p) + ' = ' + b, 'calcule f(' + b + ')', 'calcule ' + b + ' − ' + p], good: 'résout ' + aff(m, p) + ' = ' + b, sol: ['On connaît la sortie (' + b + ') : on résout f(x) = ' + b + '.'], tip: 'antécédent : je résous ; image : je calcule.'}; },
-  function(){ var m = rnd(2, 5); return {n: 14, q: m + 'x = 7, donc x = …', opts: [fr(7, m), String(7 - m), String(7 * m)], good: fr(7, m), sol: [m + 'x veut dire ' + m + ' × x : on divise par ' + m + ', x = ' + fr(7, m) + ' (valeur exacte).'], tip: 'je divise, je ne soustrais pas.'}; }
+  function(){ var m = rnd(2, 5); return {n: 14, q: '−' + m + 'x = 7, donc x = …', opts: [fr(-7, m), String(7 + m), fr(7, m)], good: fr(-7, m), sol: ['On divise par −' + m + ', avec son signe : x = ' + fr(-7, m) + ' (valeur exacte).'], tip: 'je divise par le coefficient avec son signe.'}; }
 ];
 function exVar(only){
   var pool = VARS.map(function(f, k){ return k; }).filter(function(k){ return !only || VARS[k]().n === only; });
@@ -673,18 +734,19 @@ function exVar(only){
   }};
 }
 function exPb12(){ return exPb([1]); }
-function exPb13(){ return exPb([2, 3, 4]); }
-function exPb14(){ return exPb([5]); }
-function exCalcA(){ return exCalc(true); }
+function exPb13(){ return exPb([2, 3]); }
+function exPb14(){ return exPb([4]); }
+function exCalcA(){ return exCalc('a'); }
+function exCalcB(){ return exCalc('b'); }
 
 /* ============ menu, entraînement, évaluation blanche ============ */
 var EX = [
-  {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Image, antécédent, tableau de valeurs, ou méthode pour calculer un antécédent.', max: 1.5, make: function(){ return exCours(); }},
-  {id: 'tab', n: 'Exercice 2', t: 'Lire dans un tableau', ic: '🧾', d: 'Images, tous les antécédents, phrase avec « antécédent », erreur de lecture.', max: 3.5, make: exTab},
-  {id: 'crb', n: 'Exercice 3', t: 'Lire dans un graphique', ic: '📈', d: 'Images, antécédents, résolution graphique, point de la courbe.', max: 5, make: exCrb},
-  {id: 'calc', n: 'Exercice 4', t: 'Calculer des antécédents', ic: '🧮', d: 'Écrire f(x) = b, résoudre, vérifier ; valeur exacte.', max: 3.5, make: function(){ return exCalc(); }},
-  {id: 'pb', n: 'Exercice 5', t: 'Problème : deux formules', ic: '🎟️', d: 'Tableau, graphique, même prix, formule la moins chère, budget.', max: 5, make: function(){ return exPb(); }},
-  {id: 'bonus', n: 'Bonus', t: 'Pour aller plus loin', ic: '⭐', d: 'Une équation à écrire et à résoudre (même image, nombre égal à son image…).', max: 1, make: exBonus},
+  {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Image et antécédent, tableau, courbe, ou méthode pour calculer un antécédent.', max: 1.5, make: function(){ return exCours(); }},
+  {id: 'tab', n: 'Exercice 2', t: 'Vrai, faux ou on ne peut pas savoir ?', ic: '🧾', d: 'Trois affirmations sur un tableau de valeurs, à justifier.', max: 3, make: exTab},
+  {id: 'crb', n: 'Exercice 3', t: 'Lire et compter sur une courbe', ic: '📈', d: 'Images, antécédents de 0, nombre de solutions de f(x) = k, un nombre à deux antécédents.', max: 5, make: exCrb},
+  {id: 'calc', n: 'Exercice 4', t: 'Calculer des antécédents', ic: '🧮', d: 'Avec des décimaux et des relatifs, puis une fonction à réduire d’abord ; valeur exacte.', max: 3, make: function(){ return exCalc(); }},
+  {id: 'pb', n: 'Exercice 5', t: 'Problème : deux formules', ic: '🎟️', d: 'Tableau, graphique, à partir de quand une formule est moins chère, prix hors du graphique et pourcentage.', max: 7.5, make: function(){ return exPb(); }},
+  {id: 'bonus', n: 'Bonus', t: 'Pour aller plus loin', ic: '⭐', d: 'Une image à calculer (+0,5), puis le nombre égal à son image (+1).', max: 1.5, make: exBonus},
   {id: 'var', n: 'Pour comprendre', t: 'Questions autrement', ic: '🧠', d: 'Des questions posées autrement que dans l’évaluation, pour vérifier que tu as vraiment compris.', max: 2, make: function(){ return exVar(); }, extra: true}
 ];
 function byId(id){ return EX.filter(function(e){ return e.id === id; })[0]; }
@@ -692,26 +754,26 @@ function byId(id){ return EX.filter(function(e){ return e.id === id; })[0]; }
 var NOT = {
   n12: {num: 12, t: 'Lire les images et antécédents dans un tableau', ic: '🧾', parts: [
     {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', max: 1.5, make: function(){ return exCours(12); }},
-    {id: 'tab', n: 'Exercice 2', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
-    {id: 'tab', n: 'Exercice 3', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
-    {id: 'tab', n: 'Exercice 4', t: 'Lire dans un tableau', ic: '🧾', max: 3.5, make: exTab},
+    {id: 'tab', n: 'Exercice 2', t: 'Vrai, faux ou on ne peut pas savoir ?', ic: '🧾', max: 3, make: exTab},
+    {id: 'tab', n: 'Exercice 3', t: 'Vrai, faux ou on ne peut pas savoir ?', ic: '🧾', max: 3, make: exTab},
+    {id: 'tab', n: 'Exercice 4', t: 'Vrai, faux ou on ne peut pas savoir ?', ic: '🧾', max: 3, make: exTab},
     {id: 'pb12', train: 'pb', n: 'Exercice 5', t: 'Problème : lire un tableau de prix', ic: '🎟️', max: 1, make: exPb12},
     {id: 'pb12', train: 'pb', n: 'Exercice 6', t: 'Problème : lire un tableau de prix', ic: '🎟️', max: 1, make: exPb12},
     {id: 'var', train: 'var', n: 'Exercice 7', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(12); }}]},
   n13: {num: 13, t: 'Lire les images et antécédents dans un graphique', ic: '📈', parts: [
-    {id: 'crb', n: 'Exercice 1', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
-    {id: 'crb', n: 'Exercice 2', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
-    {id: 'crb', n: 'Exercice 3', t: 'Lire dans un graphique', ic: '📈', max: 5, make: exCrb},
-    {id: 'pb13', train: 'pb', n: 'Exercice 4', t: 'Problème : lire un graphique de prix', ic: '🎟️', max: 2.5, make: exPb13},
+    {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', max: 1.5, make: function(){ return exCours(13); }},
+    {id: 'crb', n: 'Exercice 2', t: 'Lire et compter sur une courbe', ic: '📈', max: 5, make: exCrb},
+    {id: 'crb', n: 'Exercice 3', t: 'Lire et compter sur une courbe', ic: '📈', max: 5, make: exCrb},
+    {id: 'pb13', train: 'pb', n: 'Exercice 4', t: 'Problème : lire un graphique de prix', ic: '🎟️', max: 4, make: exPb13},
     {id: 'var', train: 'var', n: 'Exercice 5', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(13); }}]},
   n14: {num: 14, t: 'Calculer des antécédents par une fonction', ic: '🧮', parts: [
     {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', max: 1.5, make: function(){ return exCours(14); }},
-    {id: 'calc', n: 'Exercice 2', t: 'Calculer des antécédents', ic: '🧮', max: 3.5, make: function(){ return exCalc(); }},
-    {id: 'calc', n: 'Exercice 3', t: 'Calculer des antécédents', ic: '🧮', max: 3.5, make: function(){ return exCalc(); }},
-    {id: 'calcA', train: 'calc', n: 'Exercice 4', t: 'Calculer et vérifier', ic: '🧮', max: 2, make: exCalcA},
-    {id: 'pb14', train: 'pb', n: 'Exercice 5', t: 'Problème : un budget', ic: '🎟️', max: 1.5, make: exPb14},
-    {id: 'pb14', train: 'pb', n: 'Exercice 6', t: 'Problème : un budget', ic: '🎟️', max: 1.5, make: exPb14},
-    {id: 'bonusn', train: 'bonus', n: 'Exercice 7', t: 'Une équation à écrire', ic: '⭐', max: 1, make: exBonus},
+    {id: 'calc', n: 'Exercice 2', t: 'Calculer des antécédents', ic: '🧮', max: 3, make: function(){ return exCalc(); }},
+    {id: 'calc', n: 'Exercice 3', t: 'Calculer des antécédents', ic: '🧮', max: 3, make: function(){ return exCalc(); }},
+    {id: 'calcB', train: 'calc', n: 'Exercice 4', t: 'Réduire, puis résoudre', ic: '🧮', max: 1.5, make: exCalcB},
+    {id: 'pb14', train: 'pb', n: 'Exercice 5', t: 'Problème : un prix hors du graphique', ic: '🎟️', max: 2.5, make: exPb14},
+    {id: 'pb14', train: 'pb', n: 'Exercice 6', t: 'Problème : un prix hors du graphique', ic: '🎟️', max: 2.5, make: exPb14},
+    {id: 'bonusn', train: 'bonus', n: 'Exercice 7', t: 'Image et nombre égal à son image', ic: '⭐', max: 1.5, make: exBonus},
     {id: 'var', train: 'var', n: 'Exercice 8', t: 'Pour comprendre', ic: '🧠', max: 2, make: function(){ return exVar(14); }}]}
 };
 
@@ -743,10 +805,10 @@ function exPanel(x, inst){
   var p = el('section', 'panel'), h = el('div', 'ph');
   h.appendChild(el('h2', null, x.ic + ' ' + x.n + ' · ' + x.t)); var sc = el('span', 'pts', pts(x.max) + ' pt' + (x.max > 1 ? 's' : '')); h.appendChild(sc);
   p.appendChild(h);
-  var c = {cours: 'Le jour J, tu rédiges toi-même (0,5 point par élément juste).', tab: 'Chaque réponse : 0,5 point ; pour « tous les antécédents », 0,5 point par antécédent juste (un nombre en trop enlève 0,5 point). Sépare les nombres par « et ».',
-    crb: 'Chaque lecture : 0,5 point. Sur ta copie, les traits de lecture rapportent 0,5 point de plus. Sépare les nombres par « et ».', calc: 'L’équation (0,5 point), l’étape suivante (0,5 point), la solution (0,5 point) et, en a), la vérification (0,5 point). Écris les divisions avec ÷.', calcA: 'L’équation, l’étape suivante, la solution, la vérification : 0,5 point chacune.',
-    pb: 'Chaque réponse se termine par une phrase sur ta copie.', pb12: 'Deux lectures dans le tableau : 0,5 point chacune.', pb13: 'Lectures sur le graphique et comparaison des formules.', pb14: 'L’équation, l’étape suivante et la réponse : 0,5 point chacune.',
-    bonus: 'Ce point s’ajoute à la note (sans dépasser 20).', bonusn: 'Une équation à écrire puis à résoudre.', var: x.counted ? 'Des questions posées autrement, pour vérifier que tu as compris (1 point chacune).' : 'Ces questions ne sont pas comptées dans la note sur 20 : elles servent à vérifier que tu as compris, au-delà des exercices types.'}[x.id];
+  var c = {cours: 'Le jour J, tu rédiges toi-même, sans aide (trois éléments attendus).', tab: 'Pour chaque affirmation : la bonne réponse (0,5 point) et sa justification (0,5 point).',
+    crb: 'Les lectures, le nombre de solutions et sa justification, un nombre à deux antécédents. Sur ta copie, laisse tes traits de lecture. Sépare les nombres par « et ».', calc: 'Chaque question : 1,5 point. Écris les divisions avec ÷ et garde les valeurs exactes.', calcB: 'Réduire h(x), écrire l’équation, donner la valeur exacte : 0,5 point chacun.', calcA: 'L’équation, l’étape suivante, la solution : 0,5 point chacune.',
+    pb: 'Le jour J, chaque réponse se termine par une phrase.', pb12: 'Une phrase avec le mot « image ».', pb13: 'Lectures sur le graphique, choix d’une formule, à partir de quand une formule est moins chère.', pb14: 'L’expression du prix, l’équation, la réponse, puis le pourcentage.',
+    bonus: 'Ces points s’ajoutent à la note (sans dépasser 20).', bonusn: 'Une image à calculer, puis une équation à écrire et à résoudre.', var: x.counted ? 'Des questions posées autrement, pour vérifier que tu as compris (1 point chacune).' : 'Ces questions ne sont pas comptées dans la note sur 20 : elles servent à vérifier que tu as compris, au-delà des exercices types.'}[x.id];
   if (c) p.appendChild(el('p', 'consigne', c));
   p.appendChild(inst.box); if (inst.note) p.appendChild(el('p', 'consigne', inst.note));
   return {p: p, sc: sc};
@@ -794,7 +856,7 @@ function blanc(mode){
       var got = o.inst.check(); o.P.sc.textContent = pts(got) + ' / ' + pts(o.x.max); o.P.sc.className = 'pts ' + cls(got, o.x.max);
       if (o.x.extra){} else if (o.x.id === 'bonus') bonus = got; else total += got; res.push({x: o.x, got: got});
     });
-    // le jour J, 1 point récompense le soin et 0,5 point les traits de lecture : ici, les 18,5 autres points sont ramenés sur 20
+    // le barème en ligne est celui du sujet (20 points) ; les évaluations par notion sont ramenées sur 20
     var maxN = list.reduce(function(s, x){ return s + (x.extra || x.id === 'bonus' ? 0 : x.max); }, 0);
     var note = Math.min(20, total / maxN * 20 + bonus);
     note = Math.round(note * 4) / 4;
@@ -820,7 +882,7 @@ function blanc(mode){
       bl.appendChild(ln);
     });
     sum.appendChild(bl);
-    sum.appendChild(el('p', 'consigne', (N ? 'Note ramenée sur 20 : ' + pts(total) + ' points sur ' + pts(maxN) + '. ' : 'Le jour J, 1 point récompense le soin de ta copie et 0,5 point tes traits de lecture : ici, tes ' + pts(total) + ' points sur ' + pts(maxN) + ' sont ramenés sur 20. ') + 'Sur ta vraie copie, termine chaque réponse par une phrase. Les corrections détaillées sont sous chaque exercice.'));
+    sum.appendChild(el('p', 'consigne', (N ? 'Note ramenée sur 20 : ' + pts(total) + ' points sur ' + pts(maxN) + '. ' : '') + 'Sur ta vraie copie, termine chaque réponse par une phrase. Les corrections détaillées sont sous chaque exercice.'));
     var r2 = el('div', 'row'), b2 = el('button', 'btn', 'Menu'); b2.onclick = function(){ location.hash = ''; }; r2.appendChild(b2); sum.appendChild(r2);
     main.insertBefore(sum, main.firstChild);
     var foot = el('section', 'panel'); foot.appendChild(el('p', 'consigne', 'Tu as lu toutes les corrections ? Entraîne-toi encore : un nouveau sujet est tiré à chaque fois, tu peux recommencer autant de fois que tu veux.'));
