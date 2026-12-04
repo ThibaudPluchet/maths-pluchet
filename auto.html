@@ -211,6 +211,10 @@ svg.fig.wide{max-width:560px} svg.fig.small{max-width:300px}
 .pans{margin-top:4vh;font-size:calc(clamp(26px,4.2vw,64px) * var(--ps));line-height:1.45;color:var(--ok);font-weight:700}
 .pmeth{margin-top:2vh;font-size:calc(clamp(26px,4.2vw,64px) * var(--ps));color:var(--ink);max-width:1500px;line-height:1.5}
 .preveal{margin-top:1vh}
+.pq,.pans,.pmeth{text-align:center;margin-left:auto;margin-right:auto;width:100%}
+.pq .tbl,.pmeth .tbl{margin-left:auto;margin-right:auto}
+.pq svg{display:block;margin-left:auto;margin-right:auto}
+.pq .nlist{justify-content:center}
 .preveal[hidden]{display:none}
 .icon[aria-pressed="true"]{background:var(--oks);border-color:var(--ok);color:var(--ok)}
 .pend{text-align:center}
@@ -720,8 +724,8 @@ function classeSetup(){
 function projStart(qs){
   var i = 0, phase = 'q', paused = false, end = 0, left = 0;
   proj.hidden = false; document.body.style.overflow = 'hidden';
-  var ps = Math.min(2, Math.max(0.6, +(store('auto:cl:ps') || 1)));
-  function setPs(v){ ps = Math.round(Math.min(2, Math.max(0.6, v)) * 10) / 10; store('auto:cl:ps', ps); proj.style.setProperty('--ps', ps); [].forEach.call(proj.querySelectorAll('.fsz .pc'), function(x){ x.textContent = Math.round(ps * 100) + ' %'; }); }
+  var ps = 1;  // toujours 100 % à l'ouverture
+  function setPs(v){ ps = Math.round(Math.min(2, Math.max(0.6, v)) * 10) / 10; proj.style.setProperty('--ps', ps); [].forEach.call(proj.querySelectorAll('.fsz .pc'), function(x){ x.textContent = Math.round(ps * 100) + ' %'; }); }
   setPs(ps);
   // plein écran : demandé au lancement, puis bouton ⛶ dans la barre du haut (et touche F) pour y revenir ou en sortir
   function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
