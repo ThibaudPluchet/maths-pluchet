@@ -121,6 +121,10 @@ svg.mini .pt{fill:currentColor} svg.mini .tk{font:700 13px sans-serif;fill:var(-
 .ln .lab{font-weight:700;white-space:normal;max-width:100%}
 @media (max-width:520px){ table.tp{font-size:14px} table.tp td,table.tp th{padding:4px 3px;min-width:0} }
 .tpw{max-width:100%;overflow-x:auto}
+.rg{display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);flex:1 1 100%;min-width:0}
+.rg label{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35;cursor:pointer}
+.rg input{margin-top:3px;flex:none;width:18px;height:18px}
+.rg.okF{border-color:var(--ok);background:var(--oks)} .rg.koF{border-color:var(--ko);background:var(--kos)} .rg.midF{border-color:var(--mid);background:var(--mids)}
 </style>
 </head>
 <body>
@@ -182,11 +186,11 @@ function fieldLabel(i){
   var ln = i.closest('.ln'), l = ln && ln.querySelector('.lab');
   if (l) return l.textContent.replace(/\s*:\s*$/, '').trim();
   if (i.closest('td, th')) return 'Case du tableau';
-  return i.tagName === 'SELECT' ? 'Choix' : 'Réponse';
+  return i.tagName === 'SELECT' || i.classList.contains('rg') ? 'Choix' : 'Réponse';
 }
 function fieldNote(i){
   var v = String(i.value || '').trim(), ph = i.getAttribute('placeholder') || '';
-  if (i.tagName === 'SELECT') return v ? '' : 'Tu n’as rien choisi.';
+  if (i.tagName === 'SELECT' || i.classList.contains('rg')) return v ? '' : 'Tu n’as rien choisi.';
   if (!v) return 'Tu n’as rien écrit : une réponse, même incomplète, peut rapporter des points.';
   var op = /[×x*÷:\/+\-−]\s*\d/.test(v.replace(/^[+-]/, '')), wantCalc = /calcul|[×÷]/.test(ph) && !/^ex\. a²/.test(ph);
   if (wantCalc && !op) return 'Il manque le calcul : écris le calcul, puis « = » et le résultat.';
@@ -197,7 +201,7 @@ function fieldNote(i){
   return '';
 }
 function reviewList(parent){
-  var L = [].slice.call(parent.querySelectorAll('input.w.koF, input.w.midF, select.s.koF, select.s.midF'));
+  var L = [].slice.call(parent.querySelectorAll('input.w.koF, input.w.midF, select.s.koF, select.s.midF, div.rg.koF, div.rg.midF'));
   if (!L.length) return null;
   var box = el('div', 'crv'); box.appendChild(el('span', 'cl', 'Tes réponses à revoir'));
   var ul = el('ul', 'cw');
@@ -211,7 +215,15 @@ function reviewList(parent){
   box.appendChild(ul); return box;
 }
 function lock(list){ list.forEach(function(x){ x.disabled = true; }); }
-function sel(opts, ph){ var s = el('select', 's'), o0 = el('option', null, ph || '…'); o0.value = ''; s.appendChild(o0); opts.forEach(function(o){ var op = el('option', null, o); op.value = o; s.appendChild(op); }); return s; }
+// choix : menu déroulant pour les réponses courtes, boutons à cocher pour les phrases (lisibles en entier sur téléphone)
+function sel(opts, ph){
+  if (!opts.some(function(o){ return String(o).length > 28; })){ var s = el('select', 's'), o0 = el('option', null, ph || '…'); o0.value = ''; s.appendChild(o0); opts.forEach(function(o){ var op = el('option', null, o); op.value = o; s.appendChild(op); }); return s; }
+  var g = el('div', 'rg'), nmz = 'r' + Math.random().toString(36).slice(2), rs = [];
+  opts.forEach(function(o){ var lb = el('label'), r = el('input'); r.type = 'radio'; r.name = nmz; r.value = o; lb.appendChild(r); lb.appendChild(el('span', null, o)); g.appendChild(lb); rs.push(r); });
+  Object.defineProperty(g, 'value', {get: function(){ var c = rs.filter(function(r){ return r.checked; })[0]; return c ? c.value : ''; }, set: function(v){ rs.forEach(function(r){ r.checked = r.value === v; }); }});
+  Object.defineProperty(g, 'disabled', {get: function(){ return rs[0].disabled; }, set: function(v){ rs.forEach(function(r){ r.disabled = v; }); }});
+  return g;
+}
 // Correction d'une question : verdict + ce qui ne va pas + bonne rédaction ligne par ligne + rappel du cours
 function corr(parent, got, max, o){
   o = o || {}; var full = eq(got, max), k = full ? 'ok' : got > 0 ? 'mid' : 'ko';
