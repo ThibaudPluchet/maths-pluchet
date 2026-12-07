@@ -147,7 +147,7 @@ function pts(x){ return String(Math.round(x * 100) / 100).replace('.', ','); }
 /* ---------- questions des vrais sujets : jamais reproduites ---------- */
 // Empreintes (FNV-1a) des calculs des sujets de toutes les classes (A, B et PAP), produites par _source/exclu_4e_e03.py.
 // Seules les empreintes figurent ici : les nombres des sujets ne sont pas lisibles dans la page.
-var EXCLU = ["046bf96e", "0598ed6d", "05a71ca8", "05b1aeb3", "078383a6", "07bc6575", "08320c1e", "11351033", "19d221da", "19d46071", "1ac74503", "1bd46397", "1f72604d", "1fec74be", "20c74e75", "24f51b53", "26813c1c", "2b105579", "2c10570c", "2d0f4087", "2e1136d5", "2e8b2bee", "3347a903", "36bbdd11", "3a0d37be", "3a188196", "4224c82d", "42b772c7", "4438db02", "5b26ce00", "5be3269b", "5ff5f109", "606b2912", "624cd653", "64d24092", "6602f0b8", "67a7d92d", "7aa1c4a9", "83b7e8ab", "898b6cb7", "8a816a7a", "907085a0", "979bbf07", "a08e1683", "a1edc95b", "a49ae8c2", "a82c88a5", "aa34969d", "ae1d236c", "ae8a4589", "b02a09f2", "b0b20fc3", "b816c6fb", "bac2873c", "bad2732c", "bcb4613e", "be136584", "be1d7fdf", "c2bc3823", "d3c3757d", "d5af421c", "d5e49c0a", "d763bf0c", "da844222", "dc61e038", "e8284b40", "e851b469", "ed488fe5", "ef879724", "f10aa9c7", "f1944104", "f74d357d", "f80f31fa", "ff1cd324"];
+var EXCLU = ["05a71ca8", "05b1aeb3", "078383a6", "07bc6575", "08320c1e", "11351033", "19d221da", "19d46071", "1ac74503", "1bd46397", "1f72604d", "1fec74be", "20959bc8", "20c74e75", "235ac549", "24f51b53", "26813c1c", "2b105579", "2c10570c", "2cbbcd53", "2e8b2bee", "30aeccf0", "3a0d37be", "3a188196", "4224c82d", "5be3269b", "5ff5f109", "606b2912", "624cd653", "64d24092", "6602f0b8", "67a7d92d", "6d0d0c48", "6df62c6f", "7aa1c4a9", "83b7e8ab", "898b6cb7", "8a816a7a", "8c7eb0ce", "907085a0", "95b98616", "979bbf07", "a1edc95b", "a82c88a5", "ac9067fe", "ac9d33f1", "ae1d236c", "ae8a4589", "b02a09f2", "b0bedbb6", "b2b45180", "b816c6fb", "b854a231", "bac2873c", "be136584", "be1d7fdf", "c0d03e07", "c2bc3823", "cf69a18d", "d222613d", "d3c3757d", "d5af421c", "d763bf0c", "da844222", "dc61e038", "e8284b40", "e851b469", "ed488fe5", "ef879724", "f10aa9c7", "f1944104", "f74d357d", "f80f31fa", "ff1cd324"];
 function fnv(s){ var h = 0x811c9dc5, b = unescape(encodeURIComponent(s)); for (var i = 0; i < b.length; i++){ h ^= b.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function excluded(key){ return EXCLU.indexOf(fnv(key)) > -1; }
 
@@ -308,9 +308,9 @@ function exCours(only){
 /* ============ Exercice 2 : vrai ou faux ? (3 points) ============ */
 function gen4(){ return freshK(function(){ var n = rnd(1, 9) * 1000 + rnd(0, 9) * 100 + 2 * rnd(5, 49); return {n: n}; }, function(o){ return ['d4:' + o.n]; }); }
 function gen9(){ return freshK(function(){ var x = rnd(6, 24), y = rnd(11, 29); if (x % 9 === 0 || y % 9 === 0) x++; return {x: x, y: y}; }, function(o){ return ['p9:' + [o.x, o.y].sort().join('|')]; }); }
-function gen6(){ return freshK(function(){ var n = rnd(1, 9) * 1000 + rnd(100, 999); return {n: n}; }, function(o){ return ['d6:' + o.n]; }); }
-var J6 = ['il est pair et la somme de ses chiffres est divisible par 3', 'il est pair, mais la somme de ses chiffres n’est pas divisible par 3', 'la somme de ses chiffres est divisible par 3, mais il est impair', 'il est impair et la somme de ses chiffres n’est pas divisible par 3'];
-function j6(n){ var p = n % 2 === 0, t = sumD(n) % 3 === 0; return p && t ? J6[0] : p ? J6[1] : t ? J6[2] : J6[3]; }
+function gen6(){ return freshK(function(){ var n = rnd(1, 9) * 1000 + rnd(100, 999); return {n: n}; }, function(o){ return ['d3:' + o.n]; }); }
+var J6 = ['la somme de ses chiffres est divisible par 3', 'la somme de ses chiffres n’est pas divisible par 3', 'son dernier chiffre est divisible par 3', 'son dernier chiffre n’est pas divisible par 3'];
+function j6(n){ return sumD(n) % 3 === 0 ? J6[0] : J6[1]; }
 function exVF(nb3){
   var box = el('div', 'items'), rows = [];
   var A = gen4(), B = gen9(), C = gen6();
@@ -320,10 +320,10 @@ function exVF(nb3){
   var ib = el('div', 'item'); ib.appendChild(el('div', 'q', 'b) « Le nombre (' + MINUS + B.x + ') × (' + MINUS + B.y + ') est divisible par 9. »'));
   var fb = line(ib, '(' + MINUS + B.x + ') × (' + MINUS + B.y + ') =', 'résultat', 'num'), sb = vf(ib); box.appendChild(ib);
   var ic, sc, jc;
-  if (nb3 !== 2){ ic = el('div', 'item'); ic.appendChild(el('div', 'q', 'c) « ' + nb(C.n) + ' est divisible par 6. »'));
+  if (nb3 !== 2){ ic = el('div', 'item'); ic.appendChild(el('div', 'q', 'c) « ' + nb(C.n) + ' est divisible par 3. »'));
     var lj = el('div', 'ln'); jc = sel(J6, 'parce que…'); lj.appendChild(el('span', 'lab', 'Car')); lj.appendChild(jc); ic.appendChild(lj); sc = vf(ic); box.appendChild(ic); }
   var P = nb3 === 2 ? 1.5 : 1, h = P / 2;
-  return {box: box, max: nb3 === 2 ? 3 : 3, fill: function(){ fa.value = String(A.n % 100); sa.value = A.n % 4 === 0 ? 'vrai' : 'faux'; fb.value = String(B.x * B.y); sb.value = (B.x * B.y) % 9 === 0 ? 'vrai' : 'faux'; if (ic){ jc.value = j6(C.n); sc.value = C.n % 6 === 0 ? 'vrai' : 'faux'; } }, check: function(){
+  return {box: box, max: nb3 === 2 ? 3 : 3, fill: function(){ fa.value = String(A.n % 100); sa.value = A.n % 4 === 0 ? 'vrai' : 'faux'; fb.value = String(B.x * B.y); sb.value = (B.x * B.y) % 9 === 0 ? 'vrai' : 'faux'; if (ic){ jc.value = j6(C.n); sc.value = C.n % 3 === 0 ? 'vrai' : 'faux'; } }, check: function(){
     var got = 0, d2 = A.n % 100, va = val(fa.value), oa1 = va !== null && eq(va, d2), oa2 = sa.value === (A.n % 4 === 0 ? 'vrai' : 'faux');
     lock([fa, sa]); mark(fa, oa1); mark(sa, oa2); var ga = (oa1 ? h : 0) + (oa2 ? h : 0); got += ga; itemState(ia, ga, P);
     corr(ia, ga, P, {why: [].concat(oa1 ? [] : ['Pour 4, on regarde le nombre formé par les deux derniers chiffres : ' + d2 + ' (et pas seulement le dernier chiffre).']).concat(oa2 ? [] : [d2 % 4 === 0 ? d2 + ' = 4 × ' + d2 / 4 + ' : c’est vrai.' : d2 + ' n’est pas divisible par 4 : c’est faux, même si le nombre est pair.']),
@@ -332,10 +332,10 @@ function exVF(nb3){
     lock([fb, sb]); mark(fb, ob1); mark(sb, ob2); var gb = (ob1 ? h : 0) + (ob2 ? h : 0); got += gb; itemState(ib, gb, P);
     corr(ib, gb, P, {why: [].concat(ob1 ? [] : [vb !== null && eq(vb, -pr) ? 'Le produit de deux nombres négatifs est positif : ' + pr + ', pas ' + MINUS + pr + '.' : '(' + MINUS + B.x + ') × (' + MINUS + B.y + ') = ' + pr + '.']).concat(ob2 ? [] : ['Somme des chiffres de ' + pr + ' : ' + digits(pr).join(' + ') + ' = ' + sumD(pr) + (pr % 9 === 0 ? ', divisible par 9 : c’est vrai.' : ', pas divisible par 9 : c’est faux.')]),
       sol: ['(' + MINUS + B.x + ') × (' + MINUS + B.y + ') = ' + pr + ' (deux négatifs : positif)', digits(pr).join(' + ') + ' = ' + sumD(pr) + ' : ' + (pr % 9 === 0 ? 'vrai' : 'faux')], tip: 'produit de deux négatifs : positif ; pour 9, la somme des chiffres doit être divisible par 9.'});
-    if (ic){ var oc1 = jc.value === j6(C.n), oc2 = sc.value === (C.n % 6 === 0 ? 'vrai' : 'faux');
+    if (ic){ var oc1 = jc.value === j6(C.n), oc2 = sc.value === (C.n % 3 === 0 ? 'vrai' : 'faux');
       lock([jc, sc]); mark(jc, oc1); mark(sc, oc2); var gc = (oc1 ? .5 : 0) + (oc2 ? .5 : 0); got += gc; itemState(ic, gc, 1);
-      corr(ic, gc, 1, {why: [].concat(oc1 ? [] : ['Il faut vérifier les deux : pair (divisible par 2) et somme des chiffres ' + sumD(C.n) + (sumD(C.n) % 3 === 0 ? ' (divisible par 3).' : ' (pas divisible par 3).')]).concat(oc2 ? [] : ['Divisible par 6 ⇔ divisible par 2 ET par 3.']),
-        sol: [(C.n % 6 === 0 ? 'Vrai' : 'Faux') + ' : ' + j6(C.n) + '.'], tip: 'divisible par 6 ⇔ divisible par 2 et par 3.'}); }
+      corr(ic, gc, 1, {why: [].concat(oc1 ? [] : ['Pour 3, on regarde la somme des chiffres, pas le dernier chiffre : ' + digits(C.n).join(' + ') + ' = ' + sumD(C.n) + '.']).concat(oc2 ? [] : [sumD(C.n) % 3 === 0 ? sumD(C.n) + ' est divisible par 3 : c’est vrai.' : sumD(C.n) + ' n’est pas divisible par 3 : c’est faux.']),
+        sol: [(C.n % 3 === 0 ? 'Vrai' : 'Faux') + ' : ' + digits(C.n).join(' + ') + ' = ' + sumD(C.n) + ', ' + j6(C.n).replace('la somme de ses chiffres ', '') + '.'], tip: 'divisible par 3 ⇔ la somme des chiffres est divisible par 3.'}); }
     return got;
   }};
 }
@@ -373,7 +373,7 @@ function exRang(){
 
 /* ============ Exercice 4 : nombres premiers (3 points) ============ */
 var RG = [[10, 30], [12, 32], [15, 35], [20, 40], [24, 44], [25, 45], [30, 50], [35, 55], [40, 60], [45, 65], [50, 70], [55, 75], [60, 80], [64, 84], [65, 85], [70, 90], [75, 95], [80, 100]];
-var NP = []; (function(){ for (var n = 101; n < 400; n += 2){ var f = fac(n); if (f.length === 2 && f[0] >= 7) NP.push(n); } })();
+var NP = []; (function(){ for (var n = 101; n < 700; n += 2){ var f = fac(n); if (f.length === 2 && f[0] === 7 && f[1] >= 17) NP.push(n); } })();
 function exPrem(){
   var V = freshK(function(){ return {rg: pick(RG), q: pick(NP)}; }, function(o){ return ['pr:' + o.rg[0] + '-' + o.rg[1], 'pq:' + o.q]; });
   var lo = V.rg[0], hi = V.rg[1], P = PR.filter(function(p){ return p > lo && p < hi; }), q = V.q, f = fac(q);
@@ -470,20 +470,27 @@ function exCode(pap){
   var l1 = el('div', 'ln'), s1 = sel(['oui', 'non'], 'indices 1 et 2'); l1.appendChild(el('span', 'lab', 'Indices 1 et 2 respectés :')); l1.appendChild(s1); i1.appendChild(l1);
   var f1 = line(i1, 'Décomposition de ' + X + ' :', 'ex. 2 × 3 × 5');
   var l1b = el('div', 'ln'), s1b = sel(['oui', 'non'], 'peut-il être le code ?'); l1b.appendChild(el('span', 'lab', 'Peut-il être le code ?')); l1b.appendChild(s1b); i1.appendChild(l1b); box.appendChild(i1);
-  var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', '2. Trouve le code.'));
-  var f2 = line(i2, 'Nombres qui respectent les indices 1 et 2 :', 'ex. 105 ; 120 ; …'), f3 = line(i2, 'Décomposition du code :', 'ex. 3 × 5 × 7'), f4 = line(i2, 'Le code :', 'nombre', 'num'); box.appendChild(i2);
+  var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', '2. Écris tous les nombres qui respectent les indices 1 et 2.'));
+  var f2 = line(i2, 'Nombres :', 'ex. 105 ; 120 ; …'); box.appendChild(i2);
+  var i3 = el('div', 'item'); i3.appendChild(el('div', 'q', '3. Trouve le code. Justifie ta réponse.'));
+  var f3 = line(i3, 'Décomposition du code :', 'ex. 3 × 5 × 7'), f4 = line(i3, 'Le code :', 'nombre', 'num'); box.appendChild(i3);
   return {box: box, max: 5, fill: function(){ s1.value = 'oui'; f1.value = prodTxt(fx); s1b.value = 'non'; f2.value = K.M.join(' ; '); f3.value = prodTxt(fac(K.code)); f4.value = String(K.code); }, check: function(){
     var o1 = s1.value === 'oui', G = factors(f1.value), o2 = !!G && mul(G) === X && G.every(isPrime), o3 = s1b.value === 'non';
     lock([s1, f1, s1b]); mark(s1, o1); mark(f1, o2 ? true : G && mul(G) === X ? 'mid' : false); mark(s1b, o3);
     var g1 = (o1 ? .5 : 0) + (o2 ? .5 : G && mul(G) === X ? .25 : 0) + (o3 ? .5 : 0); itemState(i1, g1, 1.5);
     corr(i1, g1, 1.5, {why: [].concat(o1 ? [] : [X + ' est entre ' + K.lo + ' et ' + K.hi + ', et il est divisible par ' + d1 + ' et par ' + d2 + ' (' + crit(d1) + ' ; ' + crit(d2) + ').']).concat(o2 ? [] : [G && mul(G) === X ? 'Le produit est juste, mais il reste des facteurs non premiers.' : X + ' = ' + prodTxt(fx) + '.']).concat(o3 ? [] : ['Sa décomposition a ' + fx.length + ' facteurs, avec un facteur répété : ce n’est pas le code.']),
       sol: [X + ' : indices 1 et 2 respectés.', X + ' = ' + prodTxt(fx) + ' : ' + fx.length + ' facteurs, pas tous différents. Ce n’est pas le code.'], tip: 'trois facteurs, tous différents : par exemple 2 × 3 × 7, mais pas 3 × 3 × 7.'});
-    var L = ints(f2.value), miss = K.M.filter(function(x){ return L.indexOf(x) < 0; }), extra = L.filter(function(x){ return K.M.indexOf(x) < 0; }), o4 = !miss.length && !extra.length;
+    var L = ints(f2.value), miss = K.M.filter(function(x){ return L.indexOf(x) < 0; }), extra = L.filter(function(x){ return K.M.indexOf(x) < 0; }), o4 = !miss.length && !extra.length, e4 = miss.length + extra.length;
+    lock([f2]); mark(f2, o4 ? true : e4 === 1 ? 'mid' : false);
+    var g2 = o4 ? 1.5 : e4 === 1 ? .5 : 0; itemState(i2, g2, 1.5);
+    corr(i2, g2, 1.5, {why: [].concat(miss.length ? ['Il manque : ' + miss.join(' ; ') + '.'] : []).concat(extra.length ? ['En trop : ' + extra.join(' ; ') + '.'] : []).concat(e4 === 1 ? ['Une seule erreur : 0,5 point sur 1,5.'] : []),
+      sol: ['Divisible par ' + d1 + ' et par ' + d2 + ' : ce sont les multiples de ' + d1 * d2 + ' entre ' + K.lo + ' et ' + K.hi + '.', K.M.join(' ; ')], tip: 'divisible par ' + d1 + ' et par ' + d2 + ' ⇔ multiple de ' + d1 * d2 + '.'});
     var H = factors(f3.value), o5 = !!H && mul(H) === K.code && H.every(isPrime), v = val(f4.value), o6 = v !== null && eq(v, K.code);
-    lock([f2, f3, f4]); mark(f2, o4 ? true : miss.length + extra.length === 1 ? 'mid' : false); mark(f3, o5); mark(f4, o6);
-    var g2 = (o4 ? 1 : miss.length + extra.length === 1 ? .5 : 0) + (o5 ? 1 : 0) + (o6 ? 1.5 : 0); itemState(i2, g2, 3.5);
-    corr(i2, g2, 3.5, {why: [].concat(o4 ? [] : ['Les multiples de ' + d1 * d2 + ' entre ' + K.lo + ' et ' + K.hi + ' : ' + K.M.join(' ; ') + (miss.length ? ' (il manque ' + miss.join(', ') + ')' : '') + (extra.length ? ' (en trop : ' + extra.join(', ') + ')' : '') + '.']).concat(o5 ? [] : [K.code + ' = ' + prodTxt(fac(K.code)) + '.']).concat(o6 ? [] : ['Le code est ' + K.code + '.']),
-      sol: ['Candidats : ' + K.M.join(' ; '), K.M.map(function(x){ return x + ' = ' + prodTxt(fac(x)); }).join(' ; '), 'Seul ' + K.code + ' = ' + prodTxt(fac(K.code)) + ' a trois facteurs premiers tous différents : le code est ' + K.code + '.'], noHl: false, tip: 'je liste les candidats, je les décompose, j’élimine ceux qui ne conviennent pas, puis je conclus.'});
+    lock([f3, f4]); mark(f3, o5); mark(f4, o6);
+    var g3 = (o5 ? .5 : 0) + (o6 ? 1.5 : 0); itemState(i3, g3, 2);
+    corr(i3, g3, 2, {why: [].concat(o5 ? [] : [K.code + ' = ' + prodTxt(fac(K.code)) + '.']).concat(o6 ? [] : ['Le code est ' + K.code + '.']),
+      sol: [K.M.map(function(x){ return x + ' = ' + prodTxt(fac(x)); }).join(' ; '), 'Seul ' + K.code + ' = ' + prodTxt(fac(K.code)) + ' a trois facteurs premiers tous différents : le code est ' + K.code + '.'], tip: 'je décompose les candidats, j’élimine ceux qui ne conviennent pas, puis je conclus.'});
+    g2 += g3;
     return g1 + g2;
   }};
 }
@@ -535,7 +542,7 @@ function exVar(only){
 /* ============ menu, entraînement, évaluation blanche ============ */
 var EX = [
   {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Nombre premier, ou multiple, diviseur et divisible.', max: 1.5, make: function(){ return exCours(); }},
-  {id: 'vf', n: 'Exercice 2', t: 'Vrai ou faux ?', ic: '✅', d: 'Critères de divisibilité par 4, 9 et 6, avec un produit de relatifs.', max: 3, make: function(){ return exVF(); }},
+  {id: 'vf', n: 'Exercice 2', t: 'Vrai ou faux ?', ic: '✅', d: 'Critères de divisibilité par 4, 9 et 3, avec un produit de relatifs.', max: 3, make: function(){ return exVF(); }},
   {id: 'rang', n: 'Exercice 3', t: 'Ranger en rangées', ic: '🧱', d: 'Tous les diviseurs d’un nombre, puis les rangées qui respectent une condition.', max: 3.5, make: exRang},
   {id: 'prem', n: 'Exercice 4', t: 'Nombres premiers', ic: '🔍', d: 'Nombres premiers entre deux bornes à calculer ; un nombre est-il premier ?', max: 3, make: exPrem},
   {id: 'dec', n: 'Exercice 5', t: 'Décomposer', ic: '🪨', d: 'Décomposer un nombre ; lire une décomposition sans calculer.', max: 4, make: function(){ return exDec(4); }},

@@ -22,7 +22,7 @@ for f in sorted(os.listdir(d)):
     t = txt(os.path.join(d, f)); t1 = re.sub(r'\s+', ' ', t)
     for m in re.finditer(NB + r' est divisible par 4', t1): keys.add('d4:%d' % n(m.group(1)))
     for m in re.finditer(r'\(-(\d+)\) × \(-(\d+)\) est divisible par 9', t1): keys.add('p9:' + '|'.join(sorted([m.group(1), m.group(2)])))
-    for m in re.finditer(NB + r' est divisible par 6', t1): keys.add('d6:%d' % n(m.group(1)))
+    for m in re.finditer(NB + r' est divisible par 3\.', t1): keys.add('d3:%d' % n(m.group(1)))
     for m in re.finditer(r'(\d+) [^.\d]*? en rangées', t1): keys.add('div:%d' % n(m.group(1)))
     for m in re.finditer(r'On pose A = (-?\d+) - \(-(\d+)\) et B = -(\d+) \+ (\d+)', t1):
         a1, b1, c1, d1 = map(int, m.groups()); keys.add('pr:%d-%d' % (a1 + b1, d1 - c1))
