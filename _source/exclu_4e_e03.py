@@ -23,9 +23,9 @@ for f in sorted(os.listdir(d)):
     for m in re.finditer(NB + r' est divisible par 4', t1): keys.add('d4:%d' % n(m.group(1)))
     for m in re.finditer(r'\(-(\d+)\) × \(-(\d+)\) est divisible par 9', t1): keys.add('p9:' + '|'.join(sorted([m.group(1), m.group(2)])))
     for m in re.finditer(NB + r' est divisible par 6', t1): keys.add('d6:%d' % n(m.group(1)))
-    for m in re.finditer(r'disposer les ' + NB + ' ', t1): keys.add('div:%d' % n(m.group(1)))
-    for m in re.finditer(r'premiers compris entre √? ?' + NB + r' et √? ?' + NB, t1):
-        keys.add('pr:%d-%d' % (math.isqrt(n(m.group(1))), math.isqrt(n(m.group(2)))))
+    for m in re.finditer(r'(\d+) [^.\d]*? en rangées', t1): keys.add('div:%d' % n(m.group(1)))
+    for m in re.finditer(r'On pose A = (-?\d+) - \(-(\d+)\) et B = -(\d+) \+ (\d+)', t1):
+        a1, b1, c1, d1 = map(int, m.groups()); keys.add('pr:%d-%d' % (a1 + b1, d1 - c1))
     for m in re.finditer(r'Le nombre (\d+) est-il un nombre premier', t1): keys.add('pq:' + m.group(1))
     for m in re.finditer(r'Décompose ' + NB + ' en produit', t1): keys.add('dec:%d' % n(m.group(1)))
     for m in re.finditer(r'N = ((?:\d+ × )+\d+)', t1): keys.add('facN:' + 'x'.join(m.group(1).split(' × ')))

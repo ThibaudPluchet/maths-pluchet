@@ -126,7 +126,7 @@ svg.mini .pt{fill:currentColor} svg.mini .tk{font:700 13px sans-serif;fill:var(-
   <div class="top"><a href="../" id="home">← Mes cours</a><button type="button" id="tomenu" hidden>← Menu de l’exerciseur</button></div>
   <p class="kick">4e · Évaluation E03 · N13, N14</p>
   <h1>Préparer l’évaluation</h1>
-  <p class="sub">Multiples, diviseurs, critères de divisibilité, nombres premiers et décomposition (évaluation de 25 min) : les mêmes exercices et le même barème que l’évaluation. Calculatrice interdite.</p>
+  <p class="sub">Multiples, diviseurs, critères de divisibilité, nombres premiers et décomposition (évaluation de 25 min) : les mêmes exercices et le même barème que l’évaluation. Calculatrice autorisée.</p>
 </header>
 <main class="wrap" id="main"></main>
 <div class="kbar" id="kbar" hidden></div>
@@ -147,7 +147,7 @@ function pts(x){ return String(Math.round(x * 100) / 100).replace('.', ','); }
 /* ---------- questions des vrais sujets : jamais reproduites ---------- */
 // Empreintes (FNV-1a) des calculs des sujets de toutes les classes (A, B et PAP), produites par _source/exclu_4e_e03.py.
 // Seules les empreintes figurent ici : les nombres des sujets ne sont pas lisibles dans la page.
-var EXCLU = ["046bf96e", "0598ed6d", "05a71ca8", "05b1aeb3", "078383a6", "07bc6575", "08320c1e", "11351033", "19d221da", "19d46071", "1ac74503", "1bd46397", "1f72604d", "1fec74be", "20c74e75", "24f51b53", "26813c1c", "2d0f4087", "2e1136d5", "2e8b2bee", "3347a903", "36bbdd11", "3a0d37be", "3a188196", "4224c82d", "42b772c7", "4438db02", "5b26ce00", "5be3269b", "5ff5f109", "606b2912", "624cd653", "64d24092", "6602f0b8", "67a7d92d", "7aa1c4a9", "83b7e8ab", "898b6cb7", "8a816a7a", "907085a0", "979bbf07", "a08e1683", "a1edc95b", "a49ae8c2", "a82c88a5", "aa34969d", "ae1d236c", "ae8a4589", "b02a09f2", "b0b20fc3", "b816c6fb", "bac2873c", "bad2732c", "bcb4613e", "be136584", "be1d7fdf", "c2bc3823", "d3c3757d", "d5af421c", "d5e49c0a", "d763bf0c", "da844222", "dc61e038", "e8284b40", "e851b469", "ed488fe5", "ef879724", "f10aa9c7", "f1944104", "f74d357d", "f80f31fa", "ff1cd324"];
+var EXCLU = ["046bf96e", "0598ed6d", "05a71ca8", "05b1aeb3", "078383a6", "07bc6575", "08320c1e", "11351033", "19d221da", "19d46071", "1ac74503", "1bd46397", "1f72604d", "1fec74be", "20c74e75", "24f51b53", "26813c1c", "2b105579", "2c10570c", "2d0f4087", "2e1136d5", "2e8b2bee", "3347a903", "36bbdd11", "3a0d37be", "3a188196", "4224c82d", "42b772c7", "4438db02", "5b26ce00", "5be3269b", "5ff5f109", "606b2912", "624cd653", "64d24092", "6602f0b8", "67a7d92d", "7aa1c4a9", "83b7e8ab", "898b6cb7", "8a816a7a", "907085a0", "979bbf07", "a08e1683", "a1edc95b", "a49ae8c2", "a82c88a5", "aa34969d", "ae1d236c", "ae8a4589", "b02a09f2", "b0b20fc3", "b816c6fb", "bac2873c", "bad2732c", "bcb4613e", "be136584", "be1d7fdf", "c2bc3823", "d3c3757d", "d5af421c", "d5e49c0a", "d763bf0c", "da844222", "dc61e038", "e8284b40", "e851b469", "ed488fe5", "ef879724", "f10aa9c7", "f1944104", "f74d357d", "f80f31fa", "ff1cd324"];
 function fnv(s){ var h = 0x811c9dc5, b = unescape(encodeURIComponent(s)); for (var i = 0; i < b.length; i++){ h ^= b.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function excluded(key){ return EXCLU.indexOf(fnv(key)) > -1; }
 
@@ -349,49 +349,48 @@ var CTX3 = [
   {t: 'Au port de Saint-Valery-en-Caux, on aligne {N} bouées en rangées qui ont toutes le même nombre de bouées (situation inventée).', o: 'bouées'},
   {t: 'Dans la cour du château de Cany, on plante {N} rosiers en rangées qui ont toutes le même nombre de rosiers (situation inventée).', o: 'rosiers'}
 ];
-var N3 = [36, 48, 60, 64, 80, 81, 100, 108, 112, 120, 121, 126, 132, 144, 150, 168, 169, 180, 196, 200, 225, 256, 288, 324];
+var N3 = [36, 48, 60, 64, 70, 78, 80, 88, 104, 108, 112, 120, 126, 132, 144, 150, 156, 168, 180, 196, 198, 200, 216, 252];
 function exRang(){
   var C = pick(CTX3), V = freshK(function(){ return {N: pick(N3)}; }, function(o){ return ['div:' + o.N]; }), N = V.N, D = divs(N), r = Math.round(Math.sqrt(N)), carre = r * r === N, a = Math.floor(Math.sqrt(N));
   var box = el('div', 'items'), it = el('div', 'item'); it.appendChild(el('p', null, C.t.replace('{N}', N))); box.appendChild(it);
   var i1 = el('div', 'item'); i1.appendChild(el('div', 'q', '1. Quels sont tous les nombres de rangées possibles ?')); var f1 = line(i1, 'Nombres de rangées :', 'ex. 1 ; 2 ; 3 ; …'); box.appendChild(i1);
-  var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', '2. Peut-on disposer les ' + N + ' ' + C.o + ' en carré (autant de rangées que de ' + C.o + ' par rangée) ?'));
-  var l2 = el('div', 'ln'), s2 = sel(['oui', 'non'], 'réponse'); l2.appendChild(el('span', 'lab', 'Réponse :')); l2.appendChild(s2); i2.appendChild(l2);
-  var J = shuffle([N + ' = ' + r + ' × ' + r + ' : c’est un carré parfait', a + ' × ' + a + ' = ' + a * a + ' et ' + (a + 1) + ' × ' + (a + 1) + ' = ' + (a + 1) * (a + 1) + ' : ' + N + ' n’est pas un carré parfait', N + ' est pair', N + ' a beaucoup de diviseurs'].filter(function(x, i, t){ return t.indexOf(x) === i; }));
-  var good = carre ? N + ' = ' + r + ' × ' + r + ' : c’est un carré parfait' : a + ' × ' + a + ' = ' + a * a + ' et ' + (a + 1) + ' × ' + (a + 1) + ' = ' + (a + 1) * (a + 1) + ' : ' + N + ' n’est pas un carré parfait';
-  if (carre) J = J.filter(function(x){ return x.indexOf('n’est pas un carré') < 0 || x === good; });
-  var l3 = el('div', 'ln'), s3 = sel(J, 'car…'); l3.appendChild(el('span', 'lab', 'Car')); l3.appendChild(s3); i2.appendChild(l3); box.appendChild(i2);
-  return {box: box, max: 3.5, fill: function(){ f1.value = D.join(' ; '); s2.value = carre ? 'oui' : 'non'; s3.value = good; }, check: function(){
+  var poss = D.filter(function(d){ return d >= 5 && d <= 15; });
+  var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', '2. On veut entre 5 et 15 ' + C.o + ' dans chaque rangée. Donne toutes les possibilités.'));
+  var f2 = line(i2, 'Nombres de ' + C.o + ' par rangée :', 'ex. 6 ; 8'); box.appendChild(i2);
+  return {box: box, max: 3.5, fill: function(){ f1.value = D.join(' ; '); f2.value = poss.join(' ; '); }, check: function(){
     var L = ints(f1.value), miss = D.filter(function(d){ return L.indexOf(d) < 0; }), extra = L.filter(function(d){ return D.indexOf(d) < 0; });
     var g1 = !miss.length && !extra.length ? 2 : miss.length + extra.length === 1 ? 1 : 0;
     lock([f1]); mark(f1, g1 === 2 ? true : g1 ? 'mid' : false); itemState(i1, g1, 2);
     corr(i1, g1, 2, {why: [].concat(miss.length ? ['Il manque : ' + miss.join(' ; ') + (miss.indexOf(1) > -1 || miss.indexOf(N) > -1 ? ' (1 et ' + N + ' sont toujours des diviseurs).' : '.')] : []).concat(extra.length ? ['En trop (pas des diviseurs de ' + N + ') : ' + extra.join(' ; ') + '.'] : []).concat(g1 === 1 ? ['Une seule erreur : 1 point sur 2.'] : []),
       sol: [divs(N).filter(function(d){ return d * d <= N; }).map(function(d){ return N + ' = ' + d + ' × ' + N / d; }).join(' ; '), 'Nombres de rangées possibles : ' + D.join(' ; ')], tip: 'je cherche les diviseurs par paires (1 × …, 2 × …, 3 × …) jusqu’à ce que les facteurs se croisent.'});
-    var o2 = s2.value === (carre ? 'oui' : 'non'), o3 = s3.value === good; lock([s2, s3]); mark(s2, o2); mark(s3, o3);
-    var g2 = (o2 ? .5 : 0) + (o3 ? 1 : 0); itemState(i2, g2, 1.5);
-    corr(i2, g2, 1.5, {why: [].concat(o2 ? [] : ['La réponse était « ' + (carre ? 'oui' : 'non') + ' ».']).concat(o3 ? [] : ['Il faut un nombre n tel que n × n = ' + N + ' : ' + good + '.']), sol: [(carre ? 'Oui : ' : 'Non : ') + good + (carre ? ' (' + r + ' rangées de ' + r + ').' : '.')], tip: 'en carré ⇔ le nombre est un carré parfait (n × n).'});
+    var L2 = ints(f2.value), m2 = poss.filter(function(d){ return L2.indexOf(d) < 0; }), x2 = L2.filter(function(d){ return poss.indexOf(d) < 0; }), e2 = m2.length + x2.length;
+    var g2 = e2 === 0 ? 1.5 : e2 === 1 ? .5 : 0; lock([f2]); mark(f2, e2 === 0 ? true : e2 === 1 ? 'mid' : false); itemState(i2, g2, 1.5);
+    corr(i2, g2, 1.5, {why: [].concat(m2.length ? ['Il manque : ' + m2.join(' ; ') + '.'] : []).concat(x2.length ? ['Ne conviennent pas (pas un diviseur de ' + N + ', ou pas entre 5 et 15) : ' + x2.join(' ; ') + '.'] : []).concat(e2 === 1 ? ['Une seule erreur : 0,5 point sur 1,5.'] : []),
+      sol: ['Les diviseurs de ' + N + ' compris entre 5 et 15 : ' + poss.join(' ; ') + '.', poss.map(function(d){ return N / d + ' rangées de ' + d; }).join(' ; ')], tip: 'je reprends la liste des diviseurs et je garde ceux qui respectent la condition.'});
     return g1 + g2;
   }};
 }
 
 /* ============ Exercice 4 : nombres premiers (3 points) ============ */
-var RG = [[10, 30], [15, 35], [20, 40], [25, 45], [30, 50], [35, 55], [40, 60], [45, 65], [50, 70], [55, 75], [60, 80], [65, 85], [70, 90], [75, 95], [80, 100]];
+var RG = [[10, 30], [12, 32], [15, 35], [20, 40], [24, 44], [25, 45], [30, 50], [35, 55], [40, 60], [45, 65], [50, 70], [55, 75], [60, 80], [64, 84], [65, 85], [70, 90], [75, 95], [80, 100]];
 var NP = []; (function(){ for (var n = 101; n < 400; n += 2){ var f = fac(n); if (f.length === 2 && f[0] >= 7) NP.push(n); } })();
 function exPrem(){
   var V = freshK(function(){ return {rg: pick(RG), q: pick(NP)}; }, function(o){ return ['pr:' + o.rg[0] + '-' + o.rg[1], 'pq:' + o.q]; });
   var lo = V.rg[0], hi = V.rg[1], P = PR.filter(function(p){ return p > lo && p < hi; }), q = V.q, f = fac(q);
   var box = el('div', 'items'), i1 = el('div', 'item');
-  i1.appendChild(el('div', 'q', 'a) Écris tous les nombres premiers compris entre √' + nb(lo * lo) + ' et √' + nb(hi * hi) + '.'));
-  var fr = line(i1, 'Racines :', 'ex. √49 = 7 et √81 = 9'), fl = line(i1, 'Nombres premiers :', 'ex. 11 ; 13 ; …'); box.appendChild(i1);
+  var k1 = rnd(4, 9), k2 = rnd(6, 25);
+  i1.appendChild(el('div', 'q', 'a) On pose A = ' + (lo - k1) + ' ' + MINUS + ' (' + MINUS + k1 + ') et B = ' + MINUS + k2 + ' + ' + (hi + k2) + '. Écris tous les nombres premiers compris entre A et B.'));
+  var fr = line(i1, 'A et B :', 'ex. A = 50 et B = 70'), fl = line(i1, 'Nombres premiers :', 'ex. 11 ; 13 ; …'); box.appendChild(i1);
   var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', 'b) Le nombre ' + q + ' est-il un nombre premier ?'));
   var l2 = el('div', 'ln'), s2 = sel(['oui, il est premier', 'non, il n’est pas premier'], 'réponse'); l2.appendChild(el('span', 'lab', 'Réponse :')); l2.appendChild(s2); i2.appendChild(l2);
   var fp = line(i2, 'Justification :', 'ex. 91 = 7 × 13'); box.appendChild(i2);
-  return {box: box, max: 3, fill: function(){ fr.value = '√' + lo * lo + ' = ' + lo + ' et √' + hi * hi + ' = ' + hi; fl.value = P.join(' ; '); s2.value = 'non, il n’est pas premier'; fp.value = q + ' = ' + f[0] + ' × ' + f[1]; }, check: function(){
+  return {box: box, max: 3, fill: function(){ fr.value = 'A = ' + lo + ' et B = ' + hi; fl.value = P.join(' ; '); s2.value = 'non, il n’est pas premier'; fp.value = q + ' = ' + f[0] + ' × ' + f[1]; }, check: function(){
     var R = ints(fr.value), orr = R.indexOf(lo) > -1 && R.indexOf(hi) > -1;
     var L = ints(fl.value), miss = P.filter(function(p){ return L.indexOf(p) < 0; }), extra = L.filter(function(p){ return P.indexOf(p) < 0; }), ol = !miss.length && !extra.length;
     lock([fr, fl]); mark(fr, orr); mark(fl, ol ? true : miss.length + extra.length === 1 ? 'mid' : false);
     var g1 = (orr ? .25 : 0) + (ol ? .75 : miss.length + extra.length === 1 ? .25 : 0); itemState(i1, g1, 1);
-    corr(i1, g1, 1, {why: [].concat(orr ? [] : ['√' + lo * lo + ' = ' + lo + ' car ' + lo + ' × ' + lo + ' = ' + lo * lo + ' ; √' + hi * hi + ' = ' + hi + '.']).concat(miss.length ? ['Il manque : ' + miss.join(' ; ') + '.'] : []).concat(extra.length ? ['Pas premiers (ou hors de l’intervalle) : ' + extra.map(function(x){ var g = fac(x); return g.length > 1 ? x + ' = ' + g.join(' × ') : String(x); }).join(' ; ') + '.'] : []),
-      sol: ['√' + nb(lo * lo) + ' = ' + lo + ' et √' + nb(hi * hi) + ' = ' + hi, 'Nombres premiers entre ' + lo + ' et ' + hi + ' : ' + P.join(' ; ')], tip: 'je connais les 25 nombres premiers inférieurs à 100.'});
+    corr(i1, g1, 1, {why: [].concat(orr ? [] : ['A = ' + (lo - k1) + ' + ' + k1 + ' = ' + lo + ' (soustraire un négatif, c’est ajouter son opposé) ; B = ' + (hi + k2) + ' ' + MINUS + ' ' + k2 + ' = ' + hi + '.']).concat(miss.length ? ['Il manque : ' + miss.join(' ; ') + '.'] : []).concat(extra.length ? ['Pas premiers (ou hors de l’intervalle) : ' + extra.map(function(x){ var g = fac(x); return g.length > 1 ? x + ' = ' + g.join(' × ') : String(x); }).join(' ; ') + '.'] : []),
+      sol: ['A = ' + (lo - k1) + ' + ' + k1 + ' = ' + lo + ' et B = ' + hi, 'Nombres premiers entre ' + lo + ' et ' + hi + ' : ' + P.join(' ; ')], tip: 'je connais les 25 nombres premiers inférieurs à 100.'});
     var o2 = s2.value === 'non, il n’est pas premier', F = factors(fp.value), op = !!F && F.length === 2 && mul(F) === q && F.every(function(x){ return x > 1 && x < q; });
     lock([s2, fp]); mark(s2, o2); mark(fp, op);
     var g2 = (o2 ? .5 : 0) + (op ? 1.5 : 0); itemState(i2, g2, 2);
@@ -537,8 +536,8 @@ function exVar(only){
 var EX = [
   {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Nombre premier, ou multiple, diviseur et divisible.', max: 1.5, make: function(){ return exCours(); }},
   {id: 'vf', n: 'Exercice 2', t: 'Vrai ou faux ?', ic: '✅', d: 'Critères de divisibilité par 4, 9 et 6, avec un produit de relatifs.', max: 3, make: function(){ return exVF(); }},
-  {id: 'rang', n: 'Exercice 3', t: 'Ranger en rangées', ic: '🧱', d: 'Tous les diviseurs d’un nombre, et disposition en carré.', max: 3.5, make: exRang},
-  {id: 'prem', n: 'Exercice 4', t: 'Nombres premiers', ic: '🔍', d: 'Nombres premiers entre deux racines carrées ; un nombre est-il premier ?', max: 3, make: exPrem},
+  {id: 'rang', n: 'Exercice 3', t: 'Ranger en rangées', ic: '🧱', d: 'Tous les diviseurs d’un nombre, puis les rangées qui respectent une condition.', max: 3.5, make: exRang},
+  {id: 'prem', n: 'Exercice 4', t: 'Nombres premiers', ic: '🔍', d: 'Nombres premiers entre deux bornes à calculer ; un nombre est-il premier ?', max: 3, make: exPrem},
   {id: 'dec', n: 'Exercice 5', t: 'Décomposer', ic: '🪨', d: 'Décomposer un nombre ; lire une décomposition sans calculer.', max: 4, make: function(){ return exDec(4); }},
   {id: 'code', n: 'Exercice 6', t: 'Problème : le code secret', ic: '🔐', d: 'Indices de divisibilité et décompositions pour trouver un code.', max: 5, make: function(){ return exCode(); }},
   {id: 'bonus', n: 'Bonus', t: 'Pour aller plus loin', ic: '⭐', d: 'Un multiple, puis un défi.', max: 1.5, make: exBonus},
@@ -592,8 +591,8 @@ function exPanel(x, inst){
   h.appendChild(el('h2', null, x.ic + ' ' + x.n + ' · ' + x.t)); var sc = el('span', 'pts', pts(x.max) + ' pt' + (x.max > 1 ? 's' : '')); h.appendChild(sc);
   p.appendChild(h);
   var c = {cours: 'Le jour J, tu rédiges toi-même : définition et justifications complètes.', vf: 'Pour chaque affirmation : le calcul ou la justification (0,5 point) et la réponse (0,5 point).',
-    rang: 'Écris la liste complète, en séparant les nombres par « ; ».', prem: 'Les racines carrées et la liste des nombres premiers ; pour un nombre non premier, écris-le comme un produit (ex. 91 = 7 × 13).',
-    dec: 'Écris la décomposition avec × (ex. 60 = 2 × 2 × 3 × 5). Sans calculatrice !', code: 'Sur ta copie, tu expliques ta démarche avec des phrases.',
+    rang: 'Écris la liste complète, en séparant les nombres par « ; ».', prem: 'Les bornes A et B, puis la liste des nombres premiers ; pour un nombre non premier, écris-le comme un produit (ex. 91 = 7 × 13).',
+    dec: 'Écris la décomposition avec × (ex. 60 = 2 × 2 × 3 × 5).', code: 'Sur ta copie, tu expliques ta démarche avec des phrases.',
     bonus: 'Ces points s’ajoutent à la note (sans dépasser 20).', var: x.counted ? 'Des questions posées autrement, pour vérifier que tu as compris (1 point chacune).' : 'Ces questions ne sont pas comptées dans la note sur 20 : elles servent à vérifier que tu as compris, au-delà des exercices types.'}[x.id];
   if (c) p.appendChild(el('p', 'consigne', c));
   p.appendChild(inst.box); if (inst.note) p.appendChild(el('p', 'consigne', inst.note));
@@ -630,7 +629,7 @@ function blanc(mode){
   var essai = parseInt(store(key + 'essais') || '0', 10) + 1;
   var bar = el('div', 'timerbar'), tm = el('span', 'timer', 'Sujet n° ' + essai), bend = el('button', 'btn main', 'Rendre ma copie'); bend.type = 'button';
   bar.appendChild(tm); bar.appendChild(bend); main.appendChild(bar);
-  main.appendChild(el('p', 'consigne', 'Calculatrice interdite. Prends ton temps : il n’y a pas de limite. Rédige comme sur ta copie, puis touche « Rendre ma copie ».'));
+  main.appendChild(el('p', 'consigne', 'Calculatrice autorisée. Prends ton temps : il n’y a pas de limite. Rédige comme sur ta copie, puis touche « Rendre ma copie ».'));
   var parts = list.map(function(x){ var inst = x.make(), P = exPanel(x, inst); main.appendChild(P.p); return {x: x, inst: inst, P: P}; });
   if (/[?&]test\b/.test(location.search)) window.__parts = parts;   // tests automatiques (copie parfaite)
   var done = false, t0 = Date.now();
