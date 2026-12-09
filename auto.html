@@ -181,6 +181,11 @@ svg.fig.wide{max-width:560px} svg.fig.small{max-width:300px}
 .eq .q{font-size:clamp(18px,4.4vw,21px);margin-bottom:12px}
 .eq.ok{border-left:6px solid var(--ok)} .eq.ko{border-left:6px solid var(--ko)}
 .res{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.eq .q svg{max-width:100%;height:auto;display:block;margin:6px 0}
+.eq .q table{border-collapse:collapse;margin:6px 0;max-width:100%}
+.eq .q td,.eq .q th{border:1px solid var(--line);padding:3px 8px;text-align:center}
+.eq .q .tw{overflow-x:auto;max-width:100%}
+.evhist{margin:8px 0 0}
 .big{font:700 54px/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent)}
 .mine{font-size:15px;color:var(--muted);margin-top:8px}
 .mine b{color:var(--ink)}
@@ -266,6 +271,8 @@ header.wrap .sitetabs{margin:0 0 18px}
 var A = window.AUTO, main = document.getElementById('main'), picker = document.getElementById('picker'), proj = document.getElementById('proj');
 var D = {classes:{'4e':['4e3','4e4','4e5'], '3e':['3eB','3eD','3eE']}, niveaux:{}};
 var EXAM_N = 12, EXAM_MIN = 20;
+// évaluation blanche d'une évaluation d'automatismes déclarée : auto.html?eval=3e-A01 (fichier exos/auto/3e-A01.json écrit par sync.py)
+var EVAL_ID = ((/[?&]eval=([0-9a-z]+-[A-Za-z0-9]+)/i.exec(location.search) || [])[1]) || '', EV = null;
 
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function html(tag, cls, h){ var e = el(tag, cls); e.innerHTML = h; return e; }
@@ -387,7 +394,7 @@ function answerBox(q, onEnter){
   }
   if (q.suf) row.appendChild(html('span','lab', q.suf));
   // petit clavier pour les symboles difficiles à taper sur téléphone
-  var keys = a.k === 'expr' ? (a.pi ? ['π', '²', '(', ')', '×', ','] : [q.kb || 'x', '²', '(', ')', '−', '×', ',']) : a.k === 'pyeq' ? ['²', '=', '+'] : a.k === 'num' ? ['−', ','] : a.k === 'sci' || a.k === 'pow' ? ['−', ','] : [];
+  var keys = a.k === 'expr' ? (a.pi ? ['π', '²', '(', ')', '×', ','] : [q.kb || 'x', '²', '(', ')', '−', '×', ',']) : a.k === 'pyeq' ? ['²', '=', '+'] : a.k === 'num' || a.k === 'nums' ? ['−', ','] : a.k === 'sci' || a.k === 'pow' ? ['−', ','] : [];
   if (keys.length){
     var kb = el('div','keys'), last = inputs[0];
     inputs.forEach(function(i){ i.addEventListener('focus', function(){ last = i; }); });
@@ -440,19 +447,22 @@ function stopAll(){ timers.forEach(clearInterval); timers = []; }
 var counted = null;
 function render(){
   stopAll();
-  if (window.stat && cls && counted !== cls + view){ counted = cls + view; stat('/automatismes/' + cls + (view === 'train' ? '' : '/' + view), 'Automatismes ' + cls + (view === 'exam' ? ' · épreuve blanche' : view === 'classe' ? ' · mode classe' : '')); }
+  if (window.stat && view === 'eval' && EVAL_ID && counted !== 'eval' + EVAL_ID){ counted = 'eval' + EVAL_ID; stat('/automatismes/eval/' + EVAL_ID, 'Automatismes · évaluation blanche ' + EVAL_ID); }
+  else if (window.stat && cls && view !== 'eval' && counted !== cls + view){ counted = cls + view; stat('/automatismes/' + cls + (view === 'train' ? '' : '/' + view), 'Automatismes ' + cls + (view === 'exam' ? ' · épreuve blanche' : view === 'classe' ? ' · mode classe' : '')); }
   [].forEach.call(picker.querySelectorAll('.pill'), function(b){ b.setAttribute('aria-pressed', b.dataset.c === cls); });
   document.getElementById('ttl').textContent = levelOf(cls) === '3e' ? 'Automatismes DNB' : 'Automatismes';
   main.innerHTML = '';
-  if (!cls){ main.appendChild(el('div','empty','Choisis une classe ci-dessus.')); return; }
+  if (!cls && view !== 'eval'){ main.appendChild(el('div','empty','Choisis une classe ci-dessus.')); return; }
   var tabs = el('div','tabs'); tabs.setAttribute('role','group'); tabs.setAttribute('aria-label','Modes');
   var tl = [['train','S’entraîner'],['exam','Épreuve blanche']]; if (prof) tl.push(['classe','Mode classe']);
+  if (EVAL_ID) tl.unshift(['eval','Évaluation ' + EVAL_ID.split('-').slice(1).join('-')]);
+  if (!cls) tl = tl.filter(function(t){ return t[0] === 'eval'; });
   tl.forEach(function(t){
     var b = el('button', null, t[1]); b.setAttribute('aria-pressed', view === t[0]);
     b.onclick = function(){ view = t[0]; render(); }; tabs.appendChild(b);
   });
   main.appendChild(tabs);
-  if (view === 'exam') examIntro(); else if (view === 'classe') classeSetup(); else home();
+  if (view === 'eval') evalIntro(); else if (view === 'exam') examIntro(); else if (view === 'classe') classeSetup(); else home();
   window.scrollTo(0, 0);
 }
 function seenToggle(after){
@@ -658,6 +668,101 @@ function examResult(qs, raws, timeUp){
   window.scrollTo(0, 0);
 }
 
+/* ---------- Évaluation blanche d'une évaluation d'automatismes déclarée ---------- */
+// liste de nombres dans n'importe quel ordre (antécédents…) : « −1 et 3 », « 3 ; -1 »
+function parseNums(raw){
+  var parts = String(raw == null ? '' : raw).replace(/\bet\b/gi, ';').split(/[;\/]|\s{2,}/).map(function(x){ return x.trim(); }).filter(Boolean);
+  if (parts.length === 1 && /\s/.test(parts[0])) parts = parts[0].split(/\s+/);
+  var out = []; for (var i = 0; i < parts.length; i++){ var p = A.parseNumber(parts[i]); if (!p) return null; out.push(p.q); }
+  return out;
+}
+function chk(ans, raw){
+  if (ans.k !== 'nums') return A.check(ans, raw);
+  if (!String(raw == null ? '' : raw).trim()) return {invalid: true, msg: 'Écris ta réponse.'};
+  var got = parseNums(raw); if (!got) return {invalid: true, msg: 'Je n’arrive pas à lire ta réponse. Exemple : −1 et 3'};
+  var same = function(a, b){ return a.n * b.d === b.n * a.d; };
+  var want = ans.v, hit = want.filter(function(w){ return got.some(function(g){ return same(g, w); }); }).length;
+  var extra = got.filter(function(g){ return !want.some(function(w){ return same(g, w); }); }).length;
+  if (hit === want.length && !extra) return {ok: true};
+  if (!extra && hit) return {ok: false, msg: 'Il manque ' + (want.length - hit > 1 ? 'des nombres' : 'un nombre') + ' : il y a ' + want.length + ' réponses.'};
+  if (hit) return {ok: false, msg: 'Une partie de ta réponse est juste, mais pas tout.'};
+  return {ok: false};
+}
+function evalStore(v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('auto:eval:' + EVAL_ID) || '{}') || {}; localStorage.setItem('auto:eval:' + EVAL_ID, JSON.stringify(v)); } catch(e){ return {}; } }
+function evalMake(slot){
+  var q;
+  if (slot.gen){ var g = genById(slot.gen); if (!g) return null; q = g.gen({lv: EV.lv || lv(), has: function(){ return true; }}); q.gid = g.id; q.titre = slot.t || g.titre; }
+  else if (slot.v && slot.v.length){ var v = slot.v[Math.floor(Math.random() * slot.v.length)]; q = {html: v.html, ans: v.ans, corr: v.corr || '', meth: v.meth || '', pre: v.pre, suf: v.suf, titre: slot.t || ''}; }
+  return q || null;
+}
+function evalIntro(){
+  var c = el('section','card');
+  c.appendChild(el('p','kicker','Évaluation blanche · ' + (EV && EV.titre || 'Automatismes ' + EVAL_ID.split('-').slice(1).join('-'))));
+  if (!EV){ c.appendChild(el('p', null, 'Cette évaluation blanche n’est pas encore disponible.')); main.appendChild(c); return; }
+  var n = EV.q.length, mn = EV.min || 10;
+  c.appendChild(el('h2', null, n + ' questions · ' + mn + ' minutes'));
+  c.appendChild(html('p', null, 'Comme le jour J : sans calculatrice, réponses courtes. Un nouveau sujet à chaque essai.'));
+  var h = evalStore(); if (h.last && h.last.length) c.appendChild(html('p','muted small evhist', 'Meilleure note : <b>' + String(h.best).replace('.', ',') + ' / ' + n + '</b> · dernières : ' + h.last.map(function(x){ return String(x).replace('.', ','); }).join(' ; ')));
+  var go = el('button','btn primary','Commencer l’évaluation'); go.onclick = evalRun; c.appendChild(go);
+  main.appendChild(c);
+}
+function evalRun(){
+  stopAll(); main.innerHTML = '';
+  var qs = EV.q.map(evalMake).filter(Boolean), boxes = [], end = Date.now() + (EV.min || 10) * 60000, over = false;
+  window.__autoEval = qs;   // pour les tests automatiques
+  var bar = el('div','exambar'), br = el('div','row'), tm = el('span','timer'), give = el('button','btn primary','Rendre ma copie');
+  br.appendChild(tm); br.appendChild(give); bar.appendChild(br); main.appendChild(bar);
+  var grid = el('div','eqgrid'); main.appendChild(grid);
+  qs.forEach(function(q, i){
+    var c = el('section','eq'); c.appendChild(el('p','qnum','Question ' + (i + 1)));
+    c.appendChild(html('div','q', q.html));
+    var ab = answerBox(q, function(){ var nx = boxes[i + 1]; if (nx) nx.el.querySelector('input,button') && nx.el.querySelector('input,button').focus(); });
+    c.appendChild(ab.el); boxes.push(ab); grid.appendChild(c);
+  });
+  function tick(){
+    var s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    tm.textContent = '⏱ ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+    tm.classList.toggle('low', s <= 60);
+    if (s === 0 && !over) submit(true);
+  }
+  function submit(timeUp){
+    if (over) return;
+    if (!timeUp){
+      var blanks = boxes.filter(function(b){ var v = b.get(); return Array.isArray(v) ? !v[0] && !v[1] : !v; }).length;
+      if (blanks && !confirm(blanks + ' question' + (blanks > 1 ? 's sont restées' : ' est restée') + ' sans réponse. Rendre quand même ta copie ?')) return;
+    }
+    over = true; stopAll(); evalResult(qs, boxes.map(function(b){ return b.get(); }), timeUp);
+  }
+  give.onclick = function(){ submit(false); };
+  tick(); timers.push(setInterval(tick, 500));
+}
+function evalResult(qs, raws, timeUp){
+  main.innerHTML = '';
+  var res = qs.map(function(q, i){ var r; try { r = chk(q.ans, raws[i]); } catch(e){ r = {ok: false}; } if (r.invalid) r = {ok:false, msg:r.msg === 'Écris ta réponse.' || r.msg === 'Complète les deux cases.' || r.msg === 'Choisis un symbole.' ? '' : 'Réponse illisible.'}; return r; });
+  var good = res.filter(function(r){ return r.ok; }).length, n = qs.length;
+  var h = evalStore(); h.last = (h.last || []).concat([good]).slice(-5); h.best = Math.max(h.best || 0, good); evalStore(h);
+  var head = el('section','card');
+  head.appendChild(el('p','kicker', timeUp ? 'Temps écoulé, copie ramassée' : 'Copie rendue'));
+  var rr = el('div','res'); rr.appendChild(el('span','big', good + ' / ' + n));
+  rr.appendChild(el('span','muted', good + ' bonne' + (good > 1 ? 's' : '') + ' réponse' + (good > 1 ? 's' : '') + ' sur ' + n + ' (1 point par question)'));
+  head.appendChild(rr);
+  var acts = el('div','actions'), again = el('button','btn primary','Nouvelle évaluation blanche'), home2 = el('a','btn','Retour au site');
+  home2.href = 'index.html' + location.hash; again.onclick = evalRun;
+  acts.appendChild(again); acts.appendChild(home2); head.appendChild(acts);
+  main.appendChild(head);
+  var grid = el('div','eqgrid'); main.appendChild(grid);
+  qs.forEach(function(q, i){
+    var r = res[i], c = el('section','eq ' + (r.ok ? 'ok' : 'ko'));
+    c.appendChild(html('p','qnum','Question ' + (i + 1) + (q.titre ? ' · ' + q.titre : '')));
+    c.appendChild(html('div','q', q.html));
+    c.appendChild(html('p','mine', 'Ta réponse : <b>' + shown(q, raws[i]) + '</b> ' + (r.ok ? '<span style="color:var(--ok)">✓</span>' : '<span style="color:var(--ko)">✗</span>')));
+    var fb = feedback(q, r); fb.firstChild.remove(); if (!q.meth){ var m = fb.querySelector('.meth'); if (m) m.remove(); }
+    if (r.ok && q.corr) fb.insertBefore(html('p','corr','Réponse : ' + q.corr), fb.firstChild);
+    c.appendChild(fb); grid.appendChild(c);
+  });
+  window.scrollTo(0, 0);
+}
+
 /* ---------- Mode classe (projection) ---------- */
 var CL = {n: +(store('auto:cl:n') || 6), t: +(store('auto:cl:t2') || 0), c: store('auto:cl:c') || 'end', sel: null};
 function classeSetup(){
@@ -843,12 +948,17 @@ function start(){
   cls = locked || find(store('classe'));
   if (locked) document.title = 'Automatismes ' + locked + ' – M. Pluchet';
   if (wantClasse && prof && cls) view = 'classe';
+  if (EVAL_ID) view = 'eval';
   buildPicker(); if (cls) computeTags(); render();
 }
 fetch('data.json?t=' + Date.now(), {cache:'no-store'})
   .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(d){ D = d; }).catch(function(){})
   .then(checkProf)
+  .then(function(){ if (!EVAL_ID) return;
+    return fetch('exos/auto/' + EVAL_ID + '.json', {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ if (j && Array.isArray(j.q) && j.q.length) EV = j; }).catch(function(){}); })
   .then(start);
 })();
 </script>

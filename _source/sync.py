@@ -33,6 +33,9 @@ copié en docs/dm/<niveau>/<f>.pdf.
 publiées comme ci-dessus (évaluation déclarée reliée à E01) ; affichées après la dernière notion évaluée.
 Leur fiche de révision (ELEVE, « Fiche de révision ») est publiée dès que l'évaluation est déclarée avec une date pour la classe
 (carte « Évaluation à venir », champ rev de planned), puis reste avec les sujets une fois l'évaluation faite.
+Évaluations d'automatismes (doc = "A01"…, collection « automatismes » : document "<niveau>-A01" écrit par la tâche de génération) :
+champ auto de planned ; si le document a un champ « blanche », il est recopié dans exos/auto/<niveau>-A01.json et l'évaluation
+blanche s'ouvre avec auto.html?eval=<niveau>-A01 (fichier retiré quand l'évaluation n'est plus à venir).
 """
 import json, os, re, sys, glob, shutil, base64, hmac, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -416,6 +419,34 @@ def blanc_of(x):
     return (x.get("u") if isinstance(x, dict) else x) or ""
 
 
+def auto_blanche(dbdir, lv, doc):
+    """Évaluation blanche d'une évaluation d'automatismes (champ « blanche » du document automatismes/<niveau>-<doc>), ou None."""
+    try:
+        b = json.load(open(os.path.join(dbdir, "automatismes", f"{lv}-{doc}.json"), encoding="utf-8")).get("blanche")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return b if isinstance(b, dict) and b.get("q") else None
+
+
+def write_auto(data, dbdir, repo):
+    """exos/auto/<niveau>-<doc>.json pour chaque évaluation d'automatismes à venir qui a une évaluation blanche ; retire les autres."""
+    d = os.path.join(repo, "exos", "auto")
+    keep = set()
+    for p in data.get("planned", []):
+        if p.get("auto") and p.get("blanc"):
+            b = auto_blanche(dbdir, p["lv"], p["doc"])
+            if b:
+                os.makedirs(d, exist_ok=True)
+                name = f"{p['lv']}-{p['doc']}.json"
+                json.dump(b, open(os.path.join(d, name), "w", encoding="utf-8"), ensure_ascii=False)
+                keep.add(name)
+    n = 0
+    for f in glob.glob(os.path.join(d, "*.json")):
+        if os.path.basename(f) not in keep:
+            os.remove(f); n += 1
+    return len(keep), n
+
+
 def planned_evals(dbdir, levels, classes, inter):
     """Évaluations déclarées dans la page enseignant (collection « evaluations ») : date par classe, notions, évaluation blanche.
     Chaque élève voit l'évaluation à venir de sa classe jusqu'au jour J inclus (le site compare la date au jour courant) ;
@@ -434,6 +465,10 @@ def planned_evals(dbdir, levels, classes, inter):
         titles = {n["n"]: n["t"] for s in levels[lv]["seqs"] for n in s["notions"]}
         ns = [{"num": n, "titre": titles.get(n, "")} for n in p.get("ns") or []]
         doc = p.get("doc") or ""
+        if re.fullmatch(r"A\d+", doc) or p.get("type") == "auto":   # évaluation d'automatismes (doc vide tant que les sujets ne sont pas générés)
+            out.append({"id": os.path.basename(f)[:-5], "lv": lv, "nom": p.get("nom") or f"Automatismes {doc}".strip(), "doc": doc, "ns": [], "dates": dates,
+                        "commune": False, "auto": True, "blanc": f"auto.html?eval={lv}-{doc}" if doc and auto_blanche(dbdir, lv, doc) else "", "parNotion": []})
+            continue
         out.append({"id": os.path.basename(f)[:-5], "lv": lv, "nom": p.get("nom") or "", "doc": doc, "ns": ns, "dates": dates,
                     "commune": doc.startswith("E") or len(ns) > 1, "blanc": blanc_of(blancs.get(lv, {}).get(doc)),
                     "parNotion": (blancs.get(lv, {}).get(doc) or {}).get("notions", []) if isinstance(blancs.get(lv, {}).get(doc), dict) else []})
@@ -626,7 +661,7 @@ def main():
         return
     if sys.argv[1] == "collections":
         levels = js_const(open(sys.argv[2], encoding="utf-8").read(), "LEVELS")
-        print(json.dumps([c for lv in level_list(levels) for c in (suivi_of(lv), evals_of(lv))] + ["config", "evaluations", "dm"]))
+        print(json.dumps([c for lv in level_list(levels) for c in (suivi_of(lv), evals_of(lv))] + ["config", "evaluations", "dm", "automatismes"]))
         return
     mode, page, dbdir, repo = sys.argv[1:5]
     # version enseignant (adresse #prof/<clé>) : calculée d'abord, la version élèves (publique) ensuite
@@ -758,6 +793,10 @@ def main():
             continue  # PDF du lexique : publiés à la main (onglet Lexique), hors synchro
         if os.path.relpath(f, repo).replace(os.sep, "/") not in wanted and os.path.relpath(f, repo).replace(os.sep, "/") not in dm_keep:
             os.remove(f); removed += 1
+    na, ra = write_auto(data, dbdir, repo)
+    removed += ra
+    if na:
+        print(f"{na} évaluation(s) blanche(s) d'automatismes en ligne")
     json.dump(data, open(os.path.join(repo, "data.json"), "w", encoding="utf-8"), ensure_ascii=False)
     # data.js : gardé pour les navigateurs qui ont encore l'ancienne page en cache
     open(os.path.join(repo, "data.js"), "w", encoding="utf-8").write(
