@@ -1,6 +1,7 @@
 name: Statistiques GoatCounter
 # Copie chiffrée des statistiques (outils/tableau.bin), lue par outils/stats.html sans appeler goatcounter.com
 # depuis le navigateur (bloqué par uBlock sur les PC du collège). Toutes les 3 heures de 6 h à 21 h environ.
+# Lancé surtout par la planification de la forge (job stats-reveil de .gitlab-ci.yml) ; le cron ci-dessous sert de secours.
 on:
   schedule:
     - cron: '17 5,8,11,14,17,20 * * *'
