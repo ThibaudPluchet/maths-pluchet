@@ -5,7 +5,9 @@
   var PROF_HASH = '5a7300999345ce2278c87b182fb492e326f26abe7aae5be0d23e14ddfda3aab7', q = [], ready = false, off = false;
   function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-  window.stat = function(path, title, event){ if (off) return; if (ready && window.goatcounter && goatcounter.count) send(path, title, event); else q.push([path, title, event]); };
+  // exercices en ligne ouverts depuis la page d'une classe (exos/…?c=4e3) : la classe est ajoutée au chemin (/exos/4e3/…)
+  var CLS = (location.search.match(/[?&]c=(\d+e[A-Za-z0-9]+)(&|$)/) || [])[1] || '';
+  window.stat = function(path, title, event){ if (off) return; if (CLS && /^\/exos\//.test(path) && !event) path = '/exos/' + CLS + path.slice(5); if (ready && window.goatcounter && goatcounter.count) send(path, title, event); else q.push([path, title, event]); };
   function send(path, title, event){ try { goatcounter.count({path: path, title: title || path, event: !!event}); } catch(e){} }
   function load(){
     var s = document.createElement('script');

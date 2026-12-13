@@ -454,11 +454,13 @@ function start(D){
   function isNew(it){ return !firstVisit && !seen[it.href]; }
   function saveSeen(all){ var s = {}; all.forEach(function(it){ s[it.href] = 1; }); store('vu:' + current, JSON.stringify(s)); }
 
+  // pages d'exercices en ligne (exos/…) : on leur transmet la classe (?c=4e3) pour que les statistiques sachent qui s'entraîne
+  function withCls(h){ if (!/^exos\//.test(h) || !/^\d+e[A-Za-z0-9]+$/.test(current || '') || /[?&]c=/.test(h)) return h; var i = h.indexOf('#'), b = i < 0 ? h : h.slice(0, i), f = i < 0 ? '' : h.slice(i); return b + (b.indexOf('?') < 0 ? '?' : '&') + 'c=' + encodeURIComponent(current) + f; }
   function link(it){
     var a = el('a','doc'); a.target = '_blank'; a.rel = 'noopener';
     // PDF : ouverts dans la visionneuse du site (certains navigateurs du collège n'affichent pas les PDF)
     if (it.enc) a.href = 'voir.html?e=' + encodeURIComponent(it.enc) + '&t=' + encodeURIComponent(it.label) + '#k=' + KEY;
-    else a.href = /\.pdf$/i.test(it.href) ? 'voir.html?v=3&f=' + encodeURIComponent(it.href) + '&t=' + encodeURIComponent(it.label) : it.href;
+    else a.href = /\.pdf$/i.test(it.href) ? 'voir.html?v=3&f=' + encodeURIComponent(it.href) + '&t=' + encodeURIComponent(it.label) : withCls(it.href);
     a.appendChild(el('span','ic', ICON[it.type] || '•'));
     a.appendChild(el('span','t', shortLabel(it.label)));
     if (isNew(it)) a.appendChild(el('span','badge','Nouveau'));
@@ -750,7 +752,7 @@ function start(D){
     if (e.auto) box.appendChild(el('p', 'intro', '10 questions sans calculatrice, 10 minutes, sur les notions vues en classe depuis la rentrée.'));
     if (e.ns.length){ var ns = el('div', 'evns' + (e.ns.length > 1 ? ' multi' : '')); e.ns.forEach(function(x){ var sp = el('span'); sp.appendChild(el('b', null, 'N' + x.num)); sp.appendChild(document.createTextNode(x.titre)); ns.appendChild(sp); }); box.appendChild(ns); }
     if (e.blanc){
-      var a = el('a', 'blanc'); a.href = e.blanc + (e.auto ? location.hash : ''); a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'ic', '📝'));
+      var a = el('a', 'blanc'); a.href = e.auto ? e.blanc + location.hash : withCls(e.blanc); a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'ic', '📝'));
       var t = el('span'); t.appendChild(document.createTextNode('Évaluation blanche')); t.appendChild(el('small', null, e.auto ? '10 questions comme le jour J, corrigées et notées sur 10. À refaire autant de fois que tu veux.' : 'Un sujet comme le jour J, corrigé et noté sur 20. À refaire autant de fois que tu veux.')); a.appendChild(t); box.appendChild(a);
       if (e.parNotion && e.parNotion.length && e.ns.length < 2){
         var pn = el('div', 'grp g4 pn'); pn.appendChild(el('h4', null, 'Une évaluation par notion')); var pl = el('div', 'links');

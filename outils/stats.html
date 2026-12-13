@@ -183,7 +183,7 @@ function classify(h){
   if (m && allCls().includes(m[1])) return { cls: m[1], section: 'Page de la classe' };
   const s = p.match(/^\/(automatismes|curiosites|animations)(?:\/([^/]+))?/);
   if (s) return { cls: s[2] && allCls().includes(s[2]) ? s[2] : '', section: { automatismes: 'Automatismes', curiosites: 'Curiosités', animations: 'Animations' }[s[1]] };
-  if (/^\/exos\//.test(p)) return { section: /\/note$/.test(p) ? 'Évaluations blanches rendues' : 'Préparer l’évaluation (en ligne)', lv: (p.match(/\/exos\/(\d)e/) || [])[1] ? p.match(/\/exos\/(\d)e/)[1] + 'e' : '' };
+  if (/^\/exos\//.test(p)) return { cls: allCls().includes(p.split('/')[2]) ? p.split('/')[2] : '', section: /\/note$/.test(p) ? 'Évaluations blanches rendues' : 'Préparer l’évaluation (en ligne)', lv: (p.match(/\/exos\/(\d)e/) || [])[1] ? p.match(/\/exos\/(\d)e/)[1] + 'e' : '' };
   if (/cahier-vacances/.test(p)) return { section: 'Cahier de vacances' };
   if (p === '/') return { section: 'Accueil sans classe' };
   return { section: 'Autres pages' };
@@ -325,7 +325,7 @@ function render(){
   const peakH = one ? hP.map((v, i) => [v + (hD ? hD[i] : 0), i]).sort((x, y) => y[0] - x[0])[0] : null;
   let html = '<section class="kpis">' +
     kpi(fmt(totPages), cls === 'all' ? 'visites de pages' : 'visites de la page ' + cls, delta(totPages, prevPages)) +
-    (cls === 'all' ? kpi(fmt(totDocs), 'documents ouverts', delta(totDocs, prevDocs)) : kpi(fmt(sum(H.filter(h => h.c.cls === cls && h.c.section !== 'Page de la classe'), h => h.count)), 'visites Automatismes, Curiosités, Animations', '')) +
+    (cls === 'all' ? kpi(fmt(totDocs), 'documents ouverts', delta(totDocs, prevDocs)) : kpi(fmt(sum(H.filter(h => h.c.cls === cls && h.c.section !== 'Page de la classe'), h => h.count)), 'visites Automatismes, Curiosités, Animations, exercices', '')) +
     (one ? kpi(peakH && peakH[0] ? peakH[1] + ' h' : '–', 'heure la plus chargée', peakH && peakH[0] ? '<span class="delta eq">' + fmt(peakH[0]) + ' visites</span>' : '') : kpi(avg.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), 'par jour en moyenne', '')) +
     (cls === 'all' ? kpi(esc(best && best.n ? best.c : '–'), 'classe la plus active', best && best.n ? delta(best.n, best.p) : '') : kpi(fmt(clsRows.findIndex(r => r.c === cls) + 1) + '<small style="font-size:16px"> / ' + clsRows.length + '</small>', 'rang parmi les classes', '')) +
     '</section>';
@@ -339,7 +339,7 @@ function render(){
   const maxC = Math.max(1, ...clsRows.map(r => r.n));
   html += '<section class="card"><h2>Par classe</h2><p class="muted small" style="margin:0 0 8px">Visites de la page de la classe (adresse #classe) et évolution par rapport à la période précédente. Cliquez sur une classe pour filtrer.</p>' +
     clsRows.map(r => '<div class="hrow"><button class="pill" data-cls="' + esc(r.c) + '" style="min-height:36px;padding:4px 10px" aria-pressed="' + (cls === r.c) + '">' + esc(r.c) + '</button><div><div class="track"><div style="width:' + (r.n / maxC * 100) + '%"></div></div>' + spark(r.serie) + '</div><span class="n">' + fmt(r.n) + '</span><span class="d">' + delta(r.n, r.p) + '</span></div>').join('') +
-    '<p class="muted small" style="margin:8px 0 0">Autres pages par classe (Automatismes, Curiosités, Animations) : ' + clsRows.filter(r => r.other).map(r => esc(r.c) + ' ' + fmt(r.other)).join(' · ') + (clsRows.some(r => r.other) ? '' : 'aucune visite') + '.</p></section>';
+    '<p class="muted small" style="margin:8px 0 0">Autres pages par classe (Automatismes, Curiosités, Animations, exercices en ligne) : ' + clsRows.filter(r => r.other).map(r => esc(r.c) + ' ' + fmt(r.other)).join(' · ') + (clsRows.some(r => r.other) ? '' : 'aucune visite') + '.</p></section>';
   // moments
   const maxH = Math.max(1, ...heat.flat());
   html += '<section class="card"><h2>Moments de connexion</h2><p class="muted small" style="margin:0">Chaque case = une heure ; plus elle est foncée, plus il y a de visites. Survolez une case pour le nombre.</p><div class="heat"><span></span>' +
@@ -362,9 +362,11 @@ function render(){
   html += '<div class="grid2">';
   // autres pages
   const secs = {}; pages.filter(h => !h.c.cls || h.c.section !== 'Page de la classe').filter(inCls).forEach(h => { const k = h.c.section; secs[k] = (secs[k] || 0) + h.count; });
-  const exos = pages.filter(h => /^\/exos\//.test(h.path) && (cls === 'all' || h.c.lv === lvOf(cls))).sort((x, y) => y.count - x.count);
+  // une même évaluation peut apparaître pour plusieurs classes (/exos/4e3/…, /exos/4e4/…) : regroupée par titre
+  const exoT = {}; pages.filter(h => /^\/exos\//.test(h.path) && (cls === 'all' || (h.c.cls ? h.c.cls === cls : h.c.lv === lvOf(cls)))).forEach(h => { const k = h.title || h.path; exoT[k] = (exoT[k] || 0) + h.count; });
+  const exos = Object.entries(exoT).sort((x, y) => y[1] - x[1]);
   html += '<section class="card"><h2>Autres rubriques</h2>' + bars(Object.entries(secs).sort((x, y) => y[1] - x[1])) +
-    (exos.length ? '<h2 style="margin-top:16px;font-size:17px">Préparation des évaluations en ligne</h2>' + bars(exos.slice(0, 10).map(h => [h.title || h.path, h.count])) : '') + '</section>';
+    (exos.length ? '<h2 style="margin-top:16px;font-size:17px">Préparation des évaluations en ligne</h2>' + bars(exos.slice(0, 10)) : '') + '</section>';
   // appareils
   html += '<section class="card"><h2>Appareils</h2><p class="muted small" style="margin:0 0 6px">' + (DATA.snap && period === 'custom' ? 'Depuis la rentrée (pas de détail pour des dates choisies) · ' : '') + 'Taille d’écran</p>' + bars(DATA.sizes.map(s => [sizeName(s), s.count]), true) +
     '<p class="muted small" style="margin:14px 0 6px">Système</p>' + bars(DATA.systems.slice(0, 6).map(s => [s.name || 'inconnu', s.count]), true) +
