@@ -122,6 +122,16 @@ select{font:600 15px/1.2 var(--font-b)}
 .f-ca{fill:var(--ca)} .f-cb{fill:var(--cb)} .f-ab{fill:var(--ab)}
 .cote{fill:none;stroke-width:1.5;opacity:.75}
 .msg{font:600 18px var(--font-b);fill:var(--muted)}
+/* symétrie de centre A : triangle de départ en pointillés, trajets des points en arcs de cercle, A centre */
+.ghost{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 6;opacity:.75}
+.ghostf{fill:color-mix(in srgb,var(--accent) 7%,transparent)}
+.trail{fill:none;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;opacity:.9}
+.through{stroke-width:2;stroke-dasharray:10 6;opacity:.75}
+.center{fill:var(--paper);stroke:var(--accent);stroke-width:3}
+.glab{font:700 19px var(--font-d);fill:var(--accent);opacity:.8}
+.tick{stroke-width:2.5;stroke-linecap:round}
+.symcap{font:700 18px var(--font-d);fill:var(--accent)}
+.btn.symb{border-color:var(--accent);color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.seg{transition:none}}
 </style>
 
@@ -154,6 +164,10 @@ select{font:600 15px/1.2 var(--font-b)}
           <button class="btn" type="button" data-k="0.5">Emboîtés</button>
           <button class="btn" type="button" data-k="1.4">M au-delà de B</button>
           <button class="btn" type="button" data-k="-0.6">Papillon (3e)</button>
+        </div>
+        <div class="row">
+          <button class="btn symb" id="sym1" type="button">↻ Symétrie de centre A</button>
+          <span class="hint" id="sym1h">Le triangle AMN fait un demi-tour autour de A : emboîtés ↔ papillon.</span>
         </div>
       </div>
       <div class="ratios" id="ratios1"></div>
@@ -302,11 +316,34 @@ const tri={ab:6,ac:5,ang:55};
 const st1={k:0.5};
 function fitTri(kmin,kmax){const P=triangle(tri.ab,tri.ac,tri.ang);const pts=[P.A,P.B,P.C];
   for(const k of [kmin,kmax]){pts.push(mul(P.B,k),mul(P.C,k));}return fit(pts,640,560,74);}
+// symétrie de centre A = rotation d'un demi-tour autour de A : st1.sym = {k0 : position de départ, th : angle déjà parcouru (0 à π)}
+const rot=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+function symLayer(P,T){
+  const s=st1.sym,S=p=>T.f(p),A=S(P.A),M0=mul(P.B,s.k0),N0=mul(P.C,s.k0),end=s.th>=Math.PI-1e-6;
+  const arc=(p0,cls)=>{const pts=[];for(let i=0;i<=48;i++)pts.push(S(rot(p0,s.th*i/48)));return `<polyline class="trail ${cls}" points="${pts.map(P2).join(' ')}"/>`;};
+  let o=`<polygon class="ghostf" points="${[P.A,M0,N0].map(p=>P2(S(p))).join(' ')}"/><polygon class="ghost" points="${[P.A,M0,N0].map(p=>P2(S(p))).join(' ')}"/>`;
+  o+=arc(M0,'s-ca')+arc(N0,'s-cb');
+  if(end){ // A milieu de [MM'] et de [NN'] : segments passant par A, codés
+    for(const [p0,cls,n] of [[M0,'s-ca',1],[N0,'s-cb',2]]){const a=S(p0),b=S(mul(p0,-1));o+=`<line class="through ${cls}" x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}"/>`;
+      const u=unit(sub(b,a)),nr=[-u[1],u[0]];for(const m of [mul(add(a,A),.5),mul(add(b,A),.5)])for(let j=0;j<n;j++){const c=add(m,mul(u,(j-(n-1)/2)*7));const t1=add(c,mul(nr,8)),t2=add(c,mul(nr,-8));o+=`<line class="tick ${cls}" x1="${r2(t1[0])}" y1="${r2(t1[1])}" x2="${r2(t2[0])}" y2="${r2(t2[1])}"/>`;}}
+  }
+  const G=mul(add(add(P.A,P.B),P.C),1/3);
+  for(const [p0,name] of [[M0,'M'],[N0,'N']]){const q=S(p0),d=unit(sub(q,A)),t=add(q,mul(d,24));o+=`<text class="glab halo" x="${r2(t[0])}" y="${r2(t[1])}" text-anchor="middle" dominant-baseline="central">${name}</text>`;}
+  o+=`<circle class="center" cx="${r2(A[0])}" cy="${r2(A[1])}" r="9"/>`;
+  o+=`<text class="symcap halo" x="320" y="30" text-anchor="middle">${end?'Symétrie de centre A : A est le milieu de [MM′] et de [NN′]':'Demi-tour autour de A : '+Math.round(s.th*180/Math.PI)+'°'}</text>`;
+  return o;
+}
 function render1(){
   let k=st1.k;if(Math.abs(k)<0.08)k=k<0?-0.08:0.08;
   const P=triangle(tri.ab,tri.ac,tri.ang);P.M=mul(P.B,k);P.N=mul(P.C,k);
   const T=fitTri(-1,1.5);
-  $('svg1').innerHTML=figure(P,T,true,{AM:Math.abs(k)*tri.ab,AB:tri.ab,AN:Math.abs(k)*tri.ac,AC:tri.ac,MN:Math.abs(k)*dist(P.B,P.C),BC:dist(P.B,P.C)});
+  const sy=st1.sym,moving=sy&&sy.th<Math.PI-1e-6;
+  if(moving){P.M=rot(mul(P.B,sy.k0),sy.th);P.N=rot(mul(P.C,sy.k0),sy.th);}
+  // pendant et après le demi-tour : pas de mesures (figure lisible), points d'arrivée nommés M′ et N′, A marqué comme centre
+  let fig=figure(P,T,!moving,sy?null:{AM:Math.abs(k)*tri.ab,AB:tri.ab,AN:Math.abs(k)*tri.ac,AC:tri.ac,MN:Math.abs(k)*dist(P.B,P.C),BC:dist(P.B,P.C)});
+  if(sy)fig=fig.replace(/(<text class="vlab[^>]*>)([MN])</g,'$1$2′<');
+  const cA=T.f(P.A);
+  $('svg1').innerHTML=(sy?symLayer(P,T):'')+fig+(sy?`<circle class="center" cx="${r2(cA[0])}" cy="${r2(cA[1])}" r="7"/>`:'');
   const bc=dist(P.B,P.C),a=Math.abs(k);
   const AM=a*tri.ab,AN=a*tri.ac,MN=a*bc;
   $('cfg1').textContent=k<0?'Configuration papillon':(k>1?'M au-delà de B':'Triangles emboîtés');
@@ -318,17 +355,32 @@ function render1(){
     `<div class="ratio c-cb">${frac('AN','AC')}<span class="eqv">=</span><span>${rr(AN,tri.ac)}</span></div>`+
     `<div class="ratio c-ab">${frac('MN','BC')}<span class="eqv">=</span><span>${rr(MN,bc)}</span></div>`;
   const w=(a/1.5*100)+'%';$('bar1a').style.width=w;$('bar1b').style.width=w;$('bar1c').style.width=w;
+  $('sym1').textContent=k<0?'↻ Symétrie de centre A : retour aux triangles emboîtés':'↻ Symétrie de centre A : passer au papillon';
+  if(st1.sym&&st1.sym.th>=Math.PI-1e-6){$('verdict1').innerHTML=`<strong>Symétrie de centre A.</strong> Le triangle AM′N′ est le symétrique du triangle AMN par rapport au point A : A est le milieu de [MM′] et de [NN′]. Les longueurs sont conservées (AM′ = AM, AN′ = AN, M′N′ = MN) et (M′N′) est parallèle à (MN), donc à (BC). On passe ${k<0?'des triangles emboîtés à la configuration papillon':'de la configuration papillon aux triangles emboîtés'} avec les mêmes rapports : ${frac('AM','AB')} = ${frac('AN','AC')} = ${frac('MN','BC')} = ${rv}.`;$('verdict1').className='verdict ok';$('tABv').textContent=fr(tri.ab,1)+' cm';$('tACv').textContent=fr(tri.ac,1)+' cm';$('tAngv').textContent=tri.ang+'°';return;}
   $('verdict1').innerHTML=(k<0
     ?'<strong>Configuration papillon.</strong> M et N sont de l\'autre côté de A, et (MN) reste parallèle à (BC) : '
     :'<strong>(MN) est parallèle à (BC).</strong> Quelle que soit sa position : ')
     +`${frac('AM','AB')} = ${frac('AN','AC')} = ${frac('MN','BC')}. Le triangle AMN est une réduction${a>1?' (ici un agrandissement)':''} du triangle ABC, de coefficient ${rv}.`;
   $('tABv').textContent=fr(tri.ab,1)+' cm';$('tACv').textContent=fr(tri.ac,1)+' cm';$('tAngv').textContent=tri.ang+'°';
 }
-$('k1').addEventListener('input',e=>{st1.k=+e.target.value;render1();});
-document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{st1.k=+b.dataset.k;$('k1').value=st1.k;render1();}));
-$('tAB').addEventListener('input',e=>{tri.ab=+e.target.value;render1();render2();});
-$('tAC').addEventListener('input',e=>{tri.ac=+e.target.value;render1();render2();});
-$('tAng').addEventListener('input',e=>{tri.ang=+e.target.value;render1();render2();});
+let symRaf=0;
+function symStop(){cancelAnimationFrame(symRaf);symRaf=0;st1.sym=null;$('sym1').disabled=false;}
+$('k1').addEventListener('input',e=>{symStop();st1.k=+e.target.value;render1();});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{symStop();st1.k=+b.dataset.k;$('k1').value=st1.k;render1();}));
+// demi-tour animé autour de A, puis la position d'arrivée devient la position de la droite (MN)
+$('sym1').addEventListener('click',()=>{
+  let k0=st1.k;if(Math.abs(k0)<0.08)k0=k0<0?-0.08:0.08;
+  if(st1.sym&&st1.sym.th>=Math.PI-1e-6)k0=st1.k; // nouvel aller à partir de la position atteinte
+  cancelAnimationFrame(symRaf);st1.sym={k0,th:0};$('sym1').disabled=true;
+  const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2200,t0=performance.now();
+  const step=now=>{const u=dur?Math.min(1,(now-t0)/dur):1,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;st1.sym.th=Math.PI*e;
+    if(u>=1){st1.sym.th=Math.PI;st1.k=clamp(-k0,-1,1.5);$('k1').value=st1.k;$('sym1').disabled=false;symRaf=0;render1();return;}
+    render1();symRaf=requestAnimationFrame(step);};
+  symRaf=requestAnimationFrame(step);
+});
+$('tAB').addEventListener('input',e=>{symStop();tri.ab=+e.target.value;render1();render2();});
+$('tAC').addEventListener('input',e=>{symStop();tri.ac=+e.target.value;render1();render2();});
+$('tAng').addEventListener('input',e=>{symStop();tri.ang=+e.target.value;render1();render2();});
 
 /* ---------- 2. Pivot ---------- */
 const st2={kM:0.6,kN:0.4};
