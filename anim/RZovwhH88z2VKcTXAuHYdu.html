@@ -1,0 +1,407 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Transformations animées</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Mise en page : figure en grand à gauche (à projeter), commandes et propriétés à droite ; une colonne sur téléphone */
+:root{
+  --bg:#eef1f6; --paper:#ffffff; --ink:#17202c; --muted:#596476; --line:#d5dbe5; --grid:#e8ecf3;
+  --accent:#2350c2; --accent-ink:#ffffff; --accent-soft:#e3eafb;
+  --fig:#2350c2; --img:#c9334d; --ctr:#0a8587; --vec:#c27400;
+  --ok:#1b7f45; --ok-soft:#e1f3e8;
+  --font-d:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --paper:#171e28; --ink:#e7ecf3; --muted:#9ba7b8; --line:#2c3746; --grid:#1f2935;
+  --accent:#86a6ff; --accent-ink:#0f141b; --accent-soft:#1f2b47;
+  --fig:#86a6ff; --img:#ff6f84; --ctr:#3cc3c5; --vec:#f0ad35;
+  --ok:#5fd18f; --ok-soft:#163323; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --paper:#171e28; --ink:#e7ecf3; --muted:#9ba7b8; --line:#2c3746; --grid:#1f2935;
+  --accent:#86a6ff; --accent-ink:#0f141b; --accent-soft:#1f2b47;
+  --fig:#86a6ff; --img:#ff6f84; --ctr:#3cc3c5; --vec:#f0ad35;
+  --ok:#5fd18f; --ok-soft:#163323; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-b);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+.app{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.brand{display:flex;flex-direction:column;margin-right:auto}
+.eyebrow{margin:0;font:600 12px/1.2 var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font:700 clamp(24px,3vw,32px)/1.15 var(--font-d);text-wrap:balance}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;flex-wrap:wrap}
+.tab{font:600 14px/1 var(--font-d);border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:8px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tab:hover:not([aria-selected="true"]){color:var(--ink);background:var(--accent-soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ghost{font:600 14px/1 var(--font-d);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer}
+.ghost:hover{border-color:var(--accent)}
+.view{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.view{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:80vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel h2{margin:0;font:700 20px/1.25 var(--font-d);text-wrap:balance}
+.panel p{margin:0}
+.hint{color:var(--muted);font-size:15px}
+.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label,.lbl{font:600 14px/1.2 var(--font-d)}
+.val{font:700 18px/1 var(--font-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:600 14px/1 var(--font-d);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 11px;border-radius:9px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.c-fig{color:var(--fig)} .c-img{color:var(--img)} .c-ctr{color:var(--ctr)} .c-vec{color:var(--vec)}
+.eq{border-radius:12px;background:var(--bg);padding:12px 14px;display:flex;flex-direction:column;gap:6px;font:600 17px/1.4 var(--font-d);font-variant-numeric:tabular-nums}
+.eq small{font:600 13px/1.2 var(--font-d);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;font:600 13px/1 var(--font-d);padding:6px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.note{font:400 15px/1.45 var(--font-b);color:var(--muted)}
+.prop{border-radius:12px;padding:12px 14px;font-size:15px;background:var(--ok-soft);box-shadow:inset 4px 0 0 var(--ok);display:flex;flex-direction:column;gap:4px}
+
+/* SVG */
+.gr{stroke:var(--grid);stroke-width:1}
+.fig{fill:color-mix(in srgb,var(--fig) 22%,transparent);stroke:var(--fig);stroke-width:3;stroke-linejoin:round}
+.img{fill:color-mix(in srgb,var(--img) 22%,transparent);stroke:var(--img);stroke-width:3;stroke-linejoin:round}
+.img.ghost{fill:color-mix(in srgb,var(--img) 10%,transparent);stroke-dasharray:6 5;stroke-width:2}
+.ray{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.arcp{fill:none;stroke:var(--ctr);stroke-width:1.8;stroke-dasharray:5 4}
+.arcang{fill:color-mix(in srgb,var(--ctr) 18%,transparent);stroke:var(--ctr);stroke-width:2}
+.vecl{stroke:var(--vec);stroke-width:2;marker-end:url(#arrV)}
+.vecu{stroke:var(--vec);stroke-width:4;marker-end:url(#arrV)}
+.ctr{fill:var(--ctr);stroke:var(--paper);stroke-width:3;cursor:grab}
+.handle{fill:var(--vec);stroke:var(--paper);stroke-width:3;cursor:grab}
+.lab{font:700 15px var(--font-d)}
+.f-fig{fill:var(--fig)} .f-img{fill:var(--img)} .f-ctr{fill:var(--ctr)} .f-vec{fill:var(--vec)} .f-muted{fill:var(--muted)}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.axis{stroke:var(--ctr);stroke-width:3}
+.seg{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4}
+.code{stroke:var(--ink);stroke-width:2;fill:none}
+.tile{fill:color-mix(in srgb,var(--img) 12%,transparent);stroke:var(--img);stroke-width:1.5;stroke-linejoin:round}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app" id="app">
+  <header>
+    <div class="brand">
+      <p class="eyebrow">4e · 3e · Transformations</p>
+      <h1>Transformations animées</h1>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Animations">
+      <button class="tab" role="tab" id="tab-axiale" data-view="axiale" aria-selected="true">Symétrie axiale (6e)</button>
+      <button class="tab" role="tab" id="tab-centrale" data-view="centrale" aria-selected="false">Symétrie centrale (5e)</button>
+      <button class="tab" role="tab" id="tab-translation" data-view="translation" aria-selected="false">Translation (4e)</button>
+      <button class="tab" role="tab" id="tab-rotation" data-view="rotation" aria-selected="false">Rotation (3e)</button>
+      <button class="tab" role="tab" id="tab-homothetie" data-view="homothetie" aria-selected="false">Homothétie (3e)</button>
+    </nav>
+    <button class="ghost" id="fs" type="button">Plein écran</button>
+  </header>
+
+  <!-- SYMÉTRIE AXIALE -->
+  <section class="view" id="v-axiale" role="tabpanel" aria-labelledby="tab-axiale">
+    <div class="stage"><svg id="svg4" viewBox="0 0 640 560" role="img" aria-label="Fanion et son symétrique par rapport à une droite"></svg></div>
+    <div class="panel">
+      <div>
+        <h2>Symétrie axiale : un pliage</h2>
+        <p class="hint">Si on plie la feuille le long de la droite (d), le fanion se superpose à son image. Chaque segment [MM'] est perpendiculaire à (d) et coupé en son milieu par (d). Fais glisser les deux poignées vertes pour déplacer la droite.</p>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="fold4">▶ Plier</button>
+        <button class="btn" type="button" id="vert4">Axe vertical</button>
+        <button class="btn" type="button" id="horiz4">Axe horizontal</button>
+        <button class="btn" type="button" id="diag4">Axe oblique</button>
+      </div>
+      <label class="check"><input type="checkbox" id="seg4" checked> Segments [MM'] et codages</label>
+      <div class="eq" id="eq4"></div>
+      <div class="prop">La symétrie axiale conserve les longueurs, les angles et les aires. La figure et son image sont superposables, mais l'image est « retournée » : le fanion pointe dans l'autre sens.</div>
+    </div>
+  </section>
+
+  <!-- SYMÉTRIE CENTRALE -->
+  <section class="view" id="v-centrale" role="tabpanel" aria-labelledby="tab-centrale" hidden>
+    <div class="stage"><svg id="svg5" viewBox="0 0 640 560" role="img" aria-label="Fanion et son symétrique par rapport à un point O"></svg></div>
+    <div class="panel">
+      <div>
+        <h2>Symétrie centrale : un demi-tour</h2>
+        <p class="hint">Le symétrique de M par rapport à O est le point M' tel que O soit le milieu de [MM']. Cela revient à faire tourner la figure d'un demi-tour (180°) autour de O. Fais glisser O.</p>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="turn5">▶ Faire le demi-tour</button>
+        <label class="check"><input type="checkbox" id="seg5" checked> Segments [MM'] et codages</label>
+      </div>
+      <div class="eq" id="eq5"></div>
+      <div class="prop">La symétrie centrale conserve les longueurs, les angles et les aires. Chaque côté est parallèle à son image. Contrairement à la symétrie axiale, la figure n'est pas retournée : elle a tourné d'un demi-tour.</div>
+    </div>
+  </section>
+
+  <!-- 1. HOMOTHÉTIE -->
+  <section class="view" id="v-homothetie" role="tabpanel" aria-labelledby="tab-homothetie" hidden>
+    <div class="stage"><svg id="svg1" viewBox="0 0 640 560" role="img" aria-label="Fanion et son image par une homothétie de centre O"></svg></div>
+    <div class="panel">
+      <div>
+        <h2>Homothétie de centre O et de rapport k</h2>
+        <p class="hint">Chaque point M a pour image M' sur la droite (OM), avec OM' = |k| × OM. Si k est négatif, M' est de l'autre côté de O. Fais glisser O pour changer le centre.</p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="k1">Rapport k</label><span class="val" id="k1v"></span></div>
+        <input type="range" id="k1" min="-3" max="3" step="0.25" value="2">
+        <div class="row">
+          <button class="btn" type="button" data-k="2">k = 2</button>
+          <button class="btn" type="button" data-k="0.5">k = 0,5</button>
+          <button class="btn" type="button" data-k="-1">k = −1</button>
+          <button class="btn" type="button" data-k="-2">k = −2</button>
+          <button class="btn" type="button" data-k="1">k = 1</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="myst1">Rapport mystère</button>
+        <button class="btn" type="button" id="rev1" hidden>Révéler k</button>
+        <label class="check"><input type="checkbox" id="rays1" checked> Droites issues de O</label>
+      </div>
+      <div class="eq" id="eq1"></div>
+      <div class="prop" id="prop1"></div>
+    </div>
+  </section>
+
+  <!-- 2. ROTATION -->
+  <section class="view" id="v-rotation" role="tabpanel" aria-labelledby="tab-rotation" hidden>
+    <div class="stage"><svg id="svg2" viewBox="0 0 640 560" role="img" aria-label="Fanion et son image par une rotation de centre O"></svg></div>
+    <div class="panel">
+      <div>
+        <h2>Rotation de centre O et d'angle α</h2>
+        <p class="hint">Chaque point tourne autour de O sur un cercle, du même angle α et dans le même sens. Fais glisser O pour changer le centre.</p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="a2">Angle α</label><span class="val" id="a2v"></span></div>
+        <input type="range" id="a2" min="0" max="360" step="5" value="90">
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="turn2">▶ Faire tourner</button>
+        <div class="row" role="group" aria-label="Sens">
+          <button class="btn" type="button" id="dir-anti">↺ Sens inverse des aiguilles</button>
+          <button class="btn" type="button" id="dir-hor">↻ Sens des aiguilles</button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="arcs2" checked> Trajets des sommets</label>
+      <div class="eq" id="eq2"></div>
+      <div class="prop">La rotation conserve les longueurs, les angles, les aires et l'alignement : le fanion et son image sont superposables. Une rotation de 180° est une symétrie centrale.</div>
+    </div>
+  </section>
+
+  <!-- 3. TRANSLATION -->
+  <section class="view" id="v-translation" role="tabpanel" aria-labelledby="tab-translation" hidden>
+    <div class="stage"><svg id="svg3" viewBox="0 0 640 560" role="img" aria-label="Fanion et son image par une translation"></svg></div>
+    <div class="panel">
+      <div>
+        <h2>Translation : glisser sans tourner</h2>
+        <p class="hint">Tous les points glissent de la même façon : même direction, même sens, même longueur que la flèche. Fais glisser l'extrémité de la flèche orange.</p>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="slide3">▶ Faire glisser</button>
+        <button class="btn" type="button" id="frise3">Frise</button>
+        <button class="btn" type="button" id="pav3">Pavage</button>
+        <button class="btn" type="button" id="one3">Une seule image</button>
+      </div>
+      <div class="eq" id="eq3"></div>
+      <div class="prop">La translation conserve les longueurs, les angles et les aires. La figure et son image sont superposables, et gardent la même orientation : contrairement à la rotation, le fanion ne tourne pas.</div>
+    </div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--vec)"/></marker>
+</defs></svg>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=v=>Math.round(v*100)/100;
+function fr(x,d=2){const k=Math.pow(10,d);let v=Math.round(x*k)/k;if(Object.is(v,-0))v=0;return v.toLocaleString('fr-FR',{maximumFractionDigits:d});}
+const U=32,CX=320,CY=280;// repère : 1 unité = 32 px, origine au centre
+const sx=x=>CX+x*U,sy=y=>CY-y*U,ix=p=>(p-CX)/U,iy=p=>(CY-p)/U;
+// fanion asymétrique : on voit tout de suite s'il a tourné ou s'il est retourné
+const FIG=[['A',[1,0]],['B',[1,3]],['C',[2.8,2.4]],['D',[1,1.8]]];
+const P2=p=>r2(sx(p[0]))+','+r2(sy(p[1]));
+function grid(){let o='';for(let x=-10;x<=10;x++)o+=`<line class="gr" x1="${sx(x)}" x2="${sx(x)}" y1="0" y2="560"/>`;for(let y=-9;y<=9;y++)o+=`<line class="gr" x1="0" x2="640" y1="${sy(y)}" y2="${sy(y)}"/>`;return o;}
+function poly(pts,cls){return `<polygon class="${cls}" points="${pts.map(P2).join(' ')}"/>`;}
+function labels(pts,names,cls,c){let o='';pts.forEach((p,i)=>{const d=[p[0]-c[0],p[1]-c[1]],l=Math.hypot(...d)||1;o+=`<text class="lab ${cls} halo" x="${r2(sx(p[0])+d[0]/l*16)}" y="${r2(sy(p[1])-d[1]/l*16)}" text-anchor="middle" dominant-baseline="central">${names[i]}</text>`;});return o;}
+const centroid=pts=>[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function dragger(svg,sel,onMove){const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};let on=false;
+  svg.addEventListener('pointerdown',e=>{if(!e.target.closest(sel))return;e.preventDefault();on=true;svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!on)return;const p=pt(e);onMove(Math.round(ix(p.x)*2)/2,Math.round(iy(p.y)*2)/2);});
+  const up=()=>{on=false;};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
+function tween(get,set,target,dur,render,done){let raf;const s=get(),t0=performance.now();if(reduce)dur=1;
+  const st=now=>{const k=Math.max(0,Math.min(1,(now-t0)/dur));set(s+(target-s)*k);render();if(k<1)raf=requestAnimationFrame(st);else done&&done();};raf=requestAnimationFrame(st);return ()=>cancelAnimationFrame(raf);}
+
+/* ---------- 1. Homothétie ---------- */
+const S1={O:[0,1],k:2,rays:true,myst:false};
+function render1(){
+  const {O,k}=S1;const pts=FIG.map(f=>f[1]);const img=pts.map(p=>[O[0]+k*(p[0]-O[0]),O[1]+k*(p[1]-O[1])]);
+  let o=grid();
+  if(S1.rays)pts.forEach((p,i)=>{const q=img[i];const far=[[O[0]+(p[0]-O[0])*-9,O[1]+(p[1]-O[1])*-9],[O[0]+(p[0]-O[0])*9,O[1]+(p[1]-O[1])*9]];
+    o+=`<line class="ray" x1="${P2(far[0]).split(',')[0]}" y1="${P2(far[0]).split(',')[1]}" x2="${P2(far[1]).split(',')[0]}" y2="${P2(far[1]).split(',')[1]}"/>`;});
+  o+=poly(pts,'fig');
+  if(Math.abs(k)>1e-9)o+=poly(img,'img');else o+=`<circle cx="${sx(O[0])}" cy="${sy(O[1])}" r="9" style="fill:var(--img)"/>`;
+  o+=labels(pts,FIG.map(f=>f[0]),'f-fig',centroid(pts));
+  if(Math.abs(k)>0.3)o+=labels(img,FIG.map(f=>f[0]+"'"),'f-img',centroid(img));
+  o+=`<circle class="ctr" data-drag="1" cx="${sx(O[0])}" cy="${sy(O[1])}" r="11"/><text class="lab f-ctr halo" x="${sx(O[0])-16}" y="${sy(O[1])+18}" text-anchor="end" style="pointer-events:none">O</text>`;
+  $('svg1').innerHTML=o;
+  const hide=S1.myst;
+  $('k1v').textContent=hide?'?':'k = '+fr(k);
+  const OA=dist(O,pts[0]),OA2=dist(O,img[0]),AB=dist(pts[0],pts[1]),AB2=dist(img[0],img[1]);
+  $('eq1').innerHTML=`<small>Mesures (en carreaux)</small>
+<div>OA = ${fr(OA)} et OA' = ${fr(OA2)}${hide?'':` = ${fr(Math.abs(k))} × OA`}</div>
+<div>AB = ${fr(AB)} et A'B' = ${fr(AB2)}${hide?'':` = ${fr(Math.abs(k))} × AB`}</div>
+${hide?'<div class="note">Mesure OA et OA\', regarde de quel côté de O se trouve l\'image : quel est le rapport k ?</div>':''}`;
+  const kind=k>1?'agrandissement':k>0&&k<1?'réduction':k===1?'la figure ne bouge pas':k===0?'tout est envoyé sur O':k===-1?'symétrie centrale de centre O':k<-1?'agrandissement, de l\'autre côté de O':'réduction, de l\'autre côté de O';
+  $('prop1').innerHTML=hide?'<div>Rapport caché : à la classe de le trouver.</div>':`<div><span class="pill">k = ${fr(k)} : ${kind}</span></div>
+<div>Les longueurs sont multipliées par ${fr(Math.abs(k))}, les aires par ${fr(k*k)}. Les angles sont conservés et chaque côté reste parallèle à son image.</div>
+<div>${k>0?'k > 0 : O, M et M\' sont alignés, M et M\' du même côté de O.':k<0?'k < 0 : O, M et M\' sont alignés, M et M\' de part et d\'autre de O.':''}</div>`;
+}
+$('k1').oninput=e=>{S1.k=+e.target.value;render1();};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S1.myst=false;$('rev1').hidden=true;S1.k=+b.dataset.k;$('k1').value=S1.k;render1();});
+$('rays1').onchange=e=>{S1.rays=e.target.checked;render1();};
+$('myst1').onclick=()=>{const ks=[-2,-1.5,-1,-0.5,0.5,1.5,2,2.5,3];S1.k=ks[Math.floor(Math.random()*ks.length)];S1.myst=true;$('k1').value=S1.k;$('rev1').hidden=false;render1();};
+$('rev1').onclick=()=>{S1.myst=false;$('rev1').hidden=true;render1();};
+dragger($('svg1'),'[data-drag]',(x,y)=>{S1.O=[Math.max(-9,Math.min(9,x)),Math.max(-8,Math.min(8,y))];render1();});
+
+/* ---------- 2. Rotation ---------- */
+const S2={O:[-2,-2],a:90,cur:90,dir:1,arcs:true,stop:null};
+function rot(p,O,deg){const t=deg*Math.PI/180*S2.dir,c=Math.cos(t),s=Math.sin(t),dx=p[0]-O[0],dy=p[1]-O[1];return [O[0]+c*dx-s*dy,O[1]+s*dx+c*dy];}
+function render2(){
+  const {O}=S2,ang=S2.cur;const pts=FIG.map(f=>f[1]);const img=pts.map(p=>rot(p,O,ang));
+  let o=grid();
+  if(S2.arcs)pts.forEach((p,i)=>{const r=dist(O,p);if(r<0.05)return;
+    o+=`<circle cx="${sx(O[0])}" cy="${sy(O[1])}" r="${r2(r*U)}" fill="none" style="stroke:var(--grid)" stroke-width="2"/>`;
+    const n=Math.max(2,Math.ceil(ang/5));let d='';for(let j=0;j<=n;j++){const q=rot(p,O,ang*j/n);d+=(j?'L':'M')+P2(q);}o+=`<path class="arcp" d="${d}"/>`;});
+  // angle AOA'
+  const A=pts[1],A2=img[1];o+=`<line class="ray" x1="${sx(O[0])}" y1="${sy(O[1])}" x2="${sx(A[0])}" y2="${sy(A[1])}"/><line class="ray" x1="${sx(O[0])}" y1="${sy(O[1])}" x2="${r2(sx(A2[0]))}" y2="${r2(sy(A2[1]))}"/>`;
+  {const R=1.1,n=Math.max(2,Math.ceil(ang/5));let d=`M${sx(O[0])},${sy(O[1])}`;const u=[(A[0]-O[0])/dist(O,A),(A[1]-O[1])/dist(O,A)];for(let j=0;j<=n;j++){const q=rot([O[0]+u[0]*R,O[1]+u[1]*R],O,ang*j/n);d+='L'+P2(q);}o+=`<path class="arcang" d="${d}Z"/>`;
+    const m=rot([O[0]+u[0]*(R+0.8),O[1]+u[1]*(R+0.8)],O,ang/2);o+=`<text class="lab f-ctr halo" x="${r2(sx(m[0]))}" y="${r2(sy(m[1]))}" text-anchor="middle" dominant-baseline="central">${Math.round(ang)}°</text>`;}
+  o+=poly(pts,'fig')+poly(img,'img');
+  o+=labels(pts,FIG.map(f=>f[0]),'f-fig',centroid(pts))+labels(img,FIG.map(f=>f[0]+"'"),'f-img',centroid(img));
+  o+=`<circle class="ctr" data-drag="1" cx="${sx(O[0])}" cy="${sy(O[1])}" r="11"/><text class="lab f-ctr halo" x="${sx(O[0])-16}" y="${sy(O[1])+18}" text-anchor="end" style="pointer-events:none">O</text>`;
+  $('svg2').innerHTML=o;
+  $('a2v').textContent=S2.a+'°';
+  $('dir-anti').classList.toggle('primary',S2.dir>0);$('dir-hor').classList.toggle('primary',S2.dir<0);
+  $('eq2').innerHTML=`<small>Mesures (en carreaux)</small><div>OB = ${fr(dist(O,A))} et OB' = ${fr(dist(O,A2))} : B et B' sont sur le même cercle de centre O.</div><div>Angle BOB' = ${Math.round(ang)}°, ${S2.dir>0?'dans le sens inverse des aiguilles d\'une montre':'dans le sens des aiguilles d\'une montre'}.</div>`;
+}
+function stop2(){if(S2.stop)S2.stop();S2.stop=null;}
+$('a2').oninput=e=>{stop2();S2.a=+e.target.value;S2.cur=S2.a;render2();};
+$('turn2').onclick=()=>{stop2();S2.cur=0;S2.stop=tween(()=>S2.cur,v=>S2.cur=v,S2.a,600+S2.a*8,render2);};
+$('dir-anti').onclick=()=>{S2.dir=1;render2();};$('dir-hor').onclick=()=>{S2.dir=-1;render2();};
+$('arcs2').onchange=e=>{S2.arcs=e.target.checked;render2();};
+dragger($('svg2'),'[data-drag]',(x,y)=>{S2.O=[Math.max(-9,Math.min(9,x)),Math.max(-8,Math.min(8,y))];render2();});
+
+/* ---------- 3. Translation ---------- */
+const S3={u:[4,-2],t:1,mode:'one',stop:null};
+const BASE=[[-6,1],[-6,4],[-4.2,3.4],[-6,2.8]];// fanion placé à gauche
+function render3(){
+  const {u,t}=S3;let o=grid();const pts=BASE;
+  const tr=(p,k)=>[p[0]+u[0]*k,p[1]+u[1]*k];
+  if(S3.mode==='frise'){for(let k=-3;k<=4;k++)if(k!==0)o+=poly(pts.map(p=>tr(p,k)),'tile');}
+  if(S3.mode==='pav'){const v=[0,-3.4];for(let i=-3;i<=4;i++)for(let j=-3;j<=3;j++)if(i||j)o+=poly(pts.map(p=>[p[0]+u[0]*i+v[0]*j,p[1]+u[1]*i+v[1]*j]),'tile');}
+  const img=pts.map(p=>tr(p,t));
+  if(S3.mode==='one'){if(t<1)o+=poly(pts.map(p=>tr(p,1)),'img ghost');
+    pts.forEach(p=>{const q=tr(p,1);o+=`<line class="vecl" x1="${sx(p[0])}" y1="${sy(p[1])}" x2="${r2(sx(q[0]))}" y2="${r2(sy(q[1]))}" style="opacity:.55"/>`;});}
+  o+=poly(pts,'fig');if(S3.mode==='one')o+=poly(img,'img');
+  o+=labels(pts,FIG.map(f=>f[0]),'f-fig',centroid(pts));if(S3.mode==='one'&&t>0.98)o+=labels(img,FIG.map(f=>f[0]+"'"),'f-img',centroid(img));
+  // vecteur à déplacer, dessiné en bas à gauche
+  const V0=[-8,-6];const V1=[V0[0]+u[0],V0[1]+u[1]];
+  o+=`<line class="vecu" x1="${sx(V0[0])}" y1="${sy(V0[1])}" x2="${sx(V1[0])}" y2="${sy(V1[1])}"/><circle class="handle" data-drag="1" cx="${sx(V1[0])}" cy="${sy(V1[1])}" r="11"/>`;
+  o+=`<text class="lab f-vec halo" x="${sx(V0[0])}" y="${sy(V0[1])+22}">flèche de la translation</text>`;
+  $('svg3').innerHTML=o;
+  $('eq3').innerHTML=`<small>La flèche</small><div>${Math.abs(u[0])} carreau${Math.abs(u[0])>1?'x':''} ${u[0]>=0?'vers la droite':'vers la gauche'} et ${Math.abs(u[1])} carreau${Math.abs(u[1])>1?'x':''} ${u[1]>=0?'vers le haut':'vers le bas'}</div><div class="note">Longueur du glissement : ${fr(Math.hypot(...u))} carreaux. AA' = BB' = CC' = DD', et toutes les flèches sont parallèles.</div>`;
+  ['one3','frise3','pav3'].forEach(id=>$(id).classList.toggle('primary',(id==='one3'&&S3.mode==='one')||(id==='frise3'&&S3.mode==='frise')||(id==='pav3'&&S3.mode==='pav')));
+  $('slide3').hidden=S3.mode!=='one';
+}
+$('slide3').onclick=()=>{if(S3.stop)S3.stop();S3.t=0;S3.stop=tween(()=>S3.t,v=>S3.t=v,1,1200,render3);};
+$('frise3').onclick=()=>{S3.mode='frise';render3();};$('pav3').onclick=()=>{S3.mode='pav';render3();};$('one3').onclick=()=>{S3.mode='one';S3.t=1;render3();};
+dragger($('svg3'),'[data-drag]',(x,y)=>{const nx=Math.round(x)+8,ny=Math.round(y)+6;if(nx===0&&ny===0)return;S3.u=[Math.max(-6,Math.min(16,nx)),Math.max(-3,Math.min(14,ny))];S3.t=1;render3();});
+
+
+/* ---------- Symétrie axiale ---------- */
+const S4={P:[-1,-4],Q:[-1,4],t:1,seg:true,stop:null};
+function reflect(M,P,Q,f=1){const d=[Q[0]-P[0],Q[1]-P[1]],l=Math.hypot(...d),u=[d[0]/l,d[1]/l];const v=[M[0]-P[0],M[1]-P[1]],k=v[0]*u[0]+v[1]*u[1];const H=[P[0]+u[0]*k,P[1]+u[1]*k];
+  // f = 1 : symétrique ; f entre -1 et 1 pendant le pliage (cos)
+  return [H[0]+(M[0]-H[0])*f,H[1]+(M[1]-H[1])*f,H];}
+function marks(A,B,n){// petits traits de codage au milieu de [AB]
+  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],d=[B[0]-A[0],B[1]-A[1]],l=Math.hypot(...d)||1,u=[d[0]/l,d[1]/l],nn=[-u[1],u[0]];let o='';
+  for(let i=0;i<n;i++){const c=[m[0]+u[0]*(i-(n-1)/2)*0.18,m[1]+u[1]*(i-(n-1)/2)*0.18];o+=`<line class="code" x1="${r2(sx(c[0]-nn[0]*0.18))}" y1="${r2(sy(c[1]-nn[1]*0.18))}" x2="${r2(sx(c[0]+nn[0]*0.18))}" y2="${r2(sy(c[1]+nn[1]*0.18))}"/>`;}return o;}
+function render4(){
+  const {P,Q}=S4,f=Math.cos(Math.PI*S4.t);const pts=FIG.map(x=>x[1]);const img=pts.map(M=>reflect(M,P,Q,f));
+  let o=grid();
+  // droite (d) prolongée
+  const d=[Q[0]-P[0],Q[1]-P[1]],l=Math.hypot(...d),u=[d[0]/l,d[1]/l];const E1=[P[0]-u[0]*30,P[1]-u[1]*30],E2=[P[0]+u[0]*30,P[1]+u[1]*30];
+  o+=`<line class="axis" x1="${r2(sx(E1[0]))}" y1="${r2(sy(E1[1]))}" x2="${r2(sx(E2[0]))}" y2="${r2(sy(E2[1]))}"/>`;
+  if(S4.seg&&S4.t>0.98)pts.forEach((M,i)=>{const [x,y,H]=img[i];const M2=[x,y];if(dist(M,M2)<0.05)return;
+    o+=`<line class="seg" x1="${sx(M[0])}" y1="${sy(M[1])}" x2="${r2(sx(x))}" y2="${r2(sy(y))}"/>`;
+    o+=marks(M,H,i+1)+marks(H,M2,i+1);
+    // angle droit en H
+    const w=[(M[0]-H[0])/dist(M,H),(M[1]-H[1])/dist(M,H)],k=0.28;const a=[H[0]+u[0]*k,H[1]+u[1]*k],b=[a[0]+w[0]*k,a[1]+w[1]*k],c=[H[0]+w[0]*k,H[1]+w[1]*k];
+    o+=`<path class="code" d="M${P2(a)}L${P2(b)}L${P2(c)}"/>`;});
+  o+=poly(pts,'fig');const im=img.map(q=>[q[0],q[1]]);o+=poly(im,S4.t>0.98?'img':'img ghost');
+  o+=labels(pts,FIG.map(x=>x[0]),'f-fig',centroid(pts));if(S4.t>0.98)o+=labels(im,FIG.map(x=>x[0]+"'"),'f-img',centroid(im));
+  o+=`<circle class="ctr" data-drag="P" cx="${sx(P[0])}" cy="${sy(P[1])}" r="10"/><circle class="ctr" data-drag="Q" cx="${sx(Q[0])}" cy="${sy(Q[1])}" r="10"/>`;
+  o+=`<text class="lab f-ctr halo" x="${r2(sx(Q[0])+14)}" y="${r2(sy(Q[1]))}" style="pointer-events:none">(d)</text>`;
+  $('svg4').innerHTML=o;
+  const M=pts[1],R=reflect(M,P,Q,1);
+  $('eq4').innerHTML=`<small>Vérification sur B (en carreaux)</small><div>B et B' sont à la même distance de (d) : ${fr(dist(M,R[2]))} et ${fr(dist([R[0],R[1]],R[2]))}.</div><div>Le segment [BB'] est perpendiculaire à (d).</div>`;
+}
+(function(){const svg=$('svg4');let which=null;const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+  svg.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-drag]');if(!t)return;e.preventDefault();which=t.dataset.drag;svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!which)return;const p=pt(e);const q=[Math.max(-9,Math.min(9,Math.round(ix(p.x)*2)/2)),Math.max(-8,Math.min(8,Math.round(iy(p.y)*2)/2))];
+    const other=which==='P'?S4.Q:S4.P;if(dist(q,other)<1)return;S4[which]=q;S4.t=1;render4();});
+  const up=()=>{which=null;};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);})();
+$('fold4').onclick=()=>{if(S4.stop)S4.stop();S4.t=0;S4.stop=tween(()=>S4.t,v=>S4.t=v,1,1400,render4);};
+$('vert4').onclick=()=>{S4.P=[-1,-4];S4.Q=[-1,4];S4.t=1;render4();};
+$('horiz4').onclick=()=>{S4.P=[-5,-1];S4.Q=[5,-1];S4.t=1;render4();};
+$('diag4').onclick=()=>{S4.P=[-7,-3];S4.Q=[0,4];S4.t=1;render4();};
+$('seg4').onchange=e=>{S4.seg=e.target.checked;render4();};
+
+/* ---------- Symétrie centrale ---------- */
+const S5={O:[-1,0],cur:180,seg:true,stop:null};
+function render5(){
+  const {O}=S5,ang=S5.cur;const pts=FIG.map(x=>x[1]);
+  const rotp=(p,deg)=>{const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),dx=p[0]-O[0],dy=p[1]-O[1];return [O[0]+c*dx-s*dy,O[1]+s*dx+c*dy];};
+  const img=pts.map(p=>rotp(p,ang));
+  let o=grid();
+  if(S5.seg&&ang>179)pts.forEach((M,i)=>{const M2=img[i];o+=`<line class="seg" x1="${sx(M[0])}" y1="${sy(M[1])}" x2="${r2(sx(M2[0]))}" y2="${r2(sy(M2[1]))}"/>`+marks(M,O,i+1)+marks(O,M2,i+1);});
+  if(ang<179){pts.forEach(p=>{const n=Math.max(2,Math.ceil(ang/6));let d='';for(let j=0;j<=n;j++){const q=rotp(p,ang*j/n);d+=(j?'L':'M')+P2(q);}o+=`<path class="arcp" d="${d}"/>`;});
+    o+=poly(pts.map(p=>rotp(p,180)),'img ghost');}
+  o+=poly(pts,'fig')+poly(img,ang>179?'img':'img ghost');
+  o+=labels(pts,FIG.map(x=>x[0]),'f-fig',centroid(pts));if(ang>179)o+=labels(img,FIG.map(x=>x[0]+"'"),'f-img',centroid(img));
+  o+=`<circle class="ctr" data-drag="1" cx="${sx(O[0])}" cy="${sy(O[1])}" r="11"/><text class="lab f-ctr halo" x="${sx(O[0])-16}" y="${sy(O[1])+18}" text-anchor="end" style="pointer-events:none">O</text>`;
+  $('svg5').innerHTML=o;
+  const B=pts[1],B2=rotp(B,180);
+  $('eq5').innerHTML=`<small>Vérification sur B (en carreaux)</small><div>OB = ${fr(dist(O,B))} et OB' = ${fr(dist(O,B2))} : O est le milieu de [BB'].</div><div>B, O et B' sont alignés.</div>`;
+}
+$('turn5').onclick=()=>{if(S5.stop)S5.stop();S5.cur=0;S5.stop=tween(()=>S5.cur,v=>S5.cur=v,180,1600,render5);};
+$('seg5').onchange=e=>{S5.seg=e.target.checked;render5();};
+dragger($('svg5'),'[data-drag]',(x,y)=>{S5.O=[Math.max(-9,Math.min(9,x)),Math.max(-8,Math.min(8,y))];S5.cur=180;render5();});
+
+/* ---------- Onglets ---------- */
+const views=['axiale','centrale','translation','rotation','homothetie'];
+function show(v){if(!views.includes(v))v='axiale';
+  views.forEach(n=>{$('v-'+n).hidden=n!==v;$('tab-'+n).setAttribute('aria-selected',n===v?'true':'false');});}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;if(location.hash!=='#'+v)location.hash=v;else show(v);}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('fs').onclick=()=>{try{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}else{const p=$('app').requestFullscreen?$('app').requestFullscreen():null;if(p&&p.catch)p.catch(()=>{});}}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement;$('fs').textContent=f?'Quitter le plein écran':'Plein écran';$('app').style.background=f?'var(--bg)':'';$('app').style.padding=f?'16px':'';$('app').style.overflow=f?'auto':'';});
+
+render1();render2();render3();render4();render5();show(location.hash.slice(1));
+})();
+</script>
+
+</body></html>
