@@ -31,7 +31,7 @@ var gcd = M.gcd;
 function divs(n){ var D = []; for (var i = 1; i <= n; i++) if (n % i === 0) D.push(i); return D; }
 function isPrime(n){ if (n < 2) return false; for (var i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }
 function fac(n){ var F = [], p = 2; while (n > 1){ while (n % p === 0){ F.push(p); n /= p; } p++; } return F; }
-function facTxt(F){ var c = {}; F.forEach(function(p){ c[p] = (c[p] || 0) + 1; }); return Object.keys(c).map(Number).sort(function(a, b){ return a - b; }).map(function(p){ return c[p] > 1 ? p + (['', '', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', '¹⁰', '¹¹'][c[p]]) : String(p); }).join(' × '); }
+function facTxt(F){ var S = '⁰¹²³⁴⁵⁶⁷⁸⁹', c = {}, o = []; F.forEach(function(p){ if (!c[p]) { c[p] = 0; o.push(p); } c[p]++; }); o.sort(function(a, b){ return a - b; }); return o.map(function(p){ return c[p] > 1 ? p + String(c[p]).split('').map(function(d){ return S[+d]; }).join('') : String(p); }).join(' × '); }
 function digs(n){ return String(n).split('').map(Number); }
 function crit(n, d){ var s = digs(n).reduce(function(a, b){ return a + b; }, 0), u = n % 10, l2 = n % 100;
   return {2: 'Son chiffre des unités est ' + u + (u % 2 ? ' (impair)' : ' (pair)') + '.', 5: 'Son chiffre des unités est ' + u + '.', 10: 'Son chiffre des unités est ' + u + '.',
@@ -69,14 +69,14 @@ EX.push(
     var wrong = F.slice(); wrong[wrong.length - 1] = wrong[wrong.length - 1] === 2 ? 3 : 2; bad.push(facTxt(wrong));
     var w2 = F.slice(1); bad.push(facTxt(w2) + (w2.length ? '' : ''));
     bad = bad.filter(function(b, i){ return b !== good && bad.indexOf(b) === i; }); var ch = shuffle([good].concat(bad).slice(0, 4));
-    var div = [], m = n; F.slice(0, -1).forEach(function(p){ div.push(m + ' = ' + p + ' × ' + m / p); m /= p; }); div[div.length - 1] += ', et ' + m + ' est premier';
-    return {type: 'ch', q: n + ' = ?', ch: ch, ans: ch.indexOf(good), steps: [div.join(' ; ') + '.', 'Donc ' + n + ' = ' + good + '.'], key: 'f' + n}; }},
- {id: 'n14c', lv: 2, n: 'N14', t: 'Le plus grand facteur premier', d: 'Décomposer pour le trouver.', c: 'Décompose le nombre et donne son plus grand facteur premier.', a: 'Divise successivement par les nombres premiers 2, 3, 5, 7, 11, 13… jusqu’à obtenir 1.',
+    var div = [], m = n; F.forEach(function(p){ div.push(m + ' ÷ ' + p + ' = ' + m / p); m /= p; });
+    return {type: 'ch', q: n + ' = ?', ch: ch, ans: ch.indexOf(good), steps: ['En colonne : ' + div.join(' ; ') + '.', 'Donc ' + n + ' = ' + good + '.'], key: 'f' + n}; }},
+ {id: 'n14c', lv: 2, n: 'N14', t: 'Le plus grand facteur premier', d: 'Décomposer pour le trouver.', c: 'Décompose le nombre et donne son plus grand facteur premier.', a: 'Décompose en colonne : divise successivement par les nombres premiers 2, 3, 5, 7, 11, 13… jusqu’à obtenir 1.',
   g: function(){ var n; do { n = rnd(30, 999); } while (isPrime(n) || fac(n).length < 2); var F = fac(n);
-    return {type: 'num', q: 'Plus grand facteur premier de ' + n + ' ?', v: F[F.length - 1], steps: [n + ' = ' + facTxt(F) + '.', 'Le plus grand facteur premier est ' + F[F.length - 1] + '.'], key: 'g' + n}; }},
- {id: 'n14d', lv: 3, n: 'N14', t: 'Retrouver le nombre', d: 'À partir de sa décomposition.', c: 'Calcule le nombre.', a: 'Calcule les puissances, puis multiplie en regroupant astucieusement (2 × 5 = 10).',
+    return {type: 'num', q: 'Plus grand facteur premier de ' + n + ' ?', v: F[F.length - 1], steps: [(function(){ var m = n, t = []; F.forEach(function(p){ t.push(m + ' ÷ ' + p + ' = ' + m / p); m /= p; }); return 'En colonne : ' + t.join(' ; ') + '.'; })(), n + ' = ' + facTxt(F) + '. Le plus grand facteur premier est ' + F[F.length - 1] + '.'], key: 'g' + n}; }},
+ {id: 'n14d', lv: 3, n: 'N14', t: 'Retrouver le nombre', d: 'À partir de sa décomposition.', c: 'Calcule le nombre.', a: 'Multiplie les facteurs en regroupant astucieusement (2 × 5 = 10).',
   g: function(){ var F = []; var k = rnd(3, 6); for (var i = 0; i < k; i++) F.push(pick([2, 2, 3, 3, 5, 7, 11])); var n = F.reduce(function(a, b){ return a * b; }, 1); if (n > 5000) return this.g();
-    return {type: 'num', q: facTxt(F) + ' = ?', v: n, steps: [facTxt(F) + ' = ' + F.sort(function(a, b){ return a - b; }).join(' × ') + ' = ' + fr(n) + '.'], key: 'r' + n}; }}
+    return {type: 'num', q: facTxt(F) + ' = ?', v: n, steps: [(function(){ var G = F.slice().sort(function(a, b){ return a - b; }), acc = G[0], t = []; for (var i = 1; i < G.length; i++){ t.push(acc + ' × ' + G[i] + ' = ' + acc * G[i]); acc *= G[i]; } return (facTxt(F) !== G.join(' × ') ? facTxt(F) + ' = ' + G.join(' × ') + ' ; ' : '') + t.join(' ; ') + '.'; })(), facTxt(F) + ' = ' + fr(n) + '.'], key: 'r' + n}; }}
 );
 var PB = [
  ['Un fleuriste a %a roses et %b tulipes. Il veut faire le plus grand nombre de bouquets identiques en utilisant toutes les fleurs. Combien de bouquets ?', 'bouquets', 'roses', 'tulipes'],
@@ -123,7 +123,7 @@ EX.push(
 );
 var NOTIONS = [
  {n: 'N13', t: 'Connaître les multiples, les diviseurs et les critères de divisibilité', r: 'a est un multiple de b (b divise a) si a = b × k avec k entier. Critères : 2 (unités paires), 5 (0 ou 5), 10 (0), 3 et 9 (somme des chiffres), 4 (deux derniers chiffres).'},
- {n: 'N14', t: 'Reconnaître les nombres premiers, décomposer un entier', r: 'un nombre premier a exactement deux diviseurs, 1 et lui-même. Tout entier supérieur à 1 se décompose en produit de facteurs premiers : 60 = 2² × 3 × 5.'},
+ {n: 'N14', t: 'Reconnaître les nombres premiers, décomposer un entier', r: 'un nombre premier a exactement deux diviseurs, 1 et lui-même. Tout entier supérieur à 1 se décompose en produit de facteurs premiers, en colonne, et on écrit le résultat avec des puissances : 780 = 2² × 3 × 5 × 13.'},
  {n: 'N15', t: 'Résoudre des problèmes de divisibilité', r: 'partager sans reste en un maximum de parts : plus grand diviseur commun ; se retrouver ensemble : plus petit multiple commun.'}
 ];
 
