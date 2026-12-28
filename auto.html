@@ -180,6 +180,7 @@ svg.fig.wide{max-width:560px} svg.fig.small{max-width:300px}
 .eq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .eq .q{font-size:clamp(18px,4.4vw,21px);margin-bottom:12px}
 .eq.ok{border-left:6px solid var(--ok)} .eq.ko{border-left:6px solid var(--ko)}
+.eq .evval{margin-top:10px} .exambar .evcnt{margin-right:auto;margin-left:12px}
 .res{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .eq .q svg{max-width:100%;height:auto;display:block;margin:6px 0}
 .eq .q table{border-collapse:collapse;margin:6px 0;max-width:100%}
@@ -701,7 +702,9 @@ function evalIntro(){
   if (!EV){ c.appendChild(el('p', null, 'Cette évaluation blanche n’est pas encore disponible.')); main.appendChild(c); return; }
   var n = EV.q.length, mn = EV.min || 10;
   c.appendChild(el('h2', null, n + ' questions · ' + mn + ' minutes'));
-  c.appendChild(html('p', null, 'Comme le jour J : sans calculatrice, réponses courtes. Un nouveau sujet à chaque essai.'));
+  var jj = EV.jour && EV.jour.n && EV.jour.n !== n ? ' Le jour J : ' + EV.jour.n + ' de ces questions, en ' + (EV.jour.min || EV.jour.n) + ' minutes.' : '';
+  c.appendChild(html('p', null, (jj ? 'Sans calculatrice, réponses courtes.' + jj : 'Comme le jour J : sans calculatrice, réponses courtes.') + ' Un nouveau sujet à chaque essai.'));
+  if (EV.pas) c.appendChild(html('p', null, 'Valide chaque réponse avec le bouton « Valider » : tu sais tout de suite si elle est juste, avec la correction. Une réponse validée ne peut plus être changée.'));
   var h = evalStore(); if (h.last && h.last.length) c.appendChild(html('p','muted small evhist', 'Meilleure note : <b>' + String(h.best).replace('.', ',') + ' / ' + n + '</b> · dernières : ' + h.last.map(function(x){ return String(x).replace('.', ','); }).join(' ; ')));
   var go = el('button','btn primary','Commencer l’évaluation'); go.onclick = evalRun; c.appendChild(go);
   main.appendChild(c);
@@ -713,12 +716,32 @@ function evalRun(){
   var bar = el('div','exambar'), br = el('div','row'), tm = el('span','timer'), give = el('button','btn primary','Rendre ma copie');
   br.appendChild(tm); br.appendChild(give); bar.appendChild(br); main.appendChild(bar);
   var grid = el('div','eqgrid'); main.appendChild(grid);
+  // validation question par question (champ « pas » de l'évaluation blanche) : la réponse est corrigée et verrouillée tout de suite
+  var pas = !!EV.pas, done = [], cnt = null;
+  if (pas){ cnt = el('span','muted small evcnt'); br.insertBefore(cnt, give); }
+  function count(){ if (!cnt) return; var v = done.filter(Boolean), j = v.filter(function(r){ return r.ok; }).length;
+    cnt.textContent = v.length + ' / ' + qs.length + ' validée' + (v.length > 1 ? 's' : '') + ' · ' + j + ' juste' + (j > 1 ? 's' : ''); }
+  function next(i){ var nx = boxes[i + 1]; if (nx) nx.focus(); }
   qs.forEach(function(q, i){
     var c = el('section','eq'); c.appendChild(el('p','qnum','Question ' + (i + 1)));
     c.appendChild(html('div','q', q.html));
-    var ab = answerBox(q, function(){ var nx = boxes[i + 1]; if (nx) nx.el.querySelector('input,button') && nx.el.querySelector('input,button').focus(); });
+    var ab = answerBox(q, function(){ if (pas && !done[i]) validate(); else next(i); });
     c.appendChild(ab.el); boxes.push(ab); grid.appendChild(c);
+    if (!pas) return;
+    var vb = el('button','btn primary evval','Valider'); vb.type = 'button'; c.appendChild(vb);
+    function validate(){
+      if (over || done[i]) return;
+      var raw = ab.get(), r; try { r = chk(q.ans, raw); } catch(e){ r = {ok: false}; }
+      if (r.invalid){ ab.err.textContent = r.msg || 'Je n’arrive pas à lire ta réponse.'; return; }
+      ab.err.textContent = ''; done[i] = r; ab.disable(); vb.remove();
+      c.classList.add(r.ok ? 'ok' : 'ko');
+      var fb = feedback(q, r); if (!q.meth){ var mt = fb.querySelector('.meth'); if (mt) mt.remove(); }
+      if (r.ok && q.corr) fb.insertBefore(html('p','corr','Réponse : ' + q.corr), fb.children[1] || null);
+      c.appendChild(fb); count(); next(i);
+    }
+    vb.onclick = validate;
   });
+  count();
   function tick(){
     var s = Math.max(0, Math.round((end - Date.now()) / 1000));
     tm.textContent = '⏱ ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
@@ -728,10 +751,10 @@ function evalRun(){
   function submit(timeUp){
     if (over) return;
     if (!timeUp){
-      var blanks = boxes.filter(function(b){ var v = b.get(); return Array.isArray(v) ? !v[0] && !v[1] : !v; }).length;
-      if (blanks && !confirm(blanks + ' question' + (blanks > 1 ? 's sont restées' : ' est restée') + ' sans réponse. Rendre quand même ta copie ?')) return;
+      var blanks = boxes.filter(function(b, i){ if (pas && !done[i]) return true; var v = b.get(); return Array.isArray(v) ? !v[0] && !v[1] : !v; }).length;
+      if (blanks && !confirm(blanks + ' question' + (blanks > 1 ? 's sont restées' : ' est restée') + (pas ? ' sans réponse validée' : ' sans réponse') + '. Rendre quand même ta copie ?')) return;
     }
-    over = true; stopAll(); evalResult(qs, boxes.map(function(b){ return b.get(); }), timeUp);
+    over = true; stopAll(); evalResult(qs, boxes.map(function(b, i){ return pas && !done[i] ? '' : b.get(); }), timeUp);
   }
   give.onclick = function(){ submit(false); };
   tick(); timers.push(setInterval(tick, 500));
