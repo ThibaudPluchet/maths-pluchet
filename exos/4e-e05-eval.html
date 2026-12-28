@@ -126,7 +126,7 @@ svg.mini .pt{fill:currentColor} svg.mini .tk{font:700 13px sans-serif;fill:var(-
   <div class="top"><a href="../" id="home">← Mes cours</a><button type="button" id="tomenu" hidden>← Menu de l’exerciseur</button></div>
   <p class="kick">4e · Évaluation E05 · N1 à N14</p>
   <h1>Préparer l’évaluation</h1>
-  <p class="sub">Bilan des séquences 1 à 6 (évaluation de 53 min) : les mêmes exercices et le même barème que l’évaluation. Partie 1 sans calculatrice, partie 2 avec la calculatrice.</p>
+  <p class="sub">Bilan des séquences 1 à 6 (évaluation de 53 min) : les mêmes exercices et le même barème que l’évaluation. Calculatrice autorisée.</p>
 </header>
 <main class="wrap" id="main"></main>
 <div class="kbar" id="kbar" hidden></div>
@@ -147,7 +147,7 @@ function pts(x){ return String(Math.round(x * 100) / 100).replace('.', ','); }
 /* ---------- questions des vrais sujets : jamais reproduites ---------- */
 // Empreintes (FNV-1a) des calculs des sujets de toutes les classes (A, B et PAP), produites par _source/exclu_4e_e05.py.
 // Seules les empreintes figurent ici : les nombres des sujets ne sont pas lisibles dans la page.
-var EXCLU = ["018818c9", "021daced", "03438c9f", "0682a10d", "0bf7ae15", "0df7b13b", "12fcba71", "21da32e4", "23c798dd", "2eaaff8c", "455bf77a", "486b93c2", "528a720e", "53186d6d", "5909c50b", "62778fe8", "6625098b", "6a341a61", "7022e20c", "7185bf9c", "72275799", "8307e216", "87173019", "89a61ba8", "8f6398a8", "9326105a", "96507fb6", "9b2ba91a", "9d3f70ad", "a3556b70", "aaca8e6a", "b6ef70c9", "bf29e1d2", "bf6621ad", "cae25fc0", "cce262e6", "cee2660c", "cefe3c89", "d0fe3faf", "d2fe42d5", "da99c41a", "eb1ac5ca"];
+var EXCLU = ["018818c9", "021daced", "03438c9f", "0682a10d", "0bf7ae15", "0df7b13b", "12fcba71", "23c798dd", "2eaaff8c", "4911b462", "528a720e", "53186d6d", "7022e20c", "76bf274d", "7c811f28", "87173019", "89a61ba8", "8f6398a8", "9d3f70ad", "aaca8e6a", "b6ef70c9", "bf29e1d2", "da99c41a", "ddc446a0", "eb1ac5ca", "f172d386", "ff5b71fa", "fff4a0a4"];
 function fnv(s){ var h = 0x811c9dc5, b = unescape(encodeURIComponent(s)); for (var i = 0; i < b.length; i++){ h ^= b.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function excluded(key){ return EXCLU.indexOf(fnv(key)) > -1; }
 
@@ -306,61 +306,52 @@ var NS = 'http://www.w3.org/2000/svg';
 function mkSvg(w, h, cls){ var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); s.S = function(t, at, txt){ var e = document.createElementNS(NS, t); for (var a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; s.appendChild(e); return e; }; return s; }
 function selLine(it, lab, opts, ph){ var l = el('div', 'ln'), s = sel(opts, ph); if (lab) l.appendChild(el('span', 'lab', lab)); l.appendChild(s); it.appendChild(l); return s; }
 
-/* ============ Partie 1 : questions rapides, sans calculatrice (5 points) ============ */
-var BASES = [['triangulaire', 3], ['carrée', 4], ['pentagonale', 5], ['hexagonale', 6], ['octogonale', 8]];
+/* ============ Exercice 2 : calculer avec des relatifs (2 points) ============ */
+function exCalc(){
+  var a = fresh(function(){ var k = rnd(3, 9), d = rnd(3, 9); return {p: rnd(2, 9), a: k * d, b: -d, k: k, c: rnd(12, 25)}; }, function(o){ return ['q:' + o.a + '|' + o.b, 'ca:' + o.p + '|' + o.a + '|' + o.b + '|' + o.c]; });
+  var b = fresh(function(){ var u = rnd(2, 9), v = u + rnd(3, 9), o = rnd(2, 6), q = rnd(3, 9); return {u: u, v: v, m: -rnd(2, 6), o: o, n: -o * q, q: -q}; }, function(o){ return ['cb:' + [o.u, o.v, o.m, o.n, o.o].join('|')]; });
+  var ra = a.p + a.k - a.c, w = b.u - b.v, rb = w * b.m + b.q, box = el('div', 'items');
+  var Q = [{l: 'A', q: a.p + ' ' + MINUS + ' ' + a.a + ' : ' + pr(a.b) + ' ' + MINUS + ' ' + a.c, r: ra, s: [a.p + ' ' + MINUS + ' ' + pr(-a.k) + ' ' + MINUS + ' ' + a.c, a.p + ' + ' + a.k + ' ' + MINUS + ' ' + a.c], bad: [[(a.p - a.a) / a.b - a.c, 'La division est prioritaire : on calcule d’abord ' + a.a + ' : ' + pr(a.b) + '.'], [a.p - a.k - a.c, 'Soustraire ' + sn(-a.k) + ', c’est ajouter ' + a.k + '.']]},
+           {l: 'B', q: '(' + b.u + ' ' + MINUS + ' ' + b.v + ') × ' + pr(b.m) + ' + ' + pr(b.n) + ' : ' + b.o, r: rb, s: [pr(w) + ' × ' + pr(b.m) + ' + ' + pr(b.q), w * b.m + ' ' + MINUS + ' ' + -b.q], bad: [[-w * b.m + b.q, 'Le produit de deux nombres négatifs est positif : ' + pr(w) + ' × ' + pr(b.m) + ' = ' + w * b.m + '.'], [w * b.m - b.q, 'Un nombre négatif divisé par un nombre positif donne un quotient négatif : ' + pr(b.n) + ' : ' + b.o + ' = ' + sn(b.q) + '.']]}];
+  Q.forEach(function(x, i){ x.it = el('div', 'item'); x.it.appendChild(el('div', 'q', (i + 1) + '. Calcule, en écrivant les étapes : ' + x.l + ' = ' + x.q)); x.f1 = line(x.it, 'Étape : ' + x.l + ' =', 'après les calculs prioritaires'); x.f2 = line(x.it, 'Résultat : ' + x.l + ' =', 'nombre', 'num'); box.appendChild(x.it); });
+  return {box: box, max: 2, fill: function(){ Q.forEach(function(x){ x.f1.value = x.s[0]; x.f2.value = sn(x.r); }); }, check: function(){ var got = 0;
+    Q.forEach(function(x){ lock([x.f1, x.f2]); var raw = nrm(x.f1.value).replace(/^[AB]=/i, '').split('=')[0], cv = calcV(raw), cp = raw.replace(/[()]/g, '').replace(/[:/]/g, '÷') === nrm(x.q).replace(/[()]/g, '').replace(/:/g, '÷'), o1 = cv !== null && eq(cv, x.r) && !cp, v = val(x.f2.value), o2 = v !== null && eq(v, x.r), g = (o1 ? .5 : 0) + (o2 ? .5 : 0), W = [];
+      mark(x.f1, o1); mark(x.f2, o2); got += g;
+      if (!o1) W.push(cp ? 'Tu as recopié le calcul : écris la ligne suivante, après le calcul prioritaire : ' + x.s[0] + '.' : 'Étape attendue (0,5 point) : ' + x.l + ' = ' + x.s[0] + '.');
+      if (!o2){ var h = x.bad.filter(function(z){ return v !== null && eq(v, z[0]); })[0]; W.push(h ? h[1] : 'Résultat (0,5 point) : ' + x.l + ' = ' + sn(x.r) + '.'); }
+      itemState(x.it, g, 1); corr(x.it, g, 1, {why: W, sol: [x.l + ' = ' + x.q, '= ' + x.s[0], '= ' + x.s[1], '= ' + sn(x.r)], tip: 'parenthèses, puis × et :, puis + et −.'}); });
+    return got; }};
+}
+
+/* ============ Exercice 3 : une pyramide (3 points) ============ */
 var PYN = ['EFGHS', 'KLMNP', 'MNPQS', 'RTUVP'];   // quatre sommets de la base, puis le sommet de la pyramide
 function pyrSvg(n){ var s = mkSvg(210, 175, 'mini'), A = [25, 145], B = [125, 145], C = [170, 108], D = [70, 108], S = [98, 22];
   function p(L, c){ s.S('path', {d: 'M' + L.map(function(z){ return z.join(' '); }).join(' L'), 'class': c}); }
   p([S, A, B, C, S, B], 'dr'); p([A, D, C], 'dr ds'); p([D, S], 'dr ds');
   [[A, -10, 14], [B, 8, 16], [C, 12, 6], [D, 12, 16], [S, 0, -6]].forEach(function(z, i){ s.S('text', {x: z[0][0] + z[1], y: z[0][1] + z[2], 'text-anchor': 'middle', 'class': 'lb'}, n[i]); }); return s; }
-function rapQs(){
-  var L = [];
-  function N(q, r, why, o){ o = o || {}; L.push({q: q, r: r, ok: function(v){ return v !== null && eq(v, r); }, sol: o.sol, tip: o.tip, why: why}); }
-  var a = fresh(function(){ var d = rnd(3, 9), k = rnd(3, 9), s = pick([1, -1]); return {a: s * d * k, b: -s * d}; }, function(o){ return ['q:' + o.a + '|' + o.b]; });
-  var ra = a.a / a.b; N('Calcule : ' + sn(a.a) + ' : ' + pr(a.b), ra, function(v){ return v !== null && eq(v, -ra) ? 'Le nombre est bon, pas le signe : signes contraires, quotient négatif.' : 'Signes contraires : négatif ; ' + Math.abs(a.a) + ' : ' + Math.abs(a.b) + ' = ' + Math.abs(ra) + '.'; }, {sol: sn(a.a) + ' : ' + pr(a.b) + ' = ' + sn(ra), tip: 'mêmes règles de signes pour le quotient et pour le produit.'});
-  var b = fresh(function(){ var d = rnd(3, 9), k = rnd(2, 9) / 10; return {a: -Math.round(d * k * 10) / 10, b: -d, k: k}; }, function(o){ return ['q:' + o.a + '|' + o.b]; });
-  N('Calcule : ' + sn(b.a) + ' : ' + pr(b.b), b.k, function(v){ return v !== null && eq(v, -b.k) ? 'Le nombre est bon, pas le signe : deux nombres négatifs, quotient positif.' : v !== null && eq(Math.abs(v), b.k * 10) ? 'Attention à la virgule : contrôle par la multiplication, ' + num(b.k) + ' × ' + -b.b + ' = ' + num(-b.a) + '.' : 'Même signe : positif ; ' + num(-b.a) + ' : ' + -b.b + ' = ' + num(b.k) + '.'; }, {sol: sn(b.a) + ' : ' + pr(b.b) + ' = ' + num(b.k), tip: 'je contrôle par une multiplication.'});
-  var c = fresh(function(){ return rnd(3, 12); }, function(n){ return ['sq:' + n * n]; });
-  N('Un carré a une aire de ' + c * c + ' cm². Quelle est la longueur de son côté, en cm ?', c, function(v){ return v !== null && eq(v, c * c / 4) ? 'Tu as divisé par 4 : c’est pour le périmètre. Pour l’aire, côté × côté = ' + c * c + '.' : v !== null && eq(v, c * c / 2) ? 'La racine carrée n’est pas la moitié : on cherche le nombre positif dont le carré est ' + c * c + '.' : 'Côté × côté = ' + c * c + ' : le côté est √' + c * c + '.'; }, {sol: '√' + c * c + ' = ' + c + ', le côté mesure ' + c + ' cm', tip: 'les carrés parfaits de 1 à 144 sont à connaître par cœur.'});
-  var e = fresh(function(){ var n; do { n = rnd(5, 140); } while (Math.sqrt(n) % 1 === 0); return n; }, function(n){ return ['en:' + n]; }), k = Math.floor(Math.sqrt(e));
-  L.push({q: 'Encadre √' + e + ' entre deux entiers consécutifs.', enc: [k, k + 1, e], sol: k + ' < √' + e + ' < ' + (k + 1) + ' car ' + k * k + ' < ' + e + ' < ' + (k + 1) * (k + 1), tip: 'je cherche les deux carrés parfaits qui entourent ' + e + '.'});
-  var f = fresh(function(){ return pick(BASES); }, function(x){ return ['ar:' + x[0]]; }), n = f[1];
-  N('Combien de faces possède une pyramide à base ' + f[0] + ', base comprise ?', n + 1, function(v){ return v !== null && eq(v, n) ? 'Tu n’as compté que les faces latérales : il faut ajouter la base.' : v !== null && eq(v, 2 * n) ? 2 * n + ' est le nombre d’arêtes, pas de faces.' : n + ' faces latérales (une par côté de la base) et la base.'; }, {sol: n + ' faces latérales + 1 base = ' + (n + 1) + ' faces', tip: 'autant de faces latérales que de côtés à la base.'});
-  var pn = pick(PYN), S0 = pn[4], ask = pick(['une face latérale', 'une arête latérale', 'la base', 'une arête de la base']), nm = {'une face latérale': S0 + pn[0] + pn[1], 'une arête latérale': '[' + S0 + pn[2] + ']', 'la base': pn.slice(0, 4), 'une arête de la base': '[' + pn[1] + pn[2] + ']'};
-  L.push({q: 'Dans cette pyramide de sommet ' + S0 + ', quel nom désigne ' + ask + ' ?', opts: Object.keys(nm).map(function(z){ return nm[z]; }), good: nm[ask], svg: function(){ return pyrSvg(pn); }, sol: nm[ask] + ' est ' + ask + '.', tip: 'les faces latérales et les arêtes latérales partent toutes du sommet ' + S0 + ' ; une arête s’écrit entre crochets.'});
-  var h = fresh(function(){ return {a: rnd(2, 9), b: -rnd(3, 12), c: rnd(12, 30)}; }, function(o){ return ['s:' + o.a + '|' + o.b + '|' + o.c]; }), rh = h.a - h.b - h.c;
-  N('Calcule : ' + h.a + ' ' + MINUS + ' ' + pr(h.b) + ' ' + MINUS + ' ' + h.c, rh, function(v){ return v !== null && eq(v, h.a + h.b - h.c) ? 'Soustraire ' + sn(h.b) + ', c’est ajouter ' + -h.b + ' : deux signes moins qui se suivent deviennent +.' : h.a + ' + ' + -h.b + ' ' + MINUS + ' ' + h.c + ' = ' + sn(rh) + '.'; }, {sol: h.a + ' + ' + -h.b + ' ' + MINUS + ' ' + h.c + ' = ' + sn(rh), tip: 'soustraire un nombre, c’est ajouter son opposé.'});
-  var p = fresh(function(){ return {l: [pick([-.5, -.2, -.1, .5]), -pick([2, 4, 6, 8, 10]), -rnd(2, 9)]}; }, function(o){ return ['p:' + o.l.slice().sort(function(x, y){ return x - y; }).join('|')]; }), rp = Math.round(mul(p.l) * 100) / 100, neg = p.l.filter(function(x){ return x < 0; }).length;
-  N('Calcule : ' + p.l.map(pr).join(' × '), rp, function(v){ return (v !== null && eq(v, -rp) ? 'Le nombre est bon, pas le signe. ' : '') + neg + ' facteurs négatifs : ' + (neg % 2 ? 'nombre impair, produit négatif.' : 'nombre pair, produit positif.'); }, {sol: p.l.map(pr).join(' × ') + ' = ' + sn(rp), tip: 'je compte les facteurs négatifs, puis je multiplie les distances à zéro.'});
-  var d = fresh(function(){ return {k: -rnd(2, 9), m: rnd(2, 5), n: -rnd(2, 9)}; }, function(o){ return ['d:' + o.k + '|' + o.m + '|' + o.n]; });
-  L.push({q: 'Développe : ' + sn(d.k) + '(' + lin(d.m, d.n) + ')', ex: function(x){ return d.k * (d.m * x + d.n); }, ans: lin(d.k * d.m, d.k * d.n), half: function(x){ return d.k * d.m * x + d.n; }, k: sn(d.k), sol: sn(d.k) + ' × ' + d.m + 'x + ' + pr(d.k) + ' × ' + pr(d.n) + ' = ' + lin(d.k * d.m, d.k * d.n), tip: 'le facteur multiplie chaque terme de la parenthèse, avec son signe.'});
-  var t = fresh(function(){ var g = pick(PR.filter(function(x){ return x > 20; })), l = [g], y; while (l.length < 3){ y = rnd(Math.max(21, g - 8), Math.min(99, g + 8)); if (y % 2 && y % 5 && !isPrime(y) && l.indexOf(y) < 0) l.push(y); else if (Math.random() < .02) l.push(pick([21, 27, 33, 39, 51, 57, 63, 69, 77, 81, 87, 91, 93, 99].filter(function(z){ return l.indexOf(z) < 0; }))); } return {g: g, l: l.sort(function(a, b){ return a - b; })}; }, function(o){ return o.l.map(function(z){ return 'pm:' + z; }); });
-  N('Un seul de ces nombres est premier. Lequel ?  ' + t.l.join(' ; '), t.g, function(v){ return v !== null && t.l.indexOf(v) > -1 ? v + ' = ' + prodTxt(fac(v)) + ' : il n’est pas premier.' : 'Choisis un des trois nombres : cherche ceux qui ont un diviseur autre que 1 et eux-mêmes.'; }, {sol: t.g + ' est premier : ' + t.l.filter(function(z){ return z !== t.g; }).map(function(z){ return z + ' = ' + prodTxt(fac(z)); }).join(' ; '), tip: 'pour un nombre inférieur à 100, j’essaie les divisions par 2, 3, 5 et 7.'});
-  return L;
-}
-function exRap(){
-  var Q = rapQs(), box = el('div', 'items two'), R = [];
-  Q.forEach(function(x, i){
-    var it = el('div', 'item'); it.appendChild(el('div', 'q', (i + 1) + '. ' + x.q)); var F = [];
-    if (x.svg) it.appendChild(x.svg());
-    if (x.opts) F.push(selLine(it, 'Réponse :', shuffle(x.opts.slice())));
-    else if (x.enc){ var l = el('div', 'ln'), f1 = field('num', 'entier'), f2 = field('num', 'entier'); l.appendChild(f1); l.appendChild(el('span', 'lab', '< √' + x.enc[2] + ' <')); l.appendChild(f2); it.appendChild(l); F = [f1, f2]; }
-    else F.push(line(it, 'Réponse :', x.list ? 'ex. 2 ; 3 ; 5' : x.ex ? 'ex. 6x + 9' : 'nombre', x.list || x.ex ? '' : 'num'));
-    box.appendChild(it); R.push({x: x, it: it, F: F});
-  });
-  return {box: box, max: 5, fill: function(){ R.forEach(function(r){ var x = r.x; if (x.enc){ r.F[0].value = x.enc[0]; r.F[1].value = x.enc[1]; } else r.F[0].value = x.opts ? x.good : x.list ? x.list.join(' ; ') : x.ex ? x.ans : sn(x.r); }); }, check: function(){
-    var got = 0;
-    R.forEach(function(r){ var x = r.x, F = r.F, ok, why = []; lock(F);
-      if (x.enc){ var u = val(F[0].value), v = val(F[1].value), o1 = u !== null && eq(u, x.enc[0]), o2 = v !== null && eq(v, x.enc[1]); mark(F[0], o1); mark(F[1], o2); ok = o1 && o2;
-        if (!ok) why.push(u !== null && eq(u, x.enc[0] * x.enc[0]) ? 'Tu as écrit les carrés parfaits : il faut leurs racines carrées, ' + x.enc[0] + ' et ' + x.enc[1] + '.' : x.enc[0] + '² = ' + x.enc[0] * x.enc[0] + ' et ' + x.enc[1] + '² = ' + x.enc[1] * x.enc[1] + ' entourent ' + x.enc[2] + '.'); }
-      else if (x.opts){ ok = F[0].value === x.good; mark(F[0], ok); if (!ok) why.push('La bonne réponse : ' + x.good + '.'); }
-      else if (x.list){ var I = ints(F[0].value), ms = x.list.filter(function(n){ return I.indexOf(n) < 0; }), ex = I.filter(function(n){ return x.list.indexOf(n) < 0; }); ok = !ms.length && !ex.length; mark(F[0], ok); if (ms.length) why.push('Il manque : ' + ms.join(' ; ') + '.'); if (ex.length) why.push('En trop : ' + ex.map(function(n){ return isPrime(n) ? n + ' (hors de l’intervalle)' : n < 2 ? n + ' (pas premier)' : n + ' = ' + prodTxt(fac(n)); }).join(' ; ') + '.'); }
-      else if (x.ex){ var f = expr(F[0].value); ok = same(f, x.ex) && reduced(F[0].value); mark(F[0], ok); if (!ok) why.push(same(f, x.ex) ? 'C’est égal, mais il faut effectuer les produits et supprimer les parenthèses.' : same(f, x.half) ? 'Tu as multiplié seulement le premier terme par ' + x.k + '.' : 'Le facteur ' + x.k + ' multiplie chaque terme de la parenthèse, avec son signe.'); }
-      else { var w = val(F[0].value); ok = x.ok(w); mark(F[0], ok); if (!ok) why.push(x.why(w)); }
-      var g = ok ? .5 : 0; got += g; itemState(r.it, g, .5); corr(r.it, g, .5, {why: why, sol: [x.sol], tip: x.tip});
-    });
-    return got;
-  }};
+var CTXP = ['À Yvetot, un artisan fabrique une boîte à bijoux {p}, à base carrée (situation inventée).', 'À Étretat, une boutique vend une bougie dans un support {p}, à base carrée (situation inventée).', 'Au Havre, une fleuriste fabrique une serre miniature {p}, à base carrée (situation inventée).'];
+function exPyr(){
+  var n = pick(PYN), S = n[4], V = fresh(function(){ return {c: rnd(5, 12)}; }, function(o){ return ['sq:' + o.c * o.c]; }), c = V.c, sq = c * c, al = c + rnd(2, 9), L = 4 * c + 4 * al, fil = L + pick([-6, -4, -2, 2, 4, 6]), yes = fil >= L, face = Math.random() < .5, ab = n[0] + n[1], win = yes ? 'oui' : 'non';
+  var good = [0, 1, 2, 3].map(function(i){ return face ? S + n[i] + n[(i + 1) % 4] : S + n[i]; }), key = function(z){ return z.split('').sort().join(''); }, gk = good.map(key), wh = face ? 'faces latérales' : 'arêtes latérales', show = good.map(function(z){ return face ? z : '[' + z + ']'; }).join(' ; ');
+  var box = el('div', 'items'), hd = el('div', 'item'), rw = el('div', 'figrow'), tx = el('div', 'txt');
+  tx.appendChild(el('p', null, pick(CTXP).replace('{p}', 'en forme de pyramide ' + S + n.slice(0, 4)))); tx.appendChild(el('p', null, 'La base ' + n.slice(0, 4) + ' a une aire de ' + sq + ' cm². Les quatre arêtes latérales mesurent ' + al + ' cm chacune.')); rw.appendChild(tx); rw.appendChild(pyrSvg(n)); hd.appendChild(rw); box.appendChild(hd);
+  var i1 = el('div', 'item'); i1.appendChild(el('div', 'q', '1. Écris le nom de toutes les ' + wh + ' de cette pyramide.')); var f1 = line(i1, 'Réponse :', face ? 'ex. ABC ; ACD' : 'ex. AB ; AC'); box.appendChild(i1);
+  var i2 = el('div', 'item'); i2.appendChild(el('div', 'q', '2. Montre que le côté [' + ab + '] de la base mesure ' + c + ' cm.')); var f2 = line(i2, ab + ' =', 'calcul = résultat'); i2.appendChild(el('p', 'consigne', 'Pour écrire √, tape « racine » : racine 25 = 5.')); box.appendChild(i2);
+  var i3 = el('div', 'item'); i3.appendChild(el('div', 'q', '3. Toutes les arêtes de cette pyramide sont en fil de fer. Un fil de ' + num(fil / 100) + ' m suffit-il pour les fabriquer ? Justifie.')); var f3 = line(i3, 'Longueur de toutes les arêtes, en cm :', 'calcul = résultat'), s3 = selLine(i3, 'Le fil suffit-il ?', ['oui', 'non'], 'choisis…'); box.appendChild(i3);
+  return {box: box, max: 3, fill: function(){ f1.value = good.join(' ; '); f2.value = '√' + sq + ' = ' + c; f3.value = '4 × ' + c + ' + 4 × ' + al + ' = ' + L; s3.value = win; }, check: function(){
+    lock([f1, f2, f3, s3]);
+    var T = (f1.value.toUpperCase().replace(/[\[\]()]/g, '').match(/[A-Z]+/g) || []).filter(function(z){ return z !== 'ET'; }).map(key), ok = gk.filter(function(z){ return T.indexOf(z) > -1; }).length, ex = T.filter(function(z){ return gk.indexOf(z) < 0; }).length, o1 = ok === 4 && !ex, m1 = !o1 && ok >= 2 && ex < 2, g1 = o1 ? 1 : m1 ? .5 : 0, w1 = [];
+    mark(f1, o1 ? true : m1 ? 'mid' : false);
+    if (!o1){ if (T.length && T.every(function(z){ return z.length === (face ? 2 : 3); })) w1.push(face ? 'Tu as nommé des arêtes : une face latérale est un triangle, elle se nomme avec trois lettres.' : 'Tu as nommé des faces : une arête est un segment, elle se nomme avec deux lettres.'); else if (T.indexOf(key(n.slice(0, 4))) > -1) w1.push(n.slice(0, 4) + ' est la base, pas une face latérale.'); w1.push('Les ' + wh + ' partent toutes du sommet ' + S + ' : ' + show + '.'); }
+    itemState(i1, g1, 1); corr(i1, g1, 1, {why: w1, sol: [show], tip: 'une pyramide à base carrée a 4 faces latérales et 4 arêtes latérales.'});
+    var r2 = nrm(f2.value).replace(/racinede|racine|rac/gi, '√').replace(/[()]/g, '').replace(/\^2/g, '²').replace(/^[A-Z]{2}²?=/i, ''), o2 = new RegExp('^(√' + sq + '(=' + c + ')?|' + c + '²=' + sq + '|' + c + '[×x*]' + c + '=' + sq + ')(cm)?$', 'i').test(r2), m2 = !o2 && r2.indexOf('√' + sq) > -1, g2 = o2 ? 1 : m2 ? .5 : 0, v2 = val(r2);
+    mark(f2, o2 ? true : m2 ? 'mid' : false); itemState(i2, g2, 1); corr(i2, g2, 1, {why: o2 ? [] : [m2 ? 'La racine carrée est la bonne idée (0,5 point), mais √' + sq + ' = ' + c + '.' : v2 !== null && eq(v2, c) ? 'Le résultat était donné : le calcul manque. Écris √' + sq + ' = ' + c + '.' : /÷4|:4|\/4/.test(r2) ? 'Diviser par 4, c’est pour le périmètre. Pour l’aire : côté × côté = ' + sq + '.' : 'La base est un carré : côté × côté = ' + sq + ', donc le côté est √' + sq + ', le calcul attendu.'], sol: ['La base est un carré : ' + ab + '² = ' + sq + '.', ab + ' = √' + sq + ' = ' + c + ' cm'], tip: 'le côté d’un carré est la racine carrée de son aire.'});
+    var raw = nrm(f3.value).replace(/cm/g, ''), P = raw.split('='), cv = calcV(raw), rs = P.length > 1 ? val(P[P.length - 1]) : cv === null ? val(raw) : null, oc = cv !== null && eq(cv, L), or = rs !== null && eq(rs, L), ga = oc && or ? .5 : oc || or ? .25 : 0, o3 = s3.value === win, g3 = ga + (o3 ? .5 : 0), w3 = [], vv = rs !== null ? rs : cv;
+    mark(f3, ga === .5 ? true : ga ? 'mid' : false); mark(s3, o3);
+    if (ga < .5) w3.push(or ? 'Longueur : le résultat est juste (0,25 point), mais le calcul manque ou est faux : écris 4 × ' + c + ' + 4 × ' + al + ' = ' + L + '.' : oc ? 'Longueur : le calcul est juste (0,25 point), mais le résultat manque ou est faux : ' + L + ' cm.' : (vv !== null && eq(vv, 4 * al) ? 'Tu as oublié les 4 côtés de la base. ' : vv !== null && eq(vv, c + al) ? 'Tu as compté une seule arête de chaque sorte. ' : 'Il y a 8 arêtes : 4 côtés de la base et 4 arêtes latérales. ') + '4 × ' + c + ' + 4 × ' + al + ' = ' + L + ' cm.');
+    if (!o3) w3.push('On compare dans la même unité : ' + num(fil / 100) + ' m = ' + fil + ' cm et ' + L + ' cm. La réponse est ' + win + '.');
+    itemState(i3, g3, 1); corr(i3, g3, 1, {why: w3, sol: ['8 arêtes : 4 × ' + c + ' + 4 × ' + al + ' = ' + 4 * c + ' + ' + 4 * al + ' = ' + L + ' cm', num(fil / 100) + ' m = ' + fil + ' cm : ' + win + ', le fil ' + (yes ? 'suffit' : 'ne suffit pas') + '.'], tip: 'je compte toutes les arêtes, puis je compare dans la même unité.'});
+    return g1 + g2 + g3; }};
 }
 
 /* ============ Exercice 1 : question de cours (1 point) ============ */
@@ -388,7 +379,7 @@ function exCours(){
   }};
 }
 
-/* ============ Exercice 2 : deux programmes de calcul équivalents (5 points) ============ */
+/* ============ Exercice 4 : deux programmes de calcul équivalents (5 points) ============ */
 function exProg(){
   var V = fresh(function(){ var m, a, q, k, s, f; do { m = rnd(2, 5); a = rnd(2, 9); q = rnd(2, 5); k = -rnd(2, 6); s = a * q / -k; f = m * q - k; } while (gcd(m, a) > 1 || s % 1 || s < 2 || s > 12 || f > 16); return {m: m, a: a, q: q, k: k, s: s, f: f, x: -rnd(1, 6)}; },
     function(o){ return ['p1:' + o.s + '|' + o.k + '|' + o.f, 'p2:' + o.m + '|' + o.a + '|' + o.q]; });
@@ -432,7 +423,7 @@ function exProg(){
   }};
 }
 
-/* ============ Exercice 3 : mât et câbles, Pythagore et proportionnalité (4,5 points) ============ */
+/* ============ Exercice 5 : mât et câbles, Pythagore et proportionnalité (4,5 points) ============ */
 var TRI = [[9, 12, 15], [8, 15, 17], [5, 12, 13], [6, 8, 10], [12, 16, 20], [10, 24, 26], [12, 9, 15], [15, 20, 25], [7, 24, 25], [16, 12, 20], [15, 8, 17], [8, 6, 10]];
 var CTX3 = [
   'Sur le port de Saint-Valery-en-Caux, on installe un mât {m} pour une manche à air (situation inventée).',
@@ -484,7 +475,7 @@ function exGeo(){
   }};
 }
 
-/* ============ Exercice 4 : deux machines, puis lots (4,5 points) ============ */
+/* ============ Exercice 6 : deux machines, puis lots (4,5 points) ============ */
 var CTX4 = [
   {t: 'À Fécamp, un atelier met du miel en pots avec deux machines (situation inventée).', o: 'pots', p: 'prêts'},
   {t: 'À Doudeville, un atelier fabrique des sachets de graines de lin avec deux machines (situation inventée).', o: 'sachets', p: 'prêts'},
@@ -536,7 +527,7 @@ function exLots(){
 
 /* ============ Bonus (+1,5) ============ */
 var HARD = [
-  function(){ var z = pick([[5, 10, 40], [7, 30, 100], [11, 100, 150], [13, 150, 200], [17, 250, 300], [19, 300, 400]]), p = z[0], n = p * p, a = z[1], b = z[2]; return {k: 'td:' + n, q: 'Un nombre entier compris entre ' + a + ' et ' + b + ' a exactement trois diviseurs. Quel est ce nombre ?', r: n, s: n + ' = ' + p + '² : ses diviseurs sont 1, ' + p + ' et ' + n + '. C’est le carré d’un nombre premier.'}; },
+  function(){ var z = pick([[5, 10, 40], [7, 30, 100], [11, 100, 150], [17, 250, 300], [19, 300, 400], [23, 500, 600]]), p = z[0], n = p * p, a = z[1], b = z[2]; return {k: 'td:' + n, q: 'Un nombre entier compris entre ' + a + ' et ' + b + ' a exactement trois diviseurs. Quel est ce nombre ?', r: n, s: n + ' = ' + p + '² : ses diviseurs sont 1, ' + p + ' et ' + n + '. C’est le carré d’un nombre premier.'}; },
   function(){ var a = pick([7, 11, 13, 17]), b = pick([19, 23, 29, 31, 37]); return {k: 'sp:' + a * b + '|' + (a + b), q: 'Deux nombres premiers ont pour somme ' + (a + b) + ' et pour produit ' + a * b + '. Quel est le plus petit des deux ?', r: a, s: a + ' + ' + b + ' = ' + (a + b) + ' et ' + a + ' × ' + b + ' = ' + a * b + '.'}; }
 ];
 function exBonus(){
@@ -568,11 +559,12 @@ function exVar(){
 
 /* ============ menu, entraînement, évaluation blanche ============ */
 var EX = [
-  {id: 'rap', n: 'Partie 1', t: 'Questions rapides', ic: '⚡', d: 'Dix questions sans calculatrice : relatifs, racines carrées, pyramides, développer, nombres premiers.', max: 5, make: exRap},
   {id: 'cours', n: 'Exercice 1', t: 'Question de cours', ic: '📖', d: 'Théorème de Pythagore, critères de divisibilité, proportionnalité sur un graphique.', max: 1, make: exCours},
-  {id: 'prog', n: 'Exercice 2', t: 'Deux programmes de calcul', ic: '🧮', d: 'Calculer avec des relatifs, développer, réduire, démontrer que deux programmes sont équivalents, factoriser.', max: 5, make: exProg},
-  {id: 'geo', n: 'Exercice 3', t: 'Un mât et ses câbles', ic: '📐', d: 'Pythagore deux fois, puis un prix proportionnel à la longueur.', max: 4.5, make: exGeo},
-  {id: 'lots', n: 'Exercice 4', t: 'Deux machines', ic: '⚙️', d: 'Graphique et proportionnalité, prêt à l’heure ou non, décomposition, cartons identiques.', max: 4.5, make: exLots},
+  {id: 'calc', n: 'Exercice 2', t: 'Calculer avec des relatifs', ic: '➖', d: 'Deux calculs à plusieurs opérations, avec les étapes.', max: 2, make: exCalc},
+  {id: 'pyr', n: 'Exercice 3', t: 'Une pyramide', ic: '🔺', d: 'Faces et arêtes latérales, côté d’un carré avec une racine carrée, longueur de fil.', max: 3, make: exPyr},
+  {id: 'prog', n: 'Exercice 4', t: 'Deux programmes de calcul', ic: '🧮', d: 'Calculer avec des relatifs, développer, réduire, démontrer que deux programmes sont équivalents, factoriser.', max: 5, make: exProg},
+  {id: 'geo', n: 'Exercice 5', t: 'Un mât et ses câbles', ic: '📐', d: 'Pythagore deux fois, puis un prix proportionnel à la longueur.', max: 4.5, make: exGeo},
+  {id: 'lots', n: 'Exercice 6', t: 'Deux machines', ic: '⚙️', d: 'Graphique et proportionnalité, prêt à l’heure ou non, décomposition, cartons identiques.', max: 4.5, make: exLots},
   {id: 'bonus', n: 'Bonus', t: 'Pour aller plus loin', ic: '⭐', d: 'Des critères de divisibilité, puis un défi.', max: 1.5, make: exBonus},
   {id: 'var', n: 'Pour comprendre', t: 'Questions autrement', ic: '🧠', d: 'Des questions posées autrement que dans l’évaluation, pour vérifier que tu as vraiment compris.', max: 2, make: exVar, extra: true}
 ];
@@ -606,7 +598,7 @@ function exPanel(x, inst){
   var p = el('section', 'panel'), h = el('div', 'ph');
   h.appendChild(el('h2', null, x.ic + ' ' + x.n + ' · ' + x.t)); var sc = el('span', 'pts', pts(x.max) + ' pt' + (x.max > 1 ? 's' : '')); h.appendChild(sc);
   p.appendChild(h);
-  var c = {rap: 'Sans calculatrice. Le jour J : 10 minutes, tu écris seulement la réponse.', cours: 'Le jour J, tu rédiges toi-même la phrase du cours.',
+  var c = {calc: 'Calculatrice autorisée, mais les étapes comptent autant que le résultat.', pyr: 'Calculatrice autorisée. Justifie avec un calcul.', cours: 'Le jour J, tu rédiges toi-même la phrase du cours.',
     prog: 'Calculatrice autorisée. Écris chaque étape : le calcul rapporte des points autant que le résultat.', geo: 'Calculatrice autorisée. Sur ta copie, cite le triangle rectangle et le théorème.', lots: 'Calculatrice autorisée. Écris les calculs, pas seulement les résultats.',
     bonus: 'Ces points s’ajoutent à la note (sans dépasser 20).', var: 'Ces questions ne sont pas comptées dans la note sur 20 : elles servent à vérifier que tu as compris, au-delà des exercices types.'}[x.id];
   if (c) p.appendChild(el('p', 'consigne', c));
@@ -644,14 +636,9 @@ function blanc(mode){
   var essai = parseInt(store(key + 'essais') || '0', 10) + 1;
   var bar = el('div', 'timerbar'), tm = el('span', 'timer', 'Sujet n° ' + essai), bend = el('button', 'btn main', 'Rendre ma copie'); bend.type = 'button';
   bar.appendChild(tm); bar.appendChild(bend); main.appendChild(bar);
-  main.appendChild(el('p', 'consigne', 'Partie 1 sans calculatrice (10 min le jour J), puis partie 2 avec la calculatrice. Prends ton temps : il n’y a pas de limite.'));
+  main.appendChild(el('p', 'consigne', 'Calculatrice autorisée, comme le jour J (53 min). Prends ton temps : il n’y a pas de limite.'));
   var parts = list.map(function(x){ var inst = x.make(), P = exPanel(x, inst); main.appendChild(P.p); return {x: x, inst: inst, P: P}; });
   if (/[?&]test\b/.test(location.search)) window.__parts = parts;   // tests automatiques (copie parfaite)
-  // évaluation bilan : la partie 1 est « ramassée » avant de passer à la partie 2
-  var p2 = parts.slice(1).map(function(o){ return o.P.p; }), h2 = el('h2', 'cat', 'Partie 2 · avec la calculatrice'), nx = el('div', 'row'), bn = el('button', 'btn main', 'Rendre la partie 1 et passer à la partie 2'); bn.type = 'button'; bn.id = 'partie2';
-  main.insertBefore(el('h2', 'cat', 'Partie 1 · sans calculatrice'), parts[0].P.p); main.insertBefore(h2, p2[0]); nx.appendChild(bn); main.insertBefore(nx, h2);
-  p2.concat([h2, bend]).forEach(function(x){ x.hidden = true; });
-  bn.onclick = function(){ lock([].slice.call(parts[0].P.p.querySelectorAll('input, select'))); kbar.hidden = true; nx.remove(); p2.concat([h2, bend]).forEach(function(x){ x.hidden = false; }); h2.scrollIntoView(); };
   var done = false, t0 = Date.now();
   bend.onclick = function(){ finish(); };
   function finish(){
