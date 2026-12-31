@@ -699,10 +699,22 @@ function chk(ans, raw){
   return {ok: false};
 }
 function evalStore(v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('auto:eval:' + EVAL_ID) || '{}') || {}; localStorage.setItem('auto:eval:' + EVAL_ID, JSON.stringify(v)); } catch(e){ return {}; } }
-function evalMake(slot){
+// variante d'une question : on ne redonne pas une forme (champ « f ») déjà vue aux essais précédents tant qu'il en reste d'autres
+function evalPick(slot, i){
+  var forms = slot.v.map(function(v){ return v.f; }).filter(function(f, j, a){ return f && a.indexOf(f) === j; }), list = slot.v;
+  if (forms.length > 1){
+    var h = evalStore(); h.f = h.f || {};
+    var seen = h.f[i] || [], pool = forms.filter(function(f){ return seen.indexOf(f) < 0; });
+    if (!pool.length){ seen = seen.slice(-1); pool = forms.filter(function(f){ return f !== seen[0]; }); }
+    var f = pool[Math.floor(Math.random() * pool.length)]; h.f[i] = seen.concat([f]); evalStore(h);
+    list = slot.v.filter(function(v){ return v.f === f; });
+  }
+  return list[Math.floor(Math.random() * list.length)];
+}
+function evalMake(slot, i){
   var q;
   if (slot.gen){ var g = genById(slot.gen); if (!g) return null; q = g.gen({lv: EV.lv || lv(), has: function(){ return true; }}); q.gid = g.id; q.titre = slot.t || g.titre; }
-  else if (slot.v && slot.v.length){ var v = slot.v[Math.floor(Math.random() * slot.v.length)]; q = {html: v.html, ans: v.ans, corr: v.corr || '', meth: v.meth || '', pre: v.pre, suf: v.suf, titre: slot.t || ''}; }
+  else if (slot.v && slot.v.length){ var v = evalPick(slot, i); q = {html: v.html, ans: v.ans, f: v.f, corr: v.corr || '', meth: v.meth || '', pre: v.pre, suf: v.suf, titre: slot.t || ''}; }
   return q || null;
 }
 function evalIntro(){
