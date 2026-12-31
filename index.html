@@ -425,6 +425,13 @@ function start(D){
   try { var vq = sessionStorage.getItem('mp:vue'); if (vq){ view = vq; sessionStorage.removeItem('mp:vue'); } } catch(e){}
   // ?vue=evals : ouvre directement l'onglet Évaluations (bouton « Retour » des exerciseurs d'évaluation)
   if (/[?&]vue=evals\b/.test(location.search)){ view = 'evals'; try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){} }
+  // ?blanche=<id de l'évaluation déclarée> (lien du message Pronote) : ouvre l'évaluation blanche si elle est en ligne, sinon l'onglet Évaluations
+  var wantBl = (/[?&]blanche=([0-9a-z]+)/i.exec(location.search) || [])[1] || '';
+  if (wantBl){
+    var pb = (D.planned || []).filter(function(p){ return p.id === wantBl; })[0];
+    if (pb && pb.blanc){ location.replace(pb.auto ? pb.blanc + location.hash : withCls(pb.blanc)); return; }
+    view = 'evals'; try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+  }
 
   Object.keys(D.classes).forEach(function(l){
     if (!D.classes[l].length) return;
@@ -751,6 +758,7 @@ function start(D){
     var h3 = el('h3'); if (e.doc) h3.appendChild(el('span', 'code', e.doc)); h3.appendChild(document.createTextNode(e.auto ? (e.nom && e.nom !== 'Automatismes ' + e.doc ? e.nom : 'Automatismes') : e.ns.length > 1 ? upTitle(e) : (e.ns[0] ? e.ns[0].titre : upTitle(e)))); box.appendChild(h3);
     if (e.auto) box.appendChild(el('p', 'intro', (e.nq || 10) + ' questions sans calculatrice, ' + (e.nq || 10) + ' minutes, sur ' + (e.ns.length ? (e.ns.length > 1 ? 'ces notions :' : 'cette notion :') : 'les notions vues en classe depuis la rentrée.')));
     if (e.ns.length){ var ns = el('div', 'evns' + (e.ns.length > 1 ? ' multi' : '')); e.ns.forEach(function(x){ var sp = el('span'); sp.appendChild(el('b', null, 'N' + x.num)); sp.appendChild(document.createTextNode(x.titre)); ns.appendChild(sp); }); box.appendChild(ns); }
+    if (!e.blanc && wantBl === e.id) box.appendChild(el('p', 'intro', '⏳ L’évaluation blanche n’est pas encore en ligne : reviens un peu plus tard avec le même lien.'));
     if (e.blanc){
       var a = el('a', 'blanc'); a.href = e.auto ? e.blanc + location.hash : withCls(e.blanc); a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'ic', '📝'));
       var t = el('span'); t.appendChild(document.createTextNode('Évaluation blanche')); t.appendChild(el('small', null, e.auto ? '20 questions, corrigées une par une et notées sur 20. À refaire autant de fois que tu veux.' : 'Un sujet comme le jour J, corrigé et noté sur 20. À refaire autant de fois que tu veux.')); a.appendChild(t); box.appendChild(a);
