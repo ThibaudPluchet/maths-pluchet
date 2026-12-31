@@ -1,0 +1,26 @@
+name: Publication sur la forge
+# Après chaque envoi : attend que le site public de la forge affiche cette version (version.txt, écrit par .gitlab-ci.yml).
+# En échec si la forge a reçu les fichiers mais n'a pas publié le site. Lu par la tâche « Bilan de santé de la chaîne ».
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: verif-forge
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: |
+          url="https://thibaudpluchet.forge.apps.education.fr/maths-pluchet/version.txt"
+          for i in $(seq 1 40); do
+            v=$(curl -fsSL -m 20 "$url?t=$(date +%s)" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$v" = "$GITHUB_SHA" ]; then echo "En ligne : $v"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::Le site de la forge n'affiche pas la version $GITHUB_SHA (lu : ${v:-rien})"
+          exit 1
