@@ -273,7 +273,7 @@ var A = window.AUTO, main = document.getElementById('main'), picker = document.g
 var D = {classes:{'4e':['4e3','4e4','4e5'], '3e':['3eB','3eD','3eE']}, niveaux:{}};
 var EXAM_N = 12, EXAM_MIN = 20;
 // évaluation blanche d'une évaluation d'automatismes déclarée : auto.html?eval=3e-A01 (fichier exos/auto/3e-A01.json écrit par sync.py)
-var EVAL_ID = ((/[?&]eval=([0-9a-z]+-[A-Za-z0-9]+)/i.exec(location.search) || [])[1]) || '', EV = null;
+var EVAL_ID = ((/[?&]eval=([0-9a-z]+-[A-Za-z0-9]+)/i.exec(location.search) || [])[1]) || '', EV = null, APERCU = /[?&]apercu=1\b/.test(location.search);
 
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function html(tag, cls, h){ var e = el(tag, cls); e.innerHTML = h; return e; }
@@ -448,7 +448,7 @@ function stopAll(){ timers.forEach(clearInterval); timers = []; }
 var counted = null;
 function render(){
   stopAll();
-  if (window.stat && view === 'eval' && EVAL_ID && counted !== 'eval' + EVAL_ID){ counted = 'eval' + EVAL_ID; stat('/automatismes/eval/' + EVAL_ID, 'Automatismes · évaluation blanche ' + EVAL_ID); }
+  if (window.stat && !APERCU && view === 'eval' && EVAL_ID && counted !== 'eval' + EVAL_ID){ counted = 'eval' + EVAL_ID; stat('/automatismes/eval/' + EVAL_ID, 'Automatismes · évaluation blanche ' + EVAL_ID); }
   else if (window.stat && cls && view !== 'eval' && counted !== cls + view){ counted = cls + view; stat('/automatismes/' + cls + (view === 'train' ? '' : '/' + view), 'Automatismes ' + cls + (view === 'exam' ? ' · épreuve blanche' : view === 'classe' ? ' · mode classe' : '')); }
   [].forEach.call(picker.querySelectorAll('.pill'), function(b){ b.setAttribute('aria-pressed', b.dataset.c === cls); });
   document.getElementById('ttl').textContent = levelOf(cls) === '3e' ? 'Automatismes DNB' : 'Automatismes';
@@ -981,7 +981,9 @@ fetch('data.json?t=' + Date.now(), {cache:'no-store'})
   .then(function(){ if (!EVAL_ID) return;
     return fetch('exos/auto/' + EVAL_ID + '.json', {cache:'no-store'})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(j){ if (j && Array.isArray(j.q) && j.q.length) EV = j; }).catch(function(){}); })
+      .then(function(j){ if (j && Array.isArray(j.q) && j.q.length) EV = j; }).catch(function(){})
+      // &apercu=1 : bouton de la page enseignant, qui laisse l'évaluation blanche dans ce navigateur (elle peut ne pas être en ligne)
+      .then(function(){ if (!APERCU) return; try { var a = JSON.parse(store('mp:apercu:' + EVAL_ID) || 'null'); if (a && Array.isArray(a.q) && a.q.length) EV = a; } catch(e){} }); })
   .then(start);
 })();
 </script>
