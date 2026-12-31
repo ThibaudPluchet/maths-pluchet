@@ -372,7 +372,16 @@ function answerBox(q, onEnter){
     var p = textInput('exp','Exposant'); row.appendChild(el('span','ten','10')); row.appendChild(p);
     inputs.push(p); get = function(){ return p.value; };
   } else {
-    var t = textInput(a.k === 'fn' || a.k === 'txt' ? 'sm' : a.k === 'words' || a.k === 'pyeq' ? 'wide' : ''); if (a.k === 'ratio' || a.k === 'pyeq' || a.k === 'txt') t.setAttribute('autocapitalize','characters'); row.appendChild(t); inputs.push(t); get = function(){ return t.value; };
+    // produit de nombres à écrire (« 2 × 2 × 3 ») : champ large, touche ×, et x ou * tapés au clavier remplacés tout de suite par ×
+    var prod = a.k === 'txt' && a.v.some(function(x){ return /\d\s*×\s*\d/.test(x); });
+    var t = textInput(a.k === 'words' || a.k === 'pyeq' || prod ? 'wide' : a.k === 'fn' || a.k === 'txt' ? 'sm' : ''); if (a.k === 'ratio' || a.k === 'pyeq' || a.k === 'txt') t.setAttribute('autocapitalize','characters'); row.appendChild(t); inputs.push(t); get = function(){ return t.value; };
+    if (prod){
+      t.inputMode = 'numeric';
+      t.addEventListener('input', function(){
+        var v = t.value.replace(/[xX*·✕]/g, '×'); if (v === t.value) return;
+        var s = t.selectionStart; t.value = v; if (s != null) t.setSelectionRange(s, s);
+      });
+    }
     // réponse numérique : saisie possible sous forme de fraction (numérateur au-dessus du trait, dénominateur en dessous)
     if ((a.k === 'num' && a.form !== 'int') || a.k === 'ratio'){
       var fw = el('span','frin'), fn = textInput('','Numérateur'), fd = textInput('','Dénominateur');
@@ -395,7 +404,7 @@ function answerBox(q, onEnter){
   }
   if (q.suf) row.appendChild(html('span','lab', q.suf));
   // petit clavier pour les symboles difficiles à taper sur téléphone
-  var keys = a.k === 'expr' ? (a.pi ? ['π', '²', '(', ')', '×', ','] : [q.kb || 'x', '²', '(', ')', '−', '×', ',']) : a.k === 'pyeq' ? ['²', '=', '+'] : a.k === 'num' || a.k === 'nums' ? ['−', ','] : a.k === 'sci' || a.k === 'pow' ? ['−', ','] : [];
+  var keys = a.k === 'expr' ? (a.pi ? ['π', '²', '(', ')', '×', ','] : [q.kb || 'x', '²', '(', ')', '−', '×', ',']) : a.k === 'pyeq' ? ['²', '=', '+'] : a.k === 'num' || a.k === 'nums' ? ['−', ','] : a.k === 'sci' || a.k === 'pow' ? ['−', ','] : prod ? ['×'] : [];
   if (keys.length){
     var kb = el('div','keys'), last = inputs[0];
     inputs.forEach(function(i){ i.addEventListener('focus', function(){ last = i; }); });
