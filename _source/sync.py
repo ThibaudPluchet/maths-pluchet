@@ -35,7 +35,8 @@ Leur fiche de révision (ELEVE, « Fiche de révision ») est publiée dès que 
 (carte « Évaluation à venir », champ rev de planned), puis reste avec les sujets une fois l'évaluation faite.
 Évaluations d'automatismes (doc = "A01"…, collection « automatismes » : document "<niveau>-A01" écrit par la tâche de génération) :
 champ auto de planned ; si le document a un champ « blanche », il est recopié dans exos/auto/<niveau>-A01.json et l'évaluation
-blanche s'ouvre avec auto.html?eval=<niveau>-A01 (fichier retiré quand l'évaluation n'est plus à venir).
+blanche s'ouvre avec auto.html?eval=<niveau>-A01 (fichier retiré quand l'évaluation n'est plus à venir). Champs nq (nombre de questions
+du sujet, 10 par défaut) et ns (notions choisies à la main par l'enseignant, sinon vide) d'après evaluations/<id>.auto.
 """
 import json, os, re, sys, glob, shutil, base64, hmac, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -466,7 +467,9 @@ def planned_evals(dbdir, levels, classes, inter):
         ns = [{"num": n, "titre": titles.get(n, "")} for n in p.get("ns") or []]
         doc = p.get("doc") or ""
         if re.fullmatch(r"A\d+", doc) or p.get("type") == "auto":   # évaluation d'automatismes (doc vide tant que les sujets ne sont pas générés)
-            out.append({"id": os.path.basename(f)[:-5], "lv": lv, "nom": p.get("nom") or f"Automatismes {doc}".strip(), "doc": doc, "ns": [], "dates": dates,
+            cfg = p.get("auto") if isinstance(p.get("auto"), dict) else {}   # {nq: nombre de questions, ns: notions choisies à la main (vide : notions faites en classe)}
+            out.append({"id": os.path.basename(f)[:-5], "lv": lv, "nom": p.get("nom") or f"Automatismes {doc}".strip(), "doc": doc,
+                        "ns": [{"num": n, "titre": titles.get(n, "")} for n in cfg.get("ns") or []], "nq": cfg.get("nq") or 10, "dates": dates,
                         "commune": False, "auto": True, "blanc": f"auto.html?eval={lv}-{doc}" if doc and auto_blanche(dbdir, lv, doc) else "", "parNotion": []})
             continue
         out.append({"id": os.path.basename(f)[:-5], "lv": lv, "nom": p.get("nom") or "", "doc": doc, "ns": ns, "dates": dates,
